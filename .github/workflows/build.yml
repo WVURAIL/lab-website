@@ -140,7 +140,7 @@ jobs:
         echo "No %COUNT% left in the output."
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
-        repository: WVURAIL/dspira
+        repository: WVURAIL/dspira-site
         ref: main
         path: .dependencies/dspira
         lfs: true
@@ -166,10 +166,25 @@ jobs:
         fi
         python3 .dependencies/dspira/tools/test_publish_pages.py
         python3 .dependencies/dspira/tools/test_publish_assets.py
-        python3 .dependencies/dspira/tools/publish_assets.py --site _lessons
-        python3 .dependencies/dspira/tools/publish_pages.py --site _lessons --alias _site/dspira-lessons --exclude assets/history
+        # The current hardware documents and research notebooks live on the
+        # features-and-enhancements branches; the legacy default branches stay as restored.
+        hardware=$(gh api repos/WVURAIL/os_radio_astro_hw/commits/features-and-enhancements --jq .sha)
+        notebooks=$(gh api repos/WVURAIL/gr-radio_astro/commits/features-and-enhancements --jq .sha)
+        python3 .dependencies/dspira/tools/publish_assets.py --site _lessons --hardware-revision "$hardware" --notebook-revision "$notebooks"
+        python3 .dependencies/dspira/tools/check_notebook_pages.py --site _lessons
+        # /dspira-lessons/ keeps redirect pages only; downloads are served once, under /dspira/.
+        python3 .dependencies/dspira/tools/publish_pages.py --site _lessons --alias _site/dspira-lessons --exclude assets --exclude images
         test -s _site/gr-dspira/index.html
         test -s _site/dspira-lessons/dsplab-intro/index.html
+    - name: Publish the lessons at /dspira/
+      run: |
+        set -euo pipefail
+        mkdir -p _site/dspira
+        cp -a _lessons/. _site/dspira/
+        for page in index.html all/index.html start/index.html teach/index.html \
+          kits/index.html software/index.html hardware/index.html dsp-examples/index.html; do
+          test -s "_site/dspira/$page" || { echo "::error::_site/dspira/$page is missing or empty"; exit 1; }
+        done
         site_bytes=$(du -sb _site | cut -f1)
         echo "Published site size: $site_bytes bytes (limit: 1000000000 bytes)"
         if [ "$site_bytes" -ge 1000000000 ]; then
