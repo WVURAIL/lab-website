@@ -1,46 +1,43 @@
-# Domain migration record: wvurail.org to rail.wvu.edu
+# Domain record: rail.wvu.edu and wvurail.org
 
-The lab website is live at `https://rail.wvu.edu`. DSPIRA and LightWork publish
-under the same domain. The former approval preview is archived; ongoing changes
-belong in the active repositories and their current directory structure.
+The lab website is live at `https://rail.wvu.edu` and is built from this
+repository. The legacy lab site and its project sites stay at `wvurail.org`,
+unchanged, so existing citations and bookmarks keep working.
 
-## Domain ownership and forwarding
+## Domain ownership
 
-- The University manages `rail.wvu.edu` DNS and points it at `wvurail.github.io`.
-- The organization site's `CNAME` is `rail.wvu.edu`. GitHub Pages project sites
-  inherit that custom domain.
-- The lab manages the old `wvurail.org` domain through Squarespace. Its domain
-  forwarding sends visitors to the new domain while preserving their paths.
-- Keep the old domain registered while published citations and bookmarks use it.
-  Its verification records and forwarding settings are separate from the
-  University's DNS records for `rail.wvu.edu`.
-
-Squarespace domain forwarding cannot implement arbitrary exceptions for
-individual source paths. GitHub Pages serves static files and HTML compatibility
-pages; it does not provide a general server-side redirect configuration. Some
-old file addresses and malformed double-slash addresses remain documented
-forwarding exceptions. Do not describe the migration as forwarding every possible
-old address successfully.
+- The University manages `rail.wvu.edu` DNS and points it at GitHub Pages.
+- This repository's `CNAME` is `rail.wvu.edu`. GitHub serves only this repository
+  there: every other WVURAIL project site is served under the organization site's
+  domain, `wvurail.org`. Anything that must appear under `rail.wvu.edu` is
+  therefore built into this site, as DSPIRA is at `/dspira/`.
+- The organization site (`wvurail.github.io`) keeps `wvurail.org`. The lab manages
+  that domain through Squarespace; keep it registered while published citations
+  use it.
 
 ## Current publishing ownership
 
-| Repository | Current ownership |
+| Repository | Role |
 | --- | --- |
-| `wvurail.github.io` | Lab root, shared build tools, and old project-address compatibility routes |
-| `dspira` | Current lessons, retained historical files, and resource catalogs |
-| `lightwork` | Numbered technical memos and related resources |
+| `rail.wvu.github.io` | Lab site; its Build workflow also builds DSPIRA into `/dspira/` |
+| `dspira-site` | Current DSPIRA lessons, retained historical files, and resource catalogs (no Pages site of its own) |
 | `dspira-software` | Maintained telescope applications and observation-processing tools |
 | `dspira-hardware` | Maintained amplifier designs and assembly references imported by DSPIRA |
-| `radio-research-software` | Research acquisition, detection, and transient experiments |
+| `radio-research-software` | Research acquisition, detection, and transient experiments; notebooks imported by DSPIRA |
+| `lightwork` | LightWork memos. Its current work is on the `website-updates` branch and is not yet published under `rail.wvu.edu` |
 
-The lab build owns `/dspira-lessons/` compatibility paths for current lessons.
-The `/gr-dspira/` page points to the current software guide. Generated file aliases
-retain existing lesson downloads where supported.
+The legacy repositories (`wvurail.github.io`, `dspira`, `dspira-lessons`,
+`gr-dspira`, `os_radio_astro_hw`, `gr-radio_astro`) stay as restored and keep
+publishing at `wvurail.org`.
+
+`/dspira-lessons/` on this site holds redirect pages to `/dspira/`; downloads are
+served once, under `/dspira/`. The `/gr-dspira/` page points to the current
+software guide.
 
 The recovery releases were intentionally deleted on September 30, 2026. Their
 archive-dependent `/dspira-archive/`, `/cra/`, `/gr-transient/`, and
 `/dspira/history/sites/` publications are retired.
-See DSPIRA's [archive retirement record](https://github.com/WVURAIL/dspira/blob/main/.github/ARCHIVE_RETIREMENT.md) for current ownership and retained material.
+See DSPIRA's [archive retirement record](https://github.com/WVURAIL/dspira-site/blob/main/.github/ARCHIVE_RETIREMENT.md) for current ownership and retained material.
 
 ## Preserved material and current paths
 
@@ -53,12 +50,14 @@ software with older versions.
 The DSPIRA history page at `/dspira/history/` provides individual resources and
 historical context. These retained files live in the active repositories and do
 not require the deleted recovery releases. Keep original author credits,
-licenses, and historical bytes intact.
+licenses, and historical bytes intact. Links that cite an old commit of
+`dspira-software`, `dspira-hardware`, or `radio-research-software` resolve
+through `pinned-<commit>` tags in those repositories; keep the tags.
 
 Two input recordings referenced by historical notebooks were not found in the
 reachable repository histories. Recovery requests remain open in
-`radio-research-software` [issue 56](https://github.com/WVURAIL/radio-research-software/issues/56)
-and [issue 57](https://github.com/WVURAIL/radio-research-software/issues/57).
+`radio-research-software` [issue 1](https://github.com/WVURAIL/radio-research-software/issues/1)
+and [issue 2](https://github.com/WVURAIL/radio-research-software/issues/2).
 The notebooks and their saved results remain available.
 
 Discussion pages at `/dspira/forum/` link to GitHub Discussions. They do not embed
@@ -85,7 +84,7 @@ Before changing publishing or domain settings, verify:
 5. GitHub Actions deployment succeeds, followed by checks against the live site.
 
 A future domain change would also require University DNS coordination, changes to
-Squarespace forwarding, and updates to the canonical targets in DSPIRA's
+the `wvurail.org` Squarespace settings, and updates to the canonical targets in DSPIRA's
 `tools/publish_pages.py`, public resource links, and
 publishing workflows. Changing repository content alone does not change external
 DNS or forwarding settings.
