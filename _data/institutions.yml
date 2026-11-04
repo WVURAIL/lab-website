@@ -14,8 +14,7 @@ featured:
   - name: "Green Bank Observatory"
     url: "https://greenbankobservatory.org/"
     note: >
-      Home of our CHIME/FRB outrigger and the telescopes behind DSPIRA —
-      minutes from campus, inside the National Radio Quiet Zone.
+      Home of our CHIME/FRB outrigger and the telescopes behind DSPIRA, in the National Radio Quiet Zone.
   - name: "NRC Herzberg — Dominion Radio Astrophysical Observatory"
     url: "https://nrc.canada.ca/en/research-development/nrc-facilities/dominion-radio-astrophysical-observatory-research-facility"
     note: >
@@ -29,8 +28,7 @@ featured:
   - name: "McGill University"
     url: "https://www.mcgill.ca/"
     note: >
-      CHIME/FRB instrument and correlator partner — and where the ICE
-      system was born.
+      CHIME/FRB instrument and correlator partner, and the origin of the ICE system.
   - name: "University of British Columbia"
     url: "https://www.ubc.ca/"
     note: "CHIME analysis and operations partner from the pathfinder onward."

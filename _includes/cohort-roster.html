@@ -43,7 +43,6 @@ and the loop keeps the match obvious.
 {%- assign states = cohort.teachers | map: "state" | uniq -%}
 {%- assign returners = cohort.teachers | where_exp: "t", "t.returning" -%}
 
-<!-- ===================== COHORT SWITCHER ===================== -->
 <nav aria-label="DSPIRA cohorts" class="bg-wvu-not-quite-white border-bottom py-3">
    <div class="container">
       <div class="d-flex flex-wrap align-items-center small">
@@ -72,52 +71,19 @@ and the loop keeps the match obvious.
    </div>
 </nav>
 
-<!-- ===================== HERO ===================== -->
-<div class="bg-wvu-blue text-white py-7">
+<div class="interior-head">
    <div class="container">
       <div class="row">
-         <div class="col-24 col-lg-18">
-            <p class="fw-bold text-wvu-gold mb-3">Cohort archive</p>
-            <h1 class="antonia-light display-3 mb-4">
-               <span class="d-block antonia-light display-2 text-wvu-gold lh-1 mb-2">{{ page.year }}</span>
-               {{ page.headline }}
-            </h1>
-            <p class="fs-4 mb-0">{{ page.lead }}</p>
+         <div class="col-24 col-lg-17">
+            <h1 class="antonia-light interior-title text-wvu-blue mb-3">DSPIRA {{ page.year }}</h1>
+            <p class="mb-2">{{ page.lead }}</p>
+            <p class="small text-body-secondary mb-0">{{ cohort.teachers | size }} teachers from {{ states | size }} states{% if returners.size > 0 %}, {{ returners | size }} returning{% endif %}. Six weeks{% if page.where %} in {{ page.where | replace: " + ", " and " }}{% endif %}.</p>
          </div>
-      </div>
-
-      <div class="mt-5 pt-4 border-top border-white border-opacity-25">
-         <ul class="list-unstyled row g-4 mb-0">
-            <li class="col-12 col-md-8 col-lg-4">
-               <span class="d-block antonia-light display-5 text-wvu-gold lh-1 mb-1">{{ cohort.teachers | size }}</span>
-               <span class="fw-bold small">teachers</span>
-            </li>
-            <li class="col-12 col-md-8 col-lg-4">
-               <span class="d-block antonia-light display-5 text-wvu-gold lh-1 mb-1">{{ states | size }}</span>
-               <span class="fw-bold small">states</span>
-            </li>
-            {%- if returners.size > 0 %}
-            <li class="col-12 col-md-8 col-lg-4">
-               <span class="d-block antonia-light display-5 text-wvu-gold lh-1 mb-1">{{ returners | size }}</span>
-               <span class="fw-bold small">returning</span>
-            </li>
-            {%- endif %}
-            <li class="col-12 col-md-8 col-lg-4">
-               <span class="d-block antonia-light display-5 text-wvu-gold lh-1 mb-1">6</span>
-               <span class="fw-bold small">weeks</span>
-            </li>
-            {%- if page.where %}
-            <li class="col-24 col-md-16 col-lg-8 align-self-end">
-               <span class="fw-bold small">{{ page.where }}</span>
-            </li>
-            {%- endif %}
-         </ul>
       </div>
    </div>
 </div>
 
 {%- if page.cover %}
-<!-- ===================== COVER ===================== -->
 <figure class="figure d-block mb-0">
    <img src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt }}"
         width="{{ page.cover_w }}" height="{{ page.cover_h }}" decoding="async"
@@ -128,14 +94,12 @@ and the loop keeps the match obvious.
 </figure>
 {%- endif %}
 
-<!-- ===================== ROSTER ===================== -->
-<div class="py-6" id="cohort">
+<div class="py-5" id="cohort">
    <div class="container">
       <div class="row mb-5">
          <div class="col-24 col-lg-16">
-            <p class="fw-bold text-wvu-blue mb-2">Who was here</p>
-            <h2 class="antonia-light display-5 mb-3">The {{ page.year }} cohort</h2>
-            <p class="fs-5 text-body-secondary mb-0">{{ page.roster_intro | strip_newlines | strip }}</p>
+            <h2 class="antonia-light h2 mb-3">The {{ page.year }} cohort</h2>
+            <p class="mb-0">{{ page.roster_intro | strip_newlines | strip }}</p>
          </div>
       </div>
 

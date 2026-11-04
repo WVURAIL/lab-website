@@ -42,8 +42,8 @@ links are simpler: the file is in _site or it is not.
 
 SIBLING SITES
 
-/dspira/ and /lightwork/ are separate GitHub Pages
-projects served under this site's domain. They are never in _site, so looking
+/dspira/ is built from a separate repository and added to the published site
+after Jekyll runs. It is never in _site, so looking
 for a file would call every one of them broken. Those paths — the
 SIBLING_PREFIXES tuple — are fetched over HTTP on this site's own url, read
 from _config.yml, which is why the move to rail.wvu.edu needs no edit here.
@@ -82,7 +82,7 @@ BOT_CODES = {401, 403, 405, 406, 418, 429, 503}
 # Separate GitHub Pages projects served under this site's domain. Never in
 # _site, so these paths are fetched on the site's own url instead of looked
 # for on disk. Trailing slashes matter: /dspira-2017/ is this site's own page.
-SIBLING_PREFIXES = ("/dspira/", "/lightwork/")
+SIBLING_PREFIXES = ("/dspira/",)
 
 # Where the site's own url is read from. NOT a cutover item: when the site moves
 # to rail.wvu.edu the `url:` line in _config.yml changes and this follows it

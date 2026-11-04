@@ -28,7 +28,7 @@ cannot fall behind the site. Liquid stays Jekyll 3.9-safe.
 <div class="container py-5">
 
    <div class="no-print d-flex flex-wrap align-items-center gap-3 mb-5 pb-4 border-bottom">
-      <button type="button" class="btn btn-wvu-gold" data-action="print" hidden>Save as PDF</button>
+      <button type="button" class="btn btn-wvu-blue" data-action="print" hidden>Save as PDF</button>
       <span class="small text-body-secondary">Choose &ldquo;Save as PDF&rdquo; as the destination in the print dialog.</span>
       <a href="{{ '/bandura/' | relative_url }}" class="small ms-auto">&larr; Back to the faculty page</a>
    </div>
@@ -81,7 +81,7 @@ cannot fall behind the site. Liquid stays Jekyll 3.9-safe.
             {%- for h in cv.honors %}
             <li class="row py-2 border-bottom">
                <span class="col-24 col-md-4 small text-body-secondary">{{ h.year }}</span>
-               <span class="col-24 col-md-20">{{ h.title }} &mdash; {{ h.by }}</span>
+               <span class="col-24 col-md-20">{{ h.title }}, {{ h.by }}</span>
             </li>
             {%- endfor %}
          </ul>
@@ -91,7 +91,7 @@ cannot fall behind the site. Liquid stays Jekyll 3.9-safe.
             {%- for g in cv.funding %}
             <li class="row py-2 border-bottom">
                <span class="col-24 col-md-4 small text-body-secondary">{{ g.years }}</span>
-               <span class="col-24 col-md-20">&ldquo;{{ g.title }}&rdquo; &mdash; {{ g.agency }} {{ g.id }}, {{ g.role }}{% if g.amount %}, {{ g.amount }}{% endif %}.</span>
+               <span class="col-24 col-md-20">&ldquo;{{ g.title }}&rdquo;, {{ g.agency }} {{ g.id }}, {{ g.role }}{% if g.amount %}, {{ g.amount }}{% endif %}.</span>
             </li>
             {%- endfor %}
          </ul>
@@ -152,7 +152,7 @@ cannot fall behind the site. Liquid stays Jekyll 3.9-safe.
          <h2 class="h4 helvetica-neue-bold mt-5">Teaching</h2>
          <ul class="list-unstyled">
             {%- for course in cv.teaching %}
-            <li class="py-1">{{ course }} &mdash; West Virginia University</li>
+            <li class="py-1">{{ course }}, West Virginia University</li>
             {%- endfor %}
          </ul>
 
@@ -161,14 +161,14 @@ cannot fall behind the site. Liquid stays Jekyll 3.9-safe.
          <h3 class="h6 helvetica-neue-bold mt-4">Current graduate students</h3>
          <ul class="list-unstyled">
             {%- for person in site.data.people.grad %}
-            <li class="py-1">{{ person.name }} &mdash; {{ person.roles | first }}</li>
+            <li class="py-1">{{ person.name }}, {{ person.roles | first }}</li>
             {%- endfor %}
          </ul>
          {%- endif %}
          <h3 class="h6 helvetica-neue-bold mt-4">Graduated ({{ site.data.people.alumni.size }})</h3>
          <ul class="list-unstyled">
             {%- for person in site.data.people.alumni %}
-            <li class="py-1">{{ person.name }} &mdash; {{ person.publication.label }}, {{ person.publication.year }}:
+            <li class="py-1">{{ person.name }}, {{ person.publication.label }}, {{ person.publication.year }}:
                 &ldquo;{{ person.publication.title }}&rdquo;.{% if person.now %} <span class="text-body-secondary small">(now: {{ person.now }})</span>{% endif %}</li>
             {%- endfor %}
          </ul>
@@ -176,7 +176,7 @@ cannot fall behind the site. Liquid stays Jekyll 3.9-safe.
          <h3 class="h6 helvetica-neue-bold mt-4">Thesis and dissertation committees (member)</h3>
          <ul class="list-unstyled">
             {%- for c in cv.committees %}
-            <li class="py-1">{{ c.name }} &mdash; {{ c.degree }}, {{ c.year }}: &ldquo;{{ c.title }}&rdquo;.{% if c.chair %} (chair: {{ c.chair }}){% endif %}</li>
+            <li class="py-1">{{ c.name }}, {{ c.degree }}, {{ c.year }}: &ldquo;{{ c.title }}&rdquo;.{% if c.chair %} (chair: {{ c.chair }}){% endif %}</li>
             {%- endfor %}
          </ul>
          {%- endif %}

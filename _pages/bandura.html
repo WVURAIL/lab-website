@@ -32,8 +32,7 @@ row/col inside each <li> is layout only and does not replace the list semantics.
 {%- assign n_all = mine.size | plus: cv.pre_wvu_publications.size -%}
 {%- assign tel = cv.profile.phone | remove: "(" | remove: ")" | remove: "-" | remove: " " -%}
 
-<!-- ===================== HERO ===================== -->
-<div class="bg-wvu-blue text-white interior-head">
+<div class="interior-head">
    <div class="container">
       <div class="row">
          <div class="col-24 col-lg-6 mb-4 mb-lg-0">
@@ -42,31 +41,25 @@ row/col inside each <li> is layout only and does not replace the list semantics.
                  alt="Portrait of Kevin M. Bandura">
          </div>
          <div class="col-24 col-lg-18">
-            <p class="fw-bold text-wvu-gold mb-3">
-               Faculty &middot; Principal Investigator
-            </p>
-            <h1 class="antonia-light interior-title mb-4">{{ cv.profile.name }}</h1>
-            <p class="fs-5 mb-4">
-               Associate Professor in WVU's Lane Department of Computer Science and Electrical Engineering. Adjunct Professor of Physics and Astronomy at WVU. Member of the WVU <a class="text-white" href="https://gwac.wvu.edu/">Center for Gravitational Waves and Cosmology</a>.
+            <h1 class="antonia-light interior-title text-wvu-blue mb-4">{{ cv.profile.name }}</h1>
+            <p class="mb-4">
+               Associate Professor in WVU's Lane Department of Computer Science and Electrical Engineering. Adjunct Professor of Physics and Astronomy at WVU. Member of the WVU <a href="https://gwac.wvu.edu/">Center for Gravitational Waves and Cosmology</a>.
                Builds instruments for CHIME, its FRB outriggers, and HIRAX. These surveys probe dark energy through 21 cm intensity mapping and detect fast radio bursts.
             </p>
             <ul class="list-unstyled mb-4 lh-lg">
-               <li><a class="text-white" href="mailto:{{ cv.profile.email }}">{{ cv.profile.email }}</a></li>
-               <li><a class="text-white" href="tel:+1{{ tel }}">{{ cv.profile.phone }}</a></li>
+               <li><a href="mailto:{{ cv.profile.email }}">{{ cv.profile.email }}</a></li>
+               <li><a href="tel:+1{{ tel }}">{{ cv.profile.phone }}</a></li>
                <li>{{ cv.profile.office }}</li>
-               <li><a class="text-white" href="https://orcid.org/0000-0003-3772-2798">ORCID</a></li>
-               <li><a class="text-white" href="{{ cv.profile.scholar }}">Google Scholar</a></li>
+               <li><a href="https://orcid.org/0000-0003-3772-2798">ORCID</a></li>
+               <li><a href="{{ cv.profile.scholar }}">Google Scholar</a></li>
             </ul>
-            <a class="btn btn-wvu-gold me-2 mb-2" href="{{ '/bandura/cv/' | relative_url }}">Get CV</a>
-            <a class="btn btn-light me-2 mb-2" href="{{ '/publications/' | relative_url }}">Lab publications</a>
-            <a class="btn btn-light mb-2" href="{{ '/people/' | relative_url }}">Back to the lab</a>
+            <p class="mb-0"><a href="{{ '/bandura/cv/' | relative_url }}">CV</a>, <a href="{{ '/publications/' | relative_url }}">lab publications</a>, <a href="{{ '/people/' | relative_url }}">the lab</a></p>
          </div>
       </div>
    </div>
 </div>
 
-<!-- ===================== JUMP LINKS ===================== -->
-<div class="bg-wvu-not-quite-white py-4">
+<div class="pb-2">
    <div class="container">
       <nav aria-label="CV sections">
          <ul class="list-inline mb-0 lh-lg">
@@ -86,13 +79,11 @@ row/col inside each <li> is layout only and does not replace the list semantics.
    </div>
 </div>
 
-<!-- ===================== EDUCATION & APPOINTMENTS ===================== -->
-<div class="py-6" id="education">
+<div class="py-5" id="education">
    <div class="container">
       <div class="row">
          <div class="col-24 col-lg-12 mb-5 mb-lg-0">
-            <p class="fw-bold text-wvu-blue mb-2">Background</p>
-            <h2 class="antonia-light display-6 mb-4">Education</h2>
+            <h2 class="antonia-light h2 mb-4">Education</h2>
             <ul class="list-unstyled mb-0">
                {%- for e in cv.education %}
                <li class="border-top py-3">
@@ -117,8 +108,7 @@ row/col inside each <li> is layout only and does not replace the list semantics.
          </div>
 
          <div class="col-24 col-lg-12" id="appointments">
-            <p class="fw-bold text-wvu-blue mb-2">Positions held</p>
-            <h2 class="antonia-light display-6 mb-4">Appointments</h2>
+            <h2 class="antonia-light h2 mb-4">Appointments</h2>
             <ul class="list-unstyled mb-0">
                {%- for a in cv.appointments %}
                <li class="border-top py-3">
@@ -141,13 +131,11 @@ row/col inside each <li> is layout only and does not replace the list semantics.
    </div>
 </div>
 
-<!-- ===================== HONORS ===================== -->
-<div class="bg-wvu-not-quite-white py-6" id="honors">
+<div class="py-5" id="honors">
    <div class="container">
       <div class="row mb-4">
          <div class="col-24 col-lg-16">
-            <p class="fw-bold text-wvu-blue mb-2">Recognition</p>
-            <h2 class="antonia-light display-6">Honors and awards</h2>
+            <h2 class="antonia-light h2">Honors and awards</h2>
          </div>
       </div>
       <ul class="list-unstyled mb-0">
@@ -168,16 +156,13 @@ row/col inside each <li> is layout only and does not replace the list semantics.
    </div>
 </div>
 
-<!-- ===================== FUNDING ===================== -->
-<div class="py-6" id="funding">
+<div class="py-5" id="funding">
    <div class="container">
       <div class="row mb-4">
          <div class="col-24 col-lg-16">
-            <p class="fw-bold text-wvu-blue mb-2">Research support</p>
-            <h2 class="antonia-light display-6 mb-3">Funding <span class="fs-4 text-body-secondary">({{ cv.funding.size }})</span></h2>
-            <p class="fs-5 text-body-secondary mb-0">
-               Amounts are NSF obligated totals to date &mdash; public records; each award
-               links to its page in the NSF award search.
+            <h2 class="antonia-light h2 mb-3">Funding</h2>
+            <p class="mb-0">
+               Amounts are NSF obligated totals to date. Each award links to its page in the NSF award search.
             </p>
          </div>
       </div>
@@ -202,14 +187,12 @@ row/col inside each <li> is layout only and does not replace the list semantics.
    </div>
 </div>
 
-<!-- ===================== PUBLICATIONS ===================== -->
-<div class="bg-wvu-not-quite-white py-6" id="publications">
+<div class="py-5" id="publications">
    <div class="container">
       <div class="row mb-5">
          <div class="col-24 col-lg-16">
-            <p class="fw-bold text-wvu-blue mb-2">Complete record</p>
-            <h2 class="antonia-light display-6 mb-3">Publications <span class="fs-4 text-body-secondary">({{ n_all }})</span></h2>
-            <p class="fs-5 text-body-secondary mb-0">
+            <h2 class="antonia-light h2 mb-3">Publications</h2>
+            <p class="mb-0">
                {{ n_all }} papers with CHIME, its FRB outriggers, and HIRAX, plus earlier
                work from the Carnegie Mellon and McGill years. The WVU-era entries also
                appear on the <a href="{{ '/publications/' | relative_url }}">lab publication list</a>.
@@ -476,16 +459,13 @@ row/col inside each <li> is layout only and does not replace the list semantics.
    </div>
 </div>
 
-<!-- ===================== WHITE PAPERS ===================== -->
-<div class="py-6" id="white-papers">
+<div class="py-5" id="white-papers">
    <div class="container">
       <div class="row mb-4">
          <div class="col-24 col-lg-16">
-            <p class="fw-bold text-wvu-blue mb-2">Community planning</p>
-            <h2 class="antonia-light display-6 mb-3">White papers and reports <span class="fs-4 text-body-secondary">({{ cv.white_papers.size }})</span></h2>
-            <p class="fs-5 text-body-secondary mb-0">
-               Decadal-survey and long-range-plan submissions &mdash; the PUMA concept, CHORD,
-               and the intensity-mapping program going back to Astro2010.
+            <h2 class="antonia-light h2 mb-3">White papers and reports</h2>
+            <p class="mb-0">
+               Decadal-survey and long-range-plan submissions on the PUMA concept, CHORD and the intensity-mapping program, going back to Astro2010.
             </p>
          </div>
       </div>
@@ -514,13 +494,11 @@ row/col inside each <li> is layout only and does not replace the list semantics.
    </div>
 </div>
 
-<!-- ===================== TEACHING ===================== -->
-<div class="bg-wvu-not-quite-white py-6" id="teaching">
+<div class="py-5" id="teaching">
    <div class="container">
       <div class="row">
          <div class="col-24 col-lg-16">
-            <p class="fw-bold text-wvu-blue mb-2">In the classroom</p>
-            <h2 class="antonia-light display-6 mb-4">Teaching</h2>
+            <h2 class="antonia-light h2 mb-4">Teaching</h2>
             <ul class="list-unstyled mb-4">
                {%- for course in cv.teaching %}
                <li class="border-top py-3">
@@ -532,30 +510,27 @@ row/col inside each <li> is layout only and does not replace the list semantics.
             <p class="mb-0">
                Course syllabi:
                <a href="https://researchrepository.wvu.edu/wvu_syllabi/5918/">EE 221 (Fall 2018)</a> &middot;
-               <a href="https://researchrepository.wvu.edu/wvu_syllabi/11535/">EE 591B &mdash; DSP for Radio Astronomy (Spring 2017)</a>.
+               <a href="https://researchrepository.wvu.edu/wvu_syllabi/11535/">EE 591B, DSP for Radio Astronomy (Spring 2017)</a>.
             </p>
          </div>
       </div>
    </div>
 </div>
 
-<!-- ===================== STUDENTS / ADVISING ===================== -->
-<div class="py-6" id="students">
+<div class="py-5" id="students">
    <div class="container">
       <div class="row mb-5">
          <div class="col-24 col-lg-16">
-            <p class="fw-bold text-wvu-blue mb-2">Advising</p>
-            <h2 class="antonia-light display-6 mb-3">Graduate students</h2>
+            <h2 class="antonia-light h2 mb-3">Graduate students</h2>
             {%- comment %}people.grad is empty right now, so the lead must not promise a
             "current researchers" list the page cannot show. Both wordings are correct
             for their data state.{% endcomment -%}
-            <p class="fs-5 text-body-secondary mb-0">
+            <p class="mb-0">
                {%- if site.data.people.grad and site.data.people.grad.size > 0 %}
                Current researchers, then every graduate of the lab with a link to their
-               thesis or dissertation &mdash; all also on the
+               thesis or dissertation, all also on the
                {%- else %}
-               Every graduate of the lab, with a link to their thesis or dissertation
-               &mdash; all also on the
+               Every graduate of the lab, with a link to their thesis or dissertation, all also on the
                {%- endif %}
                <a href="{{ '/people/' | relative_url }}">people page</a>.
             </p>
@@ -635,13 +610,11 @@ row/col inside each <li> is layout only and does not replace the list semantics.
    </div>
 </div>
 
-<!-- ===================== TALKS & MEMBERSHIPS ===================== -->
-<div class="bg-wvu-not-quite-white py-6" id="service">
+<div class="py-5" id="service">
    <div class="container">
       <div class="row">
          <div class="col-24 col-lg-8 mb-5 mb-lg-0">
-            <p class="fw-bold text-wvu-blue mb-2">Service</p>
-            <h2 class="antonia-light display-6 mb-4">Professional memberships</h2>
+            <h2 class="antonia-light h2 mb-4">Professional memberships</h2>
             <ul class="list-unstyled mb-0">
                {%- for m in cv.memberships.items %}
                <li class="border-top py-3">{{ m }}</li>
@@ -649,8 +622,7 @@ row/col inside each <li> is layout only and does not replace the list semantics.
             </ul>
          </div>
          <div class="col-24 col-lg-16">
-            <p class="fw-bold text-wvu-blue mb-2">Invited and contributed</p>
-            <h2 class="antonia-light display-6 mb-4">Selected talks and posters</h2>
+            <h2 class="antonia-light h2 mb-4">Selected talks and posters</h2>
             {%- comment %}The list is sparse between 2016 and 2025 — those talks have not
             been compiled yet. Add to cv.yml presentations as they turn up; the
             "Selected" in the heading covers the gap meanwhile.{% endcomment %}
@@ -664,15 +636,13 @@ row/col inside each <li> is layout only and does not replace the list semantics.
    </div>
 </div>
 
-<!-- ===================== PROFILES ELSEWHERE ===================== -->
-<div class="py-6" id="links">
+<div class="py-5" id="links">
    <div class="container">
       <div class="row mb-4">
          <div class="col-24 col-lg-16">
-            <p class="fw-bold text-wvu-blue mb-2">Elsewhere</p>
-            <h2 class="antonia-light display-6 mb-3">Profiles and links</h2>
-            <p class="fs-5 text-body-secondary mb-0">
-               The same person, everywhere else &mdash; academic profiles, university pages,
+            <h2 class="antonia-light h2 mb-3">Profiles and links</h2>
+            <p class="mb-0">
+               Academic profiles, university pages,
                and course listings.
             </p>
          </div>
@@ -687,14 +657,12 @@ row/col inside each <li> is layout only and does not replace the list semantics.
    </div>
 </div>
 
-<!-- ===================== MEDIA ===================== -->
-<div class="bg-wvu-not-quite-white py-6" id="media">
+<div class="py-5" id="media">
    <div class="container">
       <div class="row mb-4">
          <div class="col-24 col-lg-16">
-            <p class="fw-bold text-wvu-blue mb-2">Press</p>
-            <h2 class="antonia-light display-6 mb-3">In the media <span class="fs-4 text-body-secondary">({{ cv.media.size }})</span></h2>
-            <p class="fs-5 text-body-secondary mb-0">
+            <h2 class="antonia-light h2 mb-3">In the media</h2>
+            <p class="mb-0">
                University news and press coverage of the lab's instruments and results,
                2017 to now.
             </p>
@@ -718,23 +686,6 @@ row/col inside each <li> is layout only and does not replace the list semantics.
    </div>
 </div>
 
-<!-- ===================== ABOUT THIS PAGE ===================== -->
-<div class="bg-wvu-blue text-white py-6">
-   <div class="container">
-      <div class="row align-items-center">
-         <div class="col-24 col-lg-16 mb-4 mb-lg-0">
-            <p class="fw-bold text-wvu-gold mb-2">About this page</p>
-            <h2 class="antonia-light display-6 mb-2">A living CV</h2>
-            <p class="fs-5 mb-0">
-               This page is Kevin's CV of record. It uses the same data as the lab's publication and people pages.
-               It currently lists {{ mine.size }} WVU-era papers and {{ site.data.people.alumni.size }} graduates. A print-ready copy is always one
-               click away via <a class="text-white" href="{{ '/bandura/cv/' | relative_url }}">Get CV</a>.
-            </p>
-         </div>
-         <div class="col-24 col-lg-8 text-lg-end">
-            <a class="btn btn-wvu-gold mb-2" href="{{ '/publications/' | relative_url }}">Lab publications</a>
-            <a class="btn btn-light mb-2" href="{{ '/people/' | relative_url }}">The lab</a>
-         </div>
-      </div>
-   </div>
+<div class="container py-5">
+   <p class="mb-0">This page uses the same data as the lab's publication and people pages. It lists {{ mine.size }} WVU-era papers and {{ site.data.people.alumni.size }} graduates. A <a href="{{ '/bandura/cv/' | relative_url }}">print-ready CV</a> is also available.</p>
 </div>

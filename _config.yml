@@ -27,7 +27,7 @@ contact:
   fax_note: Lane Department
 
 description: >
-  RAIL develops engineering and science solutions for radio astronomy. The group belongs to West Virginia University's Lane Department of Computer Science and Electrical Engineering. It is also part of the WVU Center for Gravitational Waves and Cosmology.
+  RAIL builds receivers, digital systems and software for radio telescopes. We are part of the Lane Department of Computer Science and Electrical Engineering and the WVU Center for Gravitational Waves and Cosmology.
 
 baseurl: ""                     # subpath of the site, e.g. /blog (empty for a root domain)
 # Canonical production origin, aligned with the CNAME file. Absolute page URLs

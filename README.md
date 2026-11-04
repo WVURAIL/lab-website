@@ -42,7 +42,7 @@ code.
 | --- | --- |
 | `_data/people.yml` | **All lab members** (PI, grad students, student workers, alumni). Renders `/people/`, the PI block on the home page, the contact page, and the advising section of `/bandura/`. |
 | `_data/nav.yml` | **The four primary navigation links**, used by the masthead and the footer's Site Menu. Contact is appended automatically. |
-| `_data/sites.yml` | **Where we work** — the four sites and the instruments at each. Renders `/where-we-work/`; the home page shows only the count. |
+| `_data/sites.yml` | **Where we work** — the four sites and the instruments at each. Renders `/where-we-work/`. |
 | `_data/publications.yml` | **Papers.** Hand-curated; see the comments at the top of the file. Renders `/publications/`, the home-page list, and the WVU-era publications on `/bandura/` and `/bandura/cv/`. |
 | `_data/education.yml` | **DSPIRA** — everything on `/education/`, plus the roster, counts and year navigation of the three cohort pages. The lesson count is written here, once. |
 | `_data/cv.yml` | **Kevin Bandura's CV of record.** Everything on `/bandura/` and `/bandura/cv/` that is not already in `publications.yml` or `people.yml`. The header comment explains what belongs there. |

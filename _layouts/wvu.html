@@ -75,10 +75,8 @@ pagination rules keep a heading with what follows it and a citation on one
 page.
 {% endcomment -%}
 <style>
-.interior-head { padding: 2rem 0; }
-.interior-title { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; }
-.program-history summary { cursor: pointer; }
-@media (max-width: 767px) { .interior-head { padding: 1.5rem 0; } }
+.interior-head { padding: 3rem 0 1rem; }
+.interior-title { font-size: clamp(1.9rem, 3.4vw, 2.5rem); line-height: 1.15; }
 
   main :not(pre) > code { color: inherit; }
   .pub-filter { display: none; }
@@ -130,7 +128,6 @@ page.
 
 <a href="#wvu-main-content" class="visually-hidden-focusable">Skip to main content</a>
 
-<!-- ============ MASTHEAD: the standard lockup, unit name as TEXT ============ -->
 <header class="bg-wvu-blue">
    <div class="wvu-masthead">
       <div class="container">
@@ -194,7 +191,6 @@ page.
 <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/wvu-design-system/navigation.min.js' | relative_url }}" defer></script>
 
-<!-- ============ FOOTER ============ -->
 <footer>
    <div class="py-6 bg-wvu-coal text-white">
       <div class="container">
@@ -235,20 +231,14 @@ page.
             </div>
 
             <div class="col-md-6 col-xl-4 mb-4 mb-md-0">
-               <h2 class="h6 fw-bold text-wvu-gold mb-3">Quicklinks</h2>
-               {%- comment %}
-               The old footer's Resources column, kept: without these three the
-               collaborators, faculty and tools pages are one nav step away
-               from unreachable. /dspira/ and /lightwork/ are sibling
-               GitHub Pages sites on the same host — root-absolute on purpose.
-               {% endcomment -%}
+               <h2 class="h6 fw-bold text-wvu-gold mb-3">More</h2>
                <ul class="list-unstyled lh-sm">
                   <li class="mb-3"><a class="text-decoration-none" href="{{ '/who-we-work-with/' | relative_url }}">Collaborators</a></li>
                   <li class="mb-3"><a class="text-decoration-none" href="{{ '/bandura/' | relative_url }}">Faculty page and CV</a></li>
                   <li class="mb-3"><a class="text-decoration-none" href="{{ '/tools/' | relative_url }}">Lab tools</a></li>
                   <li class="mb-3"><a class="text-decoration-none" href="/dspira/">DSPIRA lessons</a></li>
                   <li class="mb-3"><a class="text-decoration-none" href="https://www.youtube.com/@dspira">DSPIRA on YouTube</a></li>
-                  <li class="mb-3"><a class="text-decoration-none" href="/lightwork/">LightWork</a></li>
+                  <li class="mb-3"><a class="text-decoration-none" href="https://wvurail.org/lightwork/">LightWork</a></li>
                   <li class="mb-3"><a class="text-decoration-none" href="https://github.com/WVURAIL">RAIL code on GitHub</a></li>
                </ul>
             </div>

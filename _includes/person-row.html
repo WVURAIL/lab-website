@@ -1,0 +1,12 @@
+<div class="person mb-4">
+   <h2 class="h5 helvetica-neue-bold mb-1">{{ include.person.name }}</h2>
+   {%- for role in include.person.roles %}
+   <p class="mb-0">{{ role }}</p>
+   {%- endfor %}
+   {%- if include.person.bio %}
+   <p class="mt-2 mb-0">{{ include.person.bio | strip_newlines | strip }}</p>
+   {%- endif %}
+   {%- if include.person.email %}
+   <p class="mb-0"><a href="mailto:{{ include.person.email }}">{{ include.person.email }}</a></p>
+   {%- endif %}
+</div>

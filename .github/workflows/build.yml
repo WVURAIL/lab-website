@@ -105,7 +105,7 @@ jobs:
         # researcher card and the open-position card all carry it.
         check "people cards"        people/index.html       'class="person '  2
         check "alumni rows"         people/index.html       '<li class="border-bottom py-4">' 5
-        check "site cards"          where-we-work/index.html 'class="card h-100 border-0 bg-wvu-not-quite-white"' 4
+        check "site lists"          where-we-work/index.html 'class="site ' 4
         # The cohort-roster include looks its roster up in _data/education.yml
         # by year. If that lookup ever misses, the page still builds — it just
         # renders with no names and a blank stats row. Assert the names are
@@ -135,8 +135,6 @@ jobs:
           echo "::error::%COUNT% reached the built site — a `replace` filter is missing"
           exit 1
         fi
-        n=$(grep -c 'Lessons published' _site/education/index.html || true)
-        [ "$n" -ge 1 ] || { echo "::error::the lessons stat tile is gone from /education/"; exit 1; }
         echo "No %COUNT% left in the output."
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:

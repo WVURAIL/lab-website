@@ -2,7 +2,7 @@
 layout: wvu
 title: Who We Work With
 permalink: /who-we-work-with/
-description: The observatories, universities, and institutes that appear alongside WVU RAIL across our publications — from Green Bank to the Karoo.
+description: The observatories, universities and institutes that appear with WVU RAIL in our publications.
 meta_title: "Research Collaborators and Institutions | WVU RAIL"
 ---
 {%- comment %}
@@ -32,36 +32,28 @@ reason the lead says "roughly".
 {%- assign total = 3 | plus: inst.featured.size -%}
 {%- for g in inst.groups %}{% assign total = total | plus: g.names.size %}{% endfor -%}
 
-<!-- ===================== PAGE HEAD ===================== -->
-<div class="bg-wvu-blue text-white interior-head">
+<div class="interior-head">
    <div class="container">
       <div class="row">
          <div class="col-24 col-lg-16">
-            <p class="fw-bold text-wvu-gold mb-3">Collaborations</p>
-            <h1 class="antonia-light interior-title mb-4">Who we work with</h1>
-            <p class="fs-4 mb-4">
-               Instruments like CHIME, its outriggers, and HIRAX only exist because many
-               institutions build them together. Author lists from {{ site.data.publications.size }} lab publications include roughly {{ total }} institutions across 15+ countries.
-               These include our co-authors' institutions, telescope sites, and funding partners.
+            <h1 class="antonia-light interior-title text-wvu-blue mb-3">Who we work with</h1>
+            <p class="mb-0">
+               CHIME, its outriggers and HIRAX are built by many institutions together. The author lists of our {{ site.data.publications.size }} publications have roughly {{ total }} institutions in more than 15 countries, counting co-authors' institutions, telescope sites and funding partners.
             </p>
-            <a href="{{ '/where-we-work/' | relative_url }}" class="btn btn-wvu-gold me-2">Where we work</a>
-            <a href="{{ '/publications/' | relative_url }}" class="btn btn-light">Browse publications</a>
          </div>
       </div>
    </div>
 </div>
 
-<!-- ===================== ANCHOR PARTNERS ===================== -->
 {%- if inst.featured and inst.featured.size > 0 %}
-<div class="py-6" id="featured">
+<div class="py-5" id="featured">
    <div class="container">
       <div class="row mb-4">
          <div class="col-24 col-lg-16">
-            <p class="fw-bold text-wvu-blue mb-2">Anchor partners</p>
-            <h2 class="antonia-light display-5">
-               Facilities and frequent collaborators <span class="text-body-secondary">{{ inst.featured.size }}</span>
+            <h2 class="antonia-light h2">
+               Facilities and frequent collaborators
             </h2>
-            <p class="fs-5 text-body-secondary mb-0">
+            <p class="mb-0">
                The places our hardware lives and the groups we build with most,
                paper after paper.
             </p>
@@ -94,15 +86,13 @@ reason the lead says "roughly".
 </div>
 {%- endif %}
 
-<!-- ===================== EVERYONE, BY REGION ===================== -->
 {%- if inst.groups and inst.groups.size > 0 %}
-<div class="bg-wvu-not-quite-white py-6" id="all">
+<div class="py-5" id="all">
    <div class="container">
       <div class="row mb-4">
          <div class="col-24 col-lg-16">
-            <p class="fw-bold text-wvu-blue mb-2">The full list</p>
-            <h2 class="antonia-light display-5">Every institution in our papers</h2>
-            <p class="fs-5 text-body-secondary mb-0">
+            <h2 class="antonia-light h2">Every institution in our papers</h2>
+            <p class="mb-0">
                Author affiliations across the publication list, grouped by region.
                Our home institutions appear first: WVU and its Center for Gravitational Waves and Cosmology. Our Green Bank and Marshall neighbors also lead the page.
             </p>
