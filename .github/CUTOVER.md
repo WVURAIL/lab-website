@@ -26,9 +26,11 @@ unchanged, so existing citations and bookmarks keep working.
 | `radio-research-software` | Research acquisition, detection, and transient experiments; notebooks imported by DSPIRA |
 | `lightwork` | Memo source for the standalone series and the versioned copy built at `/lightwork/` |
 
-The legacy repositories (`wvurail.github.io`, `dspira`, `dspira-lessons`,
-`gr-dspira`, `os_radio_astro_hw`, `gr-radio_astro`) stay as restored and keep
-publishing at `wvurail.org`.
+Keep all nine legacy repositories active. The lab, DSPIRA program, lessons,
+JupyterLite, CRA and transient sites continue to serve their original pages
+on `wvurail.org`. The older GNU Radio and hardware repositories retain their
+source histories. Use optional links to the university site. Leave the original
+pages and their download addresses in place.
 
 `/dspira-lessons/` on this site holds redirect pages to `/dspira/`; downloads are
 served once, under `/dspira/`. The `/gr-dspira/` page points to the current
@@ -54,7 +56,7 @@ licenses, and historical bytes intact. Links that cite an old commit of
 `dspira-software`, `dspira-hardware`, or `radio-research-software` resolve
 through `pinned-<commit>` tags in those repositories; keep the tags.
 
-Two input recordings referenced by historical notebooks were not found in the
+Three recording files referenced by historical notebooks were not found in the
 reachable repository histories. Recovery requests remain open in
 `radio-research-software` [issue 1](https://github.com/WVURAIL/radio-research-software/issues/1)
 and [issue 2](https://github.com/WVURAIL/radio-research-software/issues/2).

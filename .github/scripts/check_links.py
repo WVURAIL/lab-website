@@ -42,17 +42,15 @@ links are simpler: the file is in _site or it is not.
 
 SIBLING SITES
 
-/dspira/ is built from a separate repository and added to the published site
-after Jekyll runs. It is never in _site, so looking
-for a file would call every one of them broken. Those paths — the
+The lab assembles /dspira/ and /lightwork/ from other repositories after
+Jekyll runs. The weekly Links job builds only the lab, so it checks those
+paths on the deployed server. Those paths — the
 SIBLING_PREFIXES tuple — are fetched over HTTP on this site's own url, read
 from _config.yml, which is why the move to rail.wvu.edu needs no edit here.
 With --offline they are listed as "sibling site, not checked" and never failed
 on.
 
-A soft 404 — a server answering 200 with a "this moved" or parent page — is not
-detectable from a status code and this will call it OK. The NRAO PING links on
-this site are exactly that shape. Only eyes catch those.
+A status code alone cannot distinguish a working page from a soft 404.
 """
 
 import argparse
@@ -79,10 +77,9 @@ UNVERIFIABLE = ("drive.google.com", "docs.google.com", "forms.gle",
 # Answers that mean "I can see you are a robot", not "this is gone".
 BOT_CODES = {401, 403, 405, 406, 418, 429, 503}
 
-# Separate GitHub Pages projects served under this site's domain. Never in
-# _site, so these paths are fetched on the site's own url instead of looked
-# for on disk. Trailing slashes matter: /dspira-2017/ is this site's own page.
-SIBLING_PREFIXES = ("/dspira/",)
+# These paths arrive after the lab-only build. Include a trailing slash
+# to keep local pages such as /dspira-2017/ in the local checks.
+SIBLING_PREFIXES = ("/dspira/", "/lightwork/")
 
 # Where the site's own url is read from. NOT a cutover item: when the site moves
 # to rail.wvu.edu the `url:` line in _config.yml changes and this follows it

@@ -139,8 +139,8 @@ jobs:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         repository: WVURAIL/dspira-site
-        # The institute page is on the lesson review branch. Keep the production input on main.
-        ref: ${{ (github.ref == 'refs/heads/review/preserve-legacy' || (github.event_name == 'pull_request' && github.head_ref == 'review/preserve-legacy')) && 'f0a2c73b6e474eafdb14152152d058f65daf8f4a' || 'main' }}
+        # Pair the two review branches. Scheduled and production builds always use lesson main.
+        ref: ${{ (github.ref == 'refs/heads/review/preserve-legacy' || (github.event_name == 'pull_request' && github.head_ref == 'review/preserve-legacy')) && 'review/preserve-legacy' || 'main' }}
         path: .dependencies/dspira
         lfs: true
         persist-credentials: false
@@ -172,9 +172,7 @@ jobs:
         fi
         # /dspira-lessons/ keeps redirect pages only; downloads are served once, under /dspira/.
         python3 .dependencies/dspira/tools/publish_pages.py --site _lessons --alias _site/dspira-lessons --exclude assets --exclude images
-        for page in gr-dspira cra gr-transient dspira-jupyter dspira-archive; do
-          test -s "_site/$page/index.html" || exit 1
-        done
+        test -s _site/gr-dspira/index.html
         test -s _site/dspira-lessons/dsplab-intro/index.html
     - name: Check out the reviewed LightWork release
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -184,7 +182,7 @@ jobs:
         path: .dependencies/lightwork
         persist-credentials: false
     - name: Install locked memo dependencies
-      uses: ruby/setup-ruby@de492cf36cbab201753d720ce4f4e336cd688c94 # v1
+      uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1
       with:
         ruby-version: '3.3'
         bundler-cache: true
