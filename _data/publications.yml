@@ -232,13 +232,15 @@
   type: journal
 - year: 2024
   title: Do All Fast Radio Bursts Repeat? Constraints from CHIME/FRB Far Sidelobe FRBs
-  authors: CHIME/FRB Collaboration, incl. K. Bandura
+  authors: H.-H. Lin, P. Scholz, C. Ng, et al., incl. K. Bandura
   venue: The Astrophysical Journal
   ref: ApJ 975, 75
   doi: 10.3847/1538-4357/ad779d
+  # The authors merged arXiv:2307.05262 into this paper in version 3.
   arxiv: '2307.05261'
   people:
   - K. Bandura
+  - J. Kania
   - K. Khairy
   type: journal
 - year: 2024
@@ -302,17 +304,6 @@
   people:
   - K. Bandura
   type: journal
-- year: 2023
-  title: Constraints on the Intergalactic and Local Dispersion Measure of Fast Radio Bursts with the CHIME/FRB
-    far side-lobe events
-  authors: H.-H. Lin, P. Scholz, C. Ng, et al.
-  venue: arXiv preprint
-  arxiv: '2307.05262'
-  people:
-  - J. Kania
-  - K. Khairy
-  preprint: true
-  type: preprint
 - year: 2023
   title: Detection of Cosmological 21 cm Emission with the Canadian Hydrogen Intensity Mapping Experiment
   authors: CHIME Collaboration, incl. K. Bandura

@@ -285,7 +285,7 @@ row/col inside each <li> is layout only and does not replace the list semantics.
       </ul>
 
       {%- if n_unref > 0 %}
-      <h3 class="h4 helvetica-neue-bold mb-3">Research notes and preprints <span class="fs-6 text-body-secondary">({{ n_unref }})</span></h3>
+      <h3 class="h4 helvetica-neue-bold mb-3">{% include notes-heading.html notes=my_notes preprints=my_preprints %} <span class="fs-6 text-body-secondary">({{ n_unref }})</span></h3>
       <ul class="list-unstyled mb-5">
          {%- for pub in my_notes %}
          <li class="border-top py-3">

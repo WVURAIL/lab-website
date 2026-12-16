@@ -114,7 +114,7 @@ cannot fall behind the site. Liquid stays Jekyll 3.9-safe.
          </ol>
 
          {%- if n_unref > 0 %}
-         <h3 class="h6 helvetica-neue-bold mt-4">Research notes and preprints ({{ n_unref }})</h3>
+         <h3 class="h6 helvetica-neue-bold mt-4">{% include notes-heading.html notes=my_notes preprints=my_preprints %} ({{ n_unref }})</h3>
          <ol class="small">
             {%- for p in my_notes %}
             <li class="mb-2">{{ p.authors }}, &ldquo;{{ p.title }},&rdquo; <em>{{ p.venue }}</em>{% if p.ref %}, {{ p.ref }}{% endif %} ({{ p.year }}){% if p.doi %}, doi:{{ p.doi }}{% elsif p.arxiv %}, arXiv:{{ p.arxiv }}{% endif %}.</li>
