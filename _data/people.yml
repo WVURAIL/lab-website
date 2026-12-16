@@ -32,9 +32,6 @@ alumni:
   # Verified against the WVU Research Repository (researchrepository.wvu.edu/etd).
   # Newest first. `year` is the degree year. `now:` is the person's current
   # position, shown on /people/ and on the faculty CV (filled Aug 2026).
-  # review: John Metzger's `now:` is deliberately absent — his LinkedIn showed
-  # no position since graduating when checked (Aug 2026). Revisit in a few
-  # months; everyone else's is filled.
   - name: "Kalyani B. Bhopi"
     now: "Postdoctoral Fellow, Academia Sinica (Taiwan)"
     publication:
@@ -44,6 +41,7 @@ alumni:
       url: "https://researchrepository.wvu.edu/etd/13349/"
 
   - name: "John W. Metzger"
+    now: "Electrical Engineer, Nokomis, Inc."
     publication:
       label: "M.S. Thesis"
       year: 2026
