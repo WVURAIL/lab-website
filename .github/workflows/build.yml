@@ -139,8 +139,7 @@ jobs:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         repository: WVURAIL/dspira-site
-        # Pair the two review branches. Scheduled and production builds always use lesson main.
-        ref: ${{ (github.ref == 'refs/heads/review/preserve-legacy' || (github.event_name == 'pull_request' && github.head_ref == 'review/preserve-legacy')) && 'review/preserve-legacy' || 'main' }}
+        ref: main
         path: .dependencies/dspira
         lfs: true
         persist-credentials: false
