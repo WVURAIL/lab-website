@@ -139,7 +139,8 @@ jobs:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         repository: WVURAIL/dspira-site
-        ref: main
+        # The institute page is on the lesson review branch. Keep the production input on main.
+        ref: ${{ (github.ref == 'refs/heads/review/preserve-legacy' || (github.event_name == 'pull_request' && github.head_ref == 'review/preserve-legacy')) && 'f0a2c73b6e474eafdb14152152d058f65daf8f4a' || 'main' }}
         path: .dependencies/dspira
         lfs: true
         persist-credentials: false
@@ -225,6 +226,8 @@ jobs:
           du -sb _site/* | sort -nr | head -n 10
           exit 1
         fi
+    - name: Check internal links in the assembled site
+      run: python3 .github/site-tools/scripts/check_links.py --site _site --url https://rail.wvu.edu/
     - name: Check production settings
       run: |
         test -s _site/index.html
