@@ -68,7 +68,7 @@ from concurrent.futures import ThreadPoolExecutor
 TIMEOUT = 25
 WORKERS = 8
 UA = ("Mozilla/5.0 (compatible; wvurail-link-check/1.0; "
-      "+https://github.com/WVURAIL/wvurail.github.io)")
+      "+https://rail.wvu.edu/)")
 
 # Hosts whose 200 means little.
 UNVERIFIABLE = ("drive.google.com", "docs.google.com", "forms.gle",

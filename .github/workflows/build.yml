@@ -166,9 +166,14 @@ jobs:
         python3 .dependencies/dspira/tools/test_publish_assets.py
         python3 .dependencies/dspira/tools/publish_assets.py --site _lessons
         python3 .dependencies/dspira/tools/check_notebook_pages.py --site _lessons
+        if [ -f .dependencies/dspira/tools/check_forum.rb ]; then
+          ruby .dependencies/dspira/tools/check_forum.rb _lessons
+        fi
         # /dspira-lessons/ keeps redirect pages only; downloads are served once, under /dspira/.
         python3 .dependencies/dspira/tools/publish_pages.py --site _lessons --alias _site/dspira-lessons --exclude assets --exclude images
-        test -s _site/gr-dspira/index.html
+        for page in gr-dspira cra gr-transient dspira-jupyter dspira-archive; do
+          test -s "_site/$page/index.html" || exit 1
+        done
         test -s _site/dspira-lessons/dsplab-intro/index.html
     - name: Publish the lessons at /dspira/
       run: |

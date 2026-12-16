@@ -45,7 +45,7 @@ ALL_LESSONS = LESSONS + "all/"
 MODULE_INDEX = ALL_LESSONS
 EDUCATION_YML = "_data/education.yml"
 TIMEOUT = 30
-UA = "WVU RAIL lesson-count check (+https://github.com/WVURAIL/wvurail.github.io)"
+UA = "WVU RAIL lesson-count check (+https://rail.wvu.edu/)"
 
 
 def declared_count(path=EDUCATION_YML):
