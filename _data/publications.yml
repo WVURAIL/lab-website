@@ -76,16 +76,17 @@
   highlight: true
   type: journal
 - year: 2026
-  title: PEACC - Precision Emitter for 21 cm Array Coherent Calibration
+  title: PEACC—Precision Emitter for 21 cm Array Coherent Calibration
   authors: K. Bhopi, M. Cole, M. Helfenbein, W. Tyndall, A. Whitmer, K. Bandura, L. Newburgh
-  venue: arXiv preprint
+  venue: The Astronomical Journal
+  ref: AJ 172, 285
+  doi: 10.3847/1538-3881/aeab9c
   arxiv: '2604.09859'
   people:
   - K. Bandura
   - K. Bhopi
-  preprint: true
   highlight: true
-  type: preprint
+  type: journal
 - year: 2026
   title: The Second CHIME/FRB Catalog of Fast Radio Bursts
   authors: CHIME/FRB Collaboration, incl. K. Bandura
