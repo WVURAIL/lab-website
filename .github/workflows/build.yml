@@ -175,6 +175,40 @@ jobs:
           test -s "_site/$page/index.html" || exit 1
         done
         test -s _site/dspira-lessons/dsplab-intro/index.html
+    - name: Check out the reviewed LightWork release
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        repository: WVURAIL/lightwork
+        ref: 04c7f301d86251973a2d71e04df5eff38baac15a
+        path: .dependencies/lightwork
+        persist-credentials: false
+    - name: Install locked memo dependencies
+      uses: ruby/setup-ruby@de492cf36cbab201753d720ce4f4e336cd688c94 # v1
+      with:
+        ruby-version: '3.3'
+        bundler-cache: true
+      env:
+        BUNDLE_GEMFILE: ${{ github.workspace }}/.dependencies/lightwork/Gemfile
+    - name: Build and validate all memo downloads
+      working-directory: .dependencies/lightwork
+      env:
+        BUNDLE_GEMFILE: ${{ github.workspace }}/.dependencies/lightwork/Gemfile
+        JEKYLL_ENV: production
+        GITHUB_TOKEN: ''
+      run: |
+        set -euo pipefail
+        python3 scripts/build_memo_index.py --check
+        python3 -m unittest discover -s tests
+        bundle exec jekyll build --trace --baseurl /lightwork
+        python3 scripts/publish_assets.py --site _site
+        python3 scripts/check_site.py --site _site --baseurl /lightwork
+    - name: Include memo targets at /lightwork/ before the site size check
+      run: |
+        set -euo pipefail
+        python3 -m pip install pypdf==6.21.4
+        python3 -m unittest discover -s .github/scripts -p test_include_lightwork.py -v
+        python3 .github/scripts/include_lightwork.py .dependencies/lightwork/_site .dependencies/lightwork/docs/file-map.json _site/lightwork
+        test -s _site/lightwork/index.html
     - name: Publish the lessons at /dspira/
       run: |
         set -euo pipefail

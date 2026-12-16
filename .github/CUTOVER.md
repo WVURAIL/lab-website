@@ -24,7 +24,7 @@ unchanged, so existing citations and bookmarks keep working.
 | `dspira-software` | Maintained telescope applications and observation-processing tools |
 | `dspira-hardware` | Maintained amplifier designs and assembly references imported by DSPIRA |
 | `radio-research-software` | Research acquisition, detection, and transient experiments; notebooks imported by DSPIRA |
-| `lightwork` | LightWork memos. Its current work is on the `website-updates` branch and is not yet published under `rail.wvu.edu` |
+| `lightwork` | Memo source for the standalone series and the versioned copy built at `/lightwork/` |
 
 The legacy repositories (`wvurail.github.io`, `dspira`, `dspira-lessons`,
 `gr-dspira`, `os_radio_astro_hw`, `gr-radio_astro`) stay as restored and keep
@@ -63,6 +63,20 @@ The notebooks and their saved results remain available.
 Discussion pages at `/dspira/forum/` link to GitHub Discussions. They do not embed
 a forum on the University domain. The lab's `/dspiratalk/` compatibility page
 continues to point there.
+
+## LightWork release order
+
+The lab build uses an explicit LightWork commit for the university copy.
+When that commit changes, validate the standalone build first. Run its memo
+index, site and download checks. The lab then reads the full memo build
+without changing it. It copies current downloads and the older names
+referenced by the memo pages and PDFs. The standalone build on wvurail.org
+keeps every historical download address. Retain the original files and history.
+
+Check the combined site size and the printed list of legacy filenames in CI.
+Before switching the standalone series, verify the links in the revised PDFs
+on the deployed university host. A preview alone cannot validate live routing.
+Keep the previous pinned revision available for rollback.
 
 ## Build and deployment
 
