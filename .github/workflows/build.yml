@@ -177,7 +177,7 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         repository: WVURAIL/lightwork
-        ref: 04c7f301d86251973a2d71e04df5eff38baac15a
+        ref: b71fd037ae87cae0442f00b7a73fc82a7f723864
         path: .dependencies/lightwork
         persist-credentials: false
     - name: Install locked memo dependencies
