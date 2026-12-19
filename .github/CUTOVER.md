@@ -32,10 +32,6 @@ on `wvurail.org`. The older GNU Radio and hardware repositories retain their
 source histories. Use optional links to the university site. Leave the original
 pages and their download addresses in place.
 
-`/dspira-lessons/` on this site holds redirect pages to `/dspira/`; downloads are
-served once, under `/dspira/`. The `/gr-dspira/` page points to the current
-software guide.
-
 The recovery releases were intentionally deleted on September 30, 2026. Their
 archive-dependent `/dspira-archive/`, `/cra/`, `/gr-transient/`, and
 `/dspira/history/sites/` publications are retired.
@@ -101,6 +97,5 @@ Before changing publishing or domain settings, verify:
 
 A future domain change would also require University DNS coordination, changes to
 the `wvurail.org` Squarespace settings, and updates to the canonical targets in DSPIRA's
-`tools/publish_pages.py`, public resource links, and
-publishing workflows. Changing repository content alone does not change external
-DNS or forwarding settings.
+public resource links and publishing workflows. Changing repository content alone
+does not change external DNS or forwarding settings.
