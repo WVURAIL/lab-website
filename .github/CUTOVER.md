@@ -19,7 +19,7 @@ unchanged, so existing citations and bookmarks keep working.
 
 | Repository | Role |
 | --- | --- |
-| `rail.wvu.github.io` | Lab site; its Build workflow also builds DSPIRA into `/dspira/` |
+| `lab-website` | Lab site; its Build workflow also builds DSPIRA into `/dspira/` |
 | `dspira-site` | Current DSPIRA lessons, retained historical files, and resource catalogs (no Pages site of its own) |
 | `dspira-software` | Maintained telescope applications and observation-processing tools |
 | `dspira-hardware` | Maintained amplifier designs and assembly references imported by DSPIRA |
