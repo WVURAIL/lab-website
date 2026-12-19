@@ -75,7 +75,8 @@ UNVERIFIABLE = ("drive.google.com", "docs.google.com", "forms.gle",
                 "www.linkedin.com", "twitter.com", "x.com")
 
 # Answers that mean "I can see you are a robot", not "this is gone".
-BOT_CODES = {401, 403, 405, 406, 418, 429, 503}
+# 999 is LinkedIn's refusal of automated requests.
+BOT_CODES = {401, 403, 405, 406, 418, 429, 503, 999}
 
 # These paths arrive after the lab-only build. Include a trailing slash
 # to keep local pages such as /dspira-2017/ in the local checks.
