@@ -164,11 +164,12 @@ jobs:
         if [ -f .dependencies/dspira/tools/check_forum.rb ]; then
           ruby .dependencies/dspira/tools/check_forum.rb _lessons
         fi
-    - name: Check out the reviewed LightWork release
+    - name: Check out LightWork's rail-wvu-edu branch
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
+        # The tip of the branch, so the daily Pages run publishes new memos.
         repository: WVURAIL/lightwork
-        ref: b71fd037ae87cae0442f00b7a73fc82a7f723864
+        ref: rail-wvu-edu
         path: .dependencies/lightwork
         persist-credentials: false
     - name: Install locked memo dependencies

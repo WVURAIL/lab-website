@@ -68,13 +68,14 @@ published to wvurail.org/lightwork by GitHub Pages with the Minimal theme; it
 keeps every historical download address. `rail-wvu-edu` holds the new layout
 and memo catalog. A new memo is added to both.
 
-The lab build pins an explicit commit of `rail-wvu-edu` for the university copy.
-Before moving the pin, check that the branch's **Validate memos** workflow passed
-on that commit. The lab then reads the full memo build without changing it. It
-copies current downloads and the older names referenced by the memo pages and
-PDFs. Check the combined site size and the printed list of legacy filenames in CI.
-Verify the links in revised PDFs on the deployed university host; a preview alone
-cannot validate live routing. Keep the previous pinned revision available for rollback.
+The lab build reads the tip of `rail-wvu-edu`, so the daily **Publish Pages** run
+(09:17 UTC) puts a new memo on rail.wvu.edu within a day. The lab reads the full
+memo build without changing it and copies current downloads and the older names
+referenced by the memo pages and PDFs. If the memo checks, the site size check or
+any other check fails, nothing is deployed and the last good site stays live.
+To hold back a LightWork change, set `ref:` in `build.yml` to the last good commit.
+GitHub pauses scheduled workflows in a public repository after 60 days without a
+commit; re-enable **Publish Pages** under Actions if that happens.
 
 ## Build and deployment
 
