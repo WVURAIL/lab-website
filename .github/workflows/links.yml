@@ -23,6 +23,5 @@ jobs:
         BUNDLE_GEMFILE: ${{ github.workspace }}/Gemfile
         JEKYLL_ENV: production
     - name: Check links, with one retry
-      run: "# One transient 502 from somebody else's server is not worth an email.\n# Two, five minutes apart, probably is.\n\
-        if python3 .github/scripts/check_links.py; then\n  exit 0\nfi\necho \"::notice::first pass found broken links \u2014\
-        \ waiting 5 minutes and trying again\"\nsleep 300\npython3 .github/scripts/check_links.py\n"
+      run: "# Retry once after five minutes so a single transient 502 from another\n# server does not send an email.\n\
+        if python3 .github/scripts/check_links.py; then\n  exit 0\nfi\necho \"::notice::first pass found broken links. Waiting 5 minutes and trying again.\"\nsleep 300\npython3 .github/scripts/check_links.py\n"

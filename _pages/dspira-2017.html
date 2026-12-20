@@ -2,7 +2,7 @@
 layout: wvu
 title: DSPIRA 2017
 permalink: /education/dspira-2017/
-description: DSPIRA Research Experiences for Teachers, summer 2017 — nine teachers built horn radio telescopes at WVU and mapped the Galaxy from Green Bank.
+description: DSPIRA Research Experiences for Teachers, summer 2017. Nine teachers built horn radio telescopes at WVU and mapped the Galaxy from Green Bank.
 year: 2017
 headline: The first summer
 lead: Nine teachers spent six weeks learning digital signal processing, building a radio telescope each, and taking it to Green Bank.
@@ -22,18 +22,16 @@ roster_intro: >
 meta_title: "DSPIRA 2017 Teacher Research Program | WVU RAIL"
 ---
 {%- comment %}
-Port of _pages/dspira-2017.html (and its cohort layout) onto the Design System.
+DSPIRA 2017 cohort page, from the source site's page and cohort layout.
 The cohort switcher, hero, stats, cover and roster come from
 _includes/cohort-roster.html, driven by the front matter above and by
 _data/education.yml; the closing lessons band and cohort links come from
-_includes/cohort-footer.html. What is written here is only this summer's
-story: five chapters, their figures, one photo gallery and one click-to-play
-GIF.
+_includes/cohort-footer.html. This file holds only this summer's story: five
+chapters, their figures, one photo gallery and one click-to-play GIF.
 
-The gallery lightbox is ported as /assets/js/lightbox.js, loaded at the foot of
-this page. It takes over any <ul data-lightbox>; every gallery image stays a
-plain link to the full-size file, so without JavaScript a click still lands on
-the picture the lightbox would have shown.
+The gallery lightbox is /assets/js/lightbox.js, loaded at the foot of this
+page. It handles any <ul data-lightbox>. Every gallery image is a plain link to
+the full-size file, so without JavaScript a click opens the same picture.
 {% endcomment -%}
 {% include cohort-roster.html %}
 
@@ -158,11 +156,11 @@ the picture the lightbox would have shown.
             <figure class="figure d-block mb-0">
                {%- comment %}
                An animated GIF cannot be paused, which fails WCAG 2.2.2 for motion
-               that starts on its own and runs past five seconds. Held behind a
-               button by /assets/js/gif-player.js so the motion is user-initiated;
-               this also keeps 2 MB off the page until it is asked for. Without JS
-               the noscript copy still shows the frames. The 16:9 box is the DS
-               .ratio utility, so the space is reserved either way.
+               that starts on its own and runs past five seconds. /assets/js/gif-player.js
+               keeps it behind a button so the visitor starts it. This also saves
+               2 MB until it is requested. Without JS the noscript copy shows the
+               frames. The 16:9 box is the DS .ratio utility, so the space is
+               reserved either way.
                {% endcomment -%}
                <div class="gif-player ratio ratio-16x9 bg-wvu-blue rounded mb-2"
                     data-gif="{{ '/images/dspira/timelapse.gif' | relative_url }}"
@@ -200,7 +198,7 @@ the picture the lightbox would have shown.
                <img src="{{ '/images/dspira/mornobs.jpg' | relative_url }}" alt="Four horn antennas on wooden mounts lined up on the grass outside the Green Bank Science Center, with the Reber Telescope towering behind them"
                     width="1456" height="1600" loading="lazy" decoding="async"
                     class="figure-img img-fluid rounded w-100">
-               <figcaption class="figure-caption">Four horns on the lawn outside the Science Center, under the <a href="https://greenbankobservatory.org/science/telescopes/reber-telelescope">Reber Telescope</a>{%- comment -%} "telelescope" is not a typo here, it is a typo in their URL. The correctly spelled address 404s. {%- endcomment -%}.</figcaption>
+               <figcaption class="figure-caption">Four horns on the lawn outside the Science Center, under the <a href="https://greenbankobservatory.org/science/telescopes/reber-telelescope">Reber Telescope</a>{%- comment -%} "telelescope" matches the typo in the observatory's URL. The correctly spelled address returns 404. {%- endcomment -%}.</figcaption>
             </figure>
          </div>
          <div class="col-24 col-md-12 col-lg-8">
@@ -230,9 +228,9 @@ the picture the lightbox would have shown.
       </div>
 
       {%- comment %}
-      Gallery: each thumbnail is a link to the full-size file. The 4:3 boxes keep
-      the grid even; the linked file is uncropped. data-lightbox hands the clicks
-      to /assets/js/lightbox.js, which shows the file in a dialog with the
+      Gallery: each thumbnail links to the full-size file. The 4:3 boxes keep the
+      grid even; the linked file is uncropped. data-lightbox passes clicks to
+      /assets/js/lightbox.js, which shows the file in a dialog with the
       figcaption as its caption.
       {% endcomment -%}
       <ul class="list-unstyled row g-4 mt-4 mb-0" data-lightbox>
@@ -325,7 +323,8 @@ the picture the lightbox would have shown.
 
 {%- comment %}
 The click-to-play GIF and the gallery lightbox are the page's two scripted
-elements. External files, no inline handlers, per the site's CSP posture.
+elements. Both are external files with no inline handlers, to suit a Content
+Security Policy.
 {% endcomment -%}
 <script src="{{ '/assets/js/gif-player.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/lightbox.js' | relative_url }}" defer></script>

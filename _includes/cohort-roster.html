@@ -1,13 +1,12 @@
 {%- comment %}
 Shared head for the three DSPIRA cohort pages (dspira-2017/2018/2019.html):
 the cohort switcher, the hero with its stats row, the optional cover photo and
-the roster. Ported from the source site's _layouts/cohort.html (since removed;
-see git history). It is an include rather than a layout so that every page
-keeps `layout: wvu`.
+the roster. Based on the source site's _layouts/cohort.html (in git history).
+It is an include, not a layout, so every page keeps `layout: wvu`.
 
-The roster is NOT written into the pages — it is looked up in
+The roster is not written into the pages. It is looked up in
 _data/education.yml by matching `page.year`, so the list on /education/ and the
-list on the year page can never drift apart. Add a teacher in one place.
+list on the year page always match. Add a teacher in one place.
 
 Front matter each page supplies (the same keys the source site used):
   year          integer, must match a `year` in education.yml
@@ -32,9 +31,9 @@ their own context stack), which is why cohort-footer.html recomputes its own.
 {% endcomment -%}
 {%- assign ed = site.data.education -%}
 {%- comment %}
-An explicit loop rather than `where_exp`, as the source layout did: a lookup
-that silently returns nothing renders as a page with no roster and no counts,
-and the loop keeps the match obvious.
+An explicit loop instead of `where_exp`, as in the source layout. A lookup that
+returns nothing renders a page with no roster and no counts, and the loop keeps
+the match easy to read.
 {% endcomment -%}
 {%- for c in ed.cohorts -%}
    {%- if c.year == page.year -%}{%- assign cohort = c -%}{%- endif -%}

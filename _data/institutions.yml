@@ -1,14 +1,14 @@
-# Who we work with — renders at /who-we-work-with/.
+# Who we work with. Renders at /who-we-work-with/.
 #
 # Compiled August 2026 from author affiliations across all 69 papers in
 # _data/publications.yml: INSPIRE-HEP records for 64 papers, the papers' own
 # front matter for the rest. Department-level entries are merged into their
 # parent institution. Counts and completeness caveats live on the page itself.
-# Prune or add freely — the page renders whatever is here.
+# Add or remove entries as needed; the page renders whatever is here.
 #
 # The 2026 RNAAS note's affiliations are NSF, WVU, and the Center for
 # Astrophysics | Harvard and Smithsonian (P. Sanghavi's postdoc home, confirmed
-# Aug 2026) — all already listed below.
+# Aug 2026). All three are listed below.
 
 featured:
   - name: "Green Bank Observatory"

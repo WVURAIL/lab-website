@@ -1,21 +1,21 @@
-/* WVU RAIL — behavior for the small astronomy web apps under /tools/.
+/* WVU RAIL behavior for the small astronomy web apps under /tools/.
 
    Depends on astro.js (pure computation; loaded first). One file serves all
    three pages: each block wires itself up only when its page's elements are
    present, keyed off element ids, so no page carries an inline handler or an
    inline <script>. The interaction code needs no inline event handlers.
 
-   Accessibility notes, carried over from the previous site:
+   Accessibility notes (same as the previous site):
 
      * The reading regions are rewritten once a second, so they cannot carry
-       aria-live -- a screen reader would announce them continuously. Pages
-       that announce do so ONLY from an explicit button press, into a separate
+       aria-live; a screen reader would announce them continuously. Pages
+       that announce do so only from an explicit button press, into a separate
        visually-hidden role="status" node; the tick never touches that node.
      * WCAG 2.2.2: a reading that re-ticks every second must be stoppable, so
        every page has a Pause/Resume button (aria-pressed) that clears the
        interval.
-     * The buttons ship disabled in the HTML so a visitor without JavaScript is
-       never offered a control that cannot work; they are enabled here. */
+     * The buttons are disabled in the HTML so a visitor without JavaScript
+       does not get a control that cannot work; they are enabled here. */
 (function () {
    "use strict";
 
@@ -54,7 +54,7 @@
       });
    }
 
-   /* Enable a button and run `action` on click -- and on Enter inside any of
+   /* Enable a button and run `action` on click, and on Enter inside any of
       the text `fields`, since there is no <form> to submit. */
    function onActivate(btn, fields, action) {
       if (!btn) { return; }

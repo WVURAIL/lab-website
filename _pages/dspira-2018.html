@@ -23,17 +23,17 @@ meta_title: "DSPIRA 2018 Teacher Research Program | WVU RAIL"
 description: "Explore the 2018 DSPIRA summer program. Six teachers and two undergraduates built radio telescopes and ran eight experiments at Green Bank."
 ---
 {%- comment %}
-Port of _pages/dspira-2018.html (and its cohort layout) onto the Design System.
+DSPIRA 2018 cohort page, from the source site's page and cohort layout.
 The cohort switcher, hero, stats, cover and roster come from
 _includes/cohort-roster.html, driven by the front matter above and by
 _data/education.yml; the closing lessons band and cohort links come from
-_includes/cohort-footer.html. What is written here is only this summer's
-story: five chapters, two photo galleries and their figures.
+_includes/cohort-footer.html. This file holds only this summer's story: five
+chapters, two photo galleries and their figures.
 
-The gallery lightbox is ported as /assets/js/lightbox.js, loaded at the foot of
-this page. It takes over both <ul data-lightbox> galleries; every gallery image
-stays a plain link to the full-size file, so without JavaScript a click still
-lands on the picture the lightbox would have shown.
+The gallery lightbox is /assets/js/lightbox.js, loaded at the foot of this
+page. It handles both <ul data-lightbox> galleries. Every gallery image is a
+plain link to the full-size file, so without JavaScript a click opens the same
+picture.
 {% endcomment -%}
 {% include cohort-roster.html %}
 
@@ -82,11 +82,11 @@ lands on the picture the lightbox would have shown.
       </div>
 
       {%- comment %}
-      Gallery: each thumbnail is a link to the full-size file. The 4:3 boxes keep
-      the grid even; the linked file is uncropped. The GNU Radio logo is a wide
-      wordmark, so it is contained on white rather than cropped. data-lightbox
-      hands the clicks to /assets/js/lightbox.js, which shows the file in a
-      dialog with the figcaption as its caption.
+      Gallery: each thumbnail links to the full-size file. The 4:3 boxes keep the
+      grid even; the linked file is uncropped. The GNU Radio logo is a wide
+      wordmark, so it is fitted on white instead of cropped. data-lightbox
+      passes clicks to /assets/js/lightbox.js, which shows the file in a dialog
+      with the figcaption as its caption.
       {% endcomment -%}
       <ul class="list-unstyled row g-4 mt-4 mb-0" data-lightbox>
          <li class="col-12 col-md-8 col-lg-6">
@@ -269,10 +269,10 @@ lands on the picture the lightbox would have shown.
       </div>
 
       {%- comment %}
-      Gallery, uncaptioned in the source too: each thumbnail links to the
-      full-size file. data-lightbox hands the clicks to /assets/js/lightbox.js;
-      with no figcaption to copy, the dialog shows the picture alone and its
-      alt text describes it.
+      Gallery, uncaptioned in the source as well. Each thumbnail links to the
+      full-size file. data-lightbox passes clicks to /assets/js/lightbox.js.
+      With no figcaption, the dialog shows the picture alone and its alt text
+      describes it.
       {% endcomment -%}
       <ul class="list-unstyled row g-4 mt-4 mb-0" data-lightbox>
          <li class="col-12 col-md-8 col-lg-6">
@@ -403,7 +403,7 @@ lands on the picture the lightbox would have shown.
 {% include cohort-footer.html %}
 
 {%- comment %}
-The gallery lightbox is the page's only scripted element. External file, no
-inline handlers, per the site's CSP posture.
+The gallery lightbox is the page's only scripted element. It is an external
+file with no inline handlers, to suit a Content Security Policy.
 {% endcomment -%}
 <script src="{{ '/assets/js/lightbox.js' | relative_url }}" defer></script>

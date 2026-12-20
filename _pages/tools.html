@@ -6,10 +6,10 @@ meta_title: "Radio Astronomy Calculators and Web Apps | WVU RAIL"
 description: "Use WVU RAIL web tools for radio astronomy. Calculate local sidereal time and convert sky coordinates for your observing location."
 ---
 {%- comment %}
-Port of /tools/ onto the Design System: a live sidereal clock plus links to the
-two tools. All behaviour lives in assets/js/tools.js (with assets/js/astro.js
-for the maths) and attaches by element id -- no inline handlers and no inline
-<script>, so the page survives any plausible Content-Security-Policy.
+Tools index: a live sidereal clock and links to the two tools. All behaviour
+is in assets/js/tools.js (with assets/js/astro.js for the maths) and attaches
+by element id. There are no inline handlers and no inline <script>, so the page
+works under a strict Content-Security-Policy.
 
 Each tool's blurb is that page's own front-matter description, read from
 site.pages rather than typed a second time here.

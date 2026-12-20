@@ -31,9 +31,9 @@ description: "WVU RAIL publications on radio telescopes, instruments and astrono
 <div class="pb-4">
    <div class="container">
       {%- comment %}
-      Progressive enhancement: this block is hidden until site.js adds .js to
-      <html>, so with JavaScript off nobody is offered a filter that cannot work.
-      The jump links below are the no-JS path and stay either way.
+      This block is hidden until site.js adds .js to <html>, so with JavaScript
+      off the filter is not shown. The jump links below work without JavaScript
+      and are always shown.
       {% endcomment -%}
       <div class="pub-filter row mb-4" role="search">
          <div class="col-24 col-md-12 col-lg-10">
@@ -125,8 +125,8 @@ description: "WVU RAIL publications on radio telescopes, instruments and astrono
                   {%- endif %}
                </div>
                <div class="col-24 col-md-6 text-md-end">
-                  {%- comment %}A paper with no DOI, arXiv id or URL gets no list at
-                  all, rather than an empty one.{% endcomment -%}
+                  {%- comment %}A paper with no DOI, arXiv id or URL gets no link
+                  list, so no empty list is rendered.{% endcomment -%}
                   {%- if pub.doi or pub.arxiv or pub.url %}
                   <ul class="list-inline small mb-0 mt-3 mt-md-0">
                      {%- if pub.doi %}
@@ -212,8 +212,8 @@ description: "WVU RAIL publications on radio telescopes, instruments and astrono
                   {%- endif %}
                </div>
                <div class="col-24 col-md-6 text-md-end">
-                  {%- comment %}A paper with no DOI, arXiv id or URL gets no list at
-                  all, rather than an empty one.{% endcomment -%}
+                  {%- comment %}A paper with no DOI, arXiv id or URL gets no link
+                  list, so no empty list is rendered.{% endcomment -%}
                   {%- if pub.doi or pub.arxiv or pub.url %}
                   <ul class="list-inline small mb-0 mt-3 mt-md-0">
                      {%- if pub.doi %}
@@ -305,8 +305,8 @@ still grouped by year so the heading cascade does not skip from h2 to h4.
                   {%- endif %}
                </div>
                <div class="col-24 col-md-6 text-md-end">
-                  {%- comment %}A paper with no DOI, arXiv id or URL gets no list at
-                  all, rather than an empty one.{% endcomment -%}
+                  {%- comment %}A paper with no DOI, arXiv id or URL gets no link
+                  list, so no empty list is rendered.{% endcomment -%}
                   {%- if pub.doi or pub.arxiv or pub.url %}
                   <ul class="list-inline small mb-0 mt-3 mt-md-0">
                      {%- if pub.doi %}

@@ -12,19 +12,17 @@ meta_title: "DSPIRA 2019 Teacher Research Program | WVU RAIL"
 description: "Explore the 2019 DSPIRA summer program. Returning teachers helped turn hands-on radio telescope research into a public classroom curriculum."
 ---
 {%- comment %}
-Port of _pages/dspira-2019.html (and its cohort layout) onto the Design System.
+DSPIRA 2019 cohort page, from the source site's page and cohort layout.
 The cohort switcher, hero, stats and roster come from
 _includes/cohort-roster.html, driven by the front matter above and by
 _data/education.yml; the closing lessons band and cohort links come from
-_includes/cohort-footer.html. What is written here is only this summer's
-story, in three chapters.
+_includes/cohort-footer.html. This file holds only this summer's story, in
+three chapters.
 
-2019 has no photographs of its own in images/dspira/. The source page
-previously showed the 2018 cover and the 2018 group photo captioned as 2019,
-which was simply wrong, so they were removed rather than relabelled. If 2019
-photos turn up, add cover: / cover_w: / cover_h: / cover_alt: (and the
-group_photo_* equivalents) to the front matter above — the include picks
-them up.
+2019 has no photographs of its own in images/dspira/. The source page showed
+the 2018 cover and 2018 group photo captioned as 2019, so they are left out.
+If 2019 photos are found, add cover: / cover_w: / cover_h: / cover_alt: (and
+the group_photo_* keys) to the front matter above. The include reads them.
 {% endcomment -%}
 {%- assign ed = site.data.education -%}
 {% include cohort-roster.html %}

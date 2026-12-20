@@ -1,17 +1,16 @@
 # Site settings for WVU RAIL (https://rail.wvu.edu)
 # Values here are available in templates as {{ site.title }}, {{ site.email }}, etc.
-# NOTE: Jekyll does NOT reload this file on `serve` — restart the server after editing.
+# NOTE: Jekyll does not reload this file on `serve`. Restart the server after editing.
 
 title: WVU RAIL
 tagline: Radio Astronomy Instrumentation Laboratory
 email: rail@wvu.edu
 
-# The lab's contact block. Rendered in the footer of every page and on
-# /contact/, from this one place so the two cannot disagree. WVU's Common
-# Elements rule wants physical address, mailing address, email, phone and fax
-# on every page. Street and mailing address are the Lane Department's, as
+# The lab's contact block, rendered in the footer of every page and on
+# /contact/ from this one place. WVU's Common Elements rule requires physical
+# address, mailing address, email, phone and fax on every page. Street and mailing address are the Lane Department's, as
 # published at lcsee.statler.wvu.edu (the AERB is 1220 Evansdale Drive per WVU
-# Facilities Planning — not 1306, which is the Engineering Sciences Building).
+# Facilities Planning; 1306 is the Engineering Sciences Building).
 # The phone is the PI's office line, as the old contact page listed it; the
 # fax is the department's, since the lab has none of its own.
 contact:
@@ -47,9 +46,9 @@ exclude:
   - assets/wvu-design-system/README.md
   - assets/wvu-design-system/LICENSE
   # Windows writes an NTFS "downloaded from the internet" stream beside any
-  # downloaded file; through WSL it lands as "logo.svg:Zone.Identifier". A
-  # colon is illegal in a GitHub Actions artifact path, so one of these
-  # reaching _site turns the build red at the upload step.
+  # downloaded file; through WSL it appears as "logo.svg:Zone.Identifier". A
+  # colon is not allowed in a GitHub Actions artifact path, so one of these
+  # in _site fails the build at the upload step.
   - "*:Zone.Identifier"
   - Gemfile
   - Gemfile.lock
@@ -59,7 +58,5 @@ exclude:
   - vendor
   # Add internal working notes to this list. Markdown without front matter is
   # copied verbatim to the site root, so a working note is otherwise public at
-  # /<name>.md with nothing to warn you. Give it a leading underscore, which
-  # Jekyll ignores structurally, AND list it here — belt and braces.
-  # _PUBLICATIONS-REVIEW.md was the last one. It did its job and was deleted, so
-  # there is nothing to exclude right now.
+  # /<name>.md with no warning. Give it a leading underscore, which Jekyll
+  # ignores, and also list it here. No working notes exist at present.

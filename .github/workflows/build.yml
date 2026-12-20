@@ -80,32 +80,31 @@ jobs:
         set -euo pipefail
         fail=0
         check() {  # name, file, pattern, minimum
-          # `|| true` matters: grep exits 1 on zero matches, and with
-          # `set -euo pipefail` that killed the step before it could print the
-          # diagnostic this check exists to produce.
+          # `|| true` is needed: grep exits 1 on zero matches, and with
+          # `set -euo pipefail` that would end the step before the message
+          # below is printed.
           n=$(grep -o "$3" "_site/$2" | wc -l || true)
           echo "$1: $n"
           if [ "$n" -lt "$4" ]; then
-            echo "::error::$1 rendered $n (expected >= $4) — data or a Liquid filter is broken"
+            echo "::error::$1 rendered $n (expected >= $4). Data or a Liquid filter is broken."
             fail=1
           fi
         }
-        # Each pattern is the element a template emits exactly once per data
-        # entry. The Design System markup is mostly Bootstrap utility classes,
-        # so several of these are the utility string of that one element on
-        # that one page — if the page gains another element with the same
-        # string the count inflates, but it can never be satisfied by an
-        # empty loop, which is what the check exists to catch.
+        # Each pattern is the element a template emits once per data entry.
+        # The Design System markup is mostly Bootstrap utility classes, so
+        # several patterns are that element's utility string on that page.
+        # Another element with the same string would raise the count, but an
+        # empty loop can never pass.
         check "publication entries" publications/index.html '<li class="pub' 60
-        # `person` is the one semantic hook on /people/: the PI row, each
-        # researcher card and the open-position card all carry it.
+        # `person` is the only semantic class on /people/. The PI row, each
+        # researcher card and the open-position card carry it.
         check "people cards"        people/index.html       'class="person '  2
         check "alumni rows"         people/index.html       '<li class="border-bottom py-4">' 5
         check "site lists"          where-we-work/index.html 'class="site ' 4
-        # The cohort-roster include looks its roster up in _data/education.yml
-        # by year. If that lookup ever misses, the page still builds — it just
-        # renders with no names and a blank stats row. Assert the names are
-        # there: one <li> per teacher, one "returning" badge per returner.
+        # The cohort-roster include looks up its roster in _data/education.yml
+        # by year. If the lookup misses, the page still builds, with no names
+        # and a blank stats row. Count one <li> per teacher and one
+        # "returning" badge per returning teacher.
         check "2017 roster"         education/dspira-2017/index.html  '<li class="col-24 col-sm-12 col-lg-8">' 9
         check "2018 roster"         education/dspira-2018/index.html  '<li class="col-24 col-sm-12 col-lg-8">' 6
         check "2019 roster"         education/dspira-2019/index.html  '<li class="col-24 col-sm-12 col-lg-8">' 6
@@ -123,12 +122,11 @@ jobs:
       run: |
         set -euo pipefail
         # The count is written once, as materials.lesson_count, and reaches the
-        # page through a `replace` filter on the %COUNT% placeholder. Drop that
-        # filter and the build still succeeds — the page just reads
-        # "%COUNT% lessons" to every visitor. It is not Liquid, so the check
-        # above does not see it.
+        # page through a `replace` filter on the %COUNT% placeholder. Without
+        # that filter the build succeeds and the page reads "%COUNT% lessons".
+        # The placeholder is not Liquid, so the check above does not catch it.
         if grep -rn '%COUNT%' _site --include='*.html'; then
-          echo "::error::%COUNT% reached the built site — a `replace` filter is missing"
+          echo "::error::%COUNT% reached the built site. A replace filter is missing."
           exit 1
         fi
         echo "No %COUNT% left in the output."

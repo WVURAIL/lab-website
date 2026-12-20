@@ -6,28 +6,25 @@ description: The observatories, universities and institutes that appear with WVU
 meta_title: "Research Collaborators and Institutions | WVU RAIL"
 ---
 {%- comment %}
-Port of _pages/who-we-work-with.html onto the Design System. Everything on
-the page comes from _data/institutions.yml; the only other datum is the size
-of _data/publications.yml, quoted in the lead.
+Collaborators page. Everything on it comes from _data/institutions.yml,
+except the number of entries in _data/publications.yml, quoted in the lead.
 
-Two lists on the source page. The anchor-partner list had already been
-corrected to a real <ul> for WCAG 1.3.1 (item count and list navigation for a
-screen reader). The regional directory was still a <p> of <span>s; here it is
-a <ul> per region as well, so both lists carry their semantics. Nothing about
-either list depends on CSS: they are Bootstrap grid columns on the <li>s.
+Two lists. The anchor-partner list is a <ul>, and the regional directory is a
+<ul> per region, for WCAG 1.3.1 (item count and list navigation for a screen
+reader). Neither list depends on custom CSS: they are Bootstrap grid columns on
+the <li>s.
 
-The regional directory sits inside a native <details>, exactly as the source
-did, so the ten anchor partners lead and the ~100-name directory does not
-force every visitor to scroll past it. <details> needs no script, so it also
-works with JavaScript off and survives any CSP.
+The regional directory is inside a native <details>, as in the source page,
+so the ten anchor partners come first and visitors do not have to scroll past
+the ~100-name directory. <details> needs no script, so it works with
+JavaScript off and under any CSP.
 {% endcomment -%}
 
 {%- assign inst = site.data.institutions -%}
 {%- comment %}
-The source's own arithmetic, carried over unchanged: its constant 3 covers
-home institutions the data file deliberately does not list, and everything
-else is the file's own sizes. The data cannot supply that 3, which is one
-reason the lead says "roughly".
+Same arithmetic as the source page. The constant 3 counts home institutions
+the data file does not list; the rest comes from the file's own sizes. The
+data cannot supply that 3, which is one reason the lead says "roughly".
 {% endcomment -%}
 {%- assign total = 3 | plus: inst.featured.size -%}
 {%- for g in inst.groups %}{% assign total = total | plus: g.names.size %}{% endfor -%}

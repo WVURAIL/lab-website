@@ -1,9 +1,9 @@
 # Shared site tools
 
-The live lab repository owns these build and validation tools.
-They were moved unchanged from the approval preview after the site was approved.
-The lab deployment uses this checkout; DSPIRA checks out a pinned lab revision.
-Neither deployment needs the preview repository.
+This repository owns these build and validation tools. They came unchanged
+from the approval preview. The lab deployment uses this checkout, and DSPIRA
+checks out a pinned lab revision. Neither deployment needs the preview
+repository.
 
 Install dependencies and run the tests from the repository root:
 
@@ -26,7 +26,7 @@ Check an assembled lab, DSPIRA, and LightWork build:
 python3 .github/site-tools/scripts/check_links.py --site _site --url https://rail.wvu.edu/
 ```
 
-The retained preview checks also cover subpath links, combined sitemaps, readability,
-and page metadata. `check_pages.py` requires `noindex` and is intended for an
-approval build, not production. Their tests use temporary fixtures and need no
-deployed preview or separate branch.
+The other checks cover subpath links, combined sitemaps, readability and page
+metadata. `check_pages.py` requires `noindex`, so it is for an approval build,
+not production. The tests use temporary fixtures and need no deployed preview
+or separate branch.
