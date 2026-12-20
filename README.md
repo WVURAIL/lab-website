@@ -50,7 +50,7 @@ code.
 | `_layouts/wvu.html` | **The only layout.** The `<head>` (title, description, canonical and social metadata), pinned Design System stylesheet and Adobe Fonts links, masthead and primary navigation, Common Elements footer, and shared presentation rules. |
 | `_includes/cohort-roster.html`, `_includes/cohort-footer.html` | The shared head and tail of the three DSPIRA cohort pages. The roster is looked up in `education.yml` by the page's `year`. |
 | `index.html`, `404.html` | The home page and the not-found page, at the repo root. Both use the `wvu` layout. |
-| `_pages/` | Every other page, one file each, all `layout: wvu`. `redirect-*.html`, `talk.html` and `projects.html` are layout-less meta-refresh stubs that keep old URLs working (`/apps/`, `/dspira-2017/`, `/ret-dspira/`, `/dspiratalk/`, `/projects/`, …). Do not give them a layout. |
+| `_pages/` | Every other page, one file each, all `layout: wvu`. `redirect-*.html` and `projects.html` are layout-less meta-refresh stubs that keep old URLs working (`/apps/`, `/ret-dspira/`, `/projects/`, …). Do not give them a layout. |
 | `assets/js/site.js` | Loaded by the layout on every page. Adds the `js` class to `<html>` (the progressive-enhancement flag), reveals and wires the print buttons, and runs the publications filter. |
 | `assets/js/gif-player.js` | Click-to-play GIF for the 2017 cohort page. An animated GIF cannot be paused, so it stays behind a button (WCAG 2.2.2) and the file is not fetched until asked for. |
 | `assets/js/tools.js`, `assets/js/astro.js` | The `/tools/` pages. `astro.js` is the sidereal-time and coordinate math (Node can `require` it for testing); `tools.js` wires it to the three pages by element id. `/apps/` still redirects here. |

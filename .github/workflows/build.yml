@@ -57,7 +57,6 @@ jobs:
           accessibility/index.html \
           where-we-work/index.html \
           who-we-work-with/index.html \
-          dspiratalk/index.html \
           contact/index.html \
           projects/index.html \
           tools/index.html \
@@ -68,10 +67,7 @@ jobs:
           apps/index.html \
           education/dspira-2017/index.html \
           education/dspira-2018/index.html \
-          education/dspira-2019/index.html \
-          dspira-2017/index.html \
-          dspira-2018/index.html \
-          dspira-2019/index.html
+          education/dspira-2019/index.html
         do
           if [ ! -s "_site/$page" ]; then
             echo "::error::_site/$page is missing or empty"
