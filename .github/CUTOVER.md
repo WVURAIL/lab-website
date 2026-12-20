@@ -59,8 +59,7 @@ and [issue 2](https://github.com/WVURAIL/radio-research-software/issues/2).
 The notebooks and their saved results remain available.
 
 Discussion pages at `/dspira/forum/` link to GitHub Discussions. They do not embed
-a forum on the University domain. The lab's `/dspiratalk/` compatibility page
-continues to point there.
+a forum on the University domain.
 
 ## LightWork release order
 
