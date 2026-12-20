@@ -4,7 +4,7 @@ The approved preview design is published from `main` at https://rail.wvu.edu/.
 DSPIRA publishes separately at https://rail.wvu.edu/dspira/.
 The approval preview is retired. Changes publish from `main` after validation.
 
-Both production workflows trim the Design System stylesheet using the tested shared build helper. Publication uses the artifact that passed
+Both production workflows trim the Design System stylesheet with the shared build helper. Publication uses the artifact that passed
 the full build checks. Normal pages are indexable.
 
 The previous lab release is `7d6daea`; the previous DSPIRA release is `6b50560`.

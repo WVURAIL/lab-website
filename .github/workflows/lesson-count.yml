@@ -1,26 +1,23 @@
-# Is what /education/ says about the lessons site still true?
+# Weekly check that /education/ agrees with the lessons site.
 #
-# The number lives in one place, _data/education.yml's materials.lesson_count,
-# and every mention of it on the site renders from there. But it describes a
-# different repository — rail.wvu.edu/dspira — which counts its own posts
-# and therefore changes on its own the moment somebody publishes a lesson.
-# Nothing links the two, so the number here goes stale in silence.
+# The lesson count is written once, as materials.lesson_count in
+# _data/education.yml, and every mention on the site renders from it. It
+# describes a different repository (rail.wvu.edu/dspira), which counts its own
+# posts, so the number changes whenever a lesson is published there. Nothing
+# links the two, so the copy here can go out of date without any error.
 #
-# It has gone stale twice. Both times it was found by reading the two sites side
-# by side, which is not a plan. This is the plan: look once a week and say so.
-#
-# The job does not fail when the lessons site is unreachable — see the note in
-# the script. It fails only when the two sites genuinely disagree.
+# The job does not fail when the lessons site is unreachable (see the note in
+# the script). It fails only when the two sites disagree.
 name: Lesson count and modules
 
 on:
   schedule:
-    # 13:17 UTC on Mondays. Not on the hour, because GitHub runs everything
-    # scheduled on the hour and the queue is worst there.
+    # 13:17 UTC on Mondays. Off the hour, when GitHub's scheduled-job queue
+    # is shorter.
     - cron: "17 13 * * 1"
-  # So it can be run by hand after publishing a lesson, without waiting a week.
+  # Run by hand after publishing a lesson.
   workflow_dispatch:
-  # And on any push that touches the number or this check itself.
+  # Run on any push that changes the number or this check.
   push:
     paths:
       - "_data/education.yml"

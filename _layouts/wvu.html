@@ -17,10 +17,10 @@
 <meta name="description" content="{{ desc | escape }}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 {%- comment %}
-page.noindex is per page (the CV). site.noindex_all is set only by the staging
-build's config override, so a review copy under /rail-preview/ never gets
-indexed — a project site cannot serve the host's robots.txt, so this is the
-only tool for it.
+page.noindex is set per page (the CV). site.noindex_all is set only by the
+staging build's config override, so a review copy under /rail-preview/ is not
+indexed. A project site cannot serve the host's robots.txt, so this tag is the
+only way to do that.
 {% endcomment -%}
 {%- if page.noindex or site.noindex_all %}
 <meta name="robots" content="noindex">
@@ -47,8 +47,8 @@ assets/wvu-design-system/README.md for source, build commands, and license.
 Typekit supplies the WVU fonts. Icons are local inline SVG.
 {% endcomment -%}
 {%- comment %}
-Start the required font connection before its stylesheet
-is parsed. Only pages with an above-the-fold background photo preload it.
+Open the font connection before its stylesheet is parsed. Only pages with an
+above-the-fold background photo preload that photo.
 {% endcomment -%}
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 {%- if page.preload_image %}
@@ -61,18 +61,17 @@ is parsed. Only pages with an above-the-fold background photo preload it.
 {%- comment %}
 The only custom CSS on the site.
 
-.pub-filter: the publications filter is revealed by site.js, so a visitor
-without JavaScript is never offered a control that cannot work. No DS utility
-expresses "show only when JS ran".
+.pub-filter: site.js reveals the publications filter, so a visitor without
+JavaScript does not see a control that cannot work. No DS utility shows an
+element only when JavaScript has run.
 
-Print: drop the site chrome. SCM confirmed (Adam Glenn, 2 Sep 2026) there is
-no requirement for the masthead or footer on a printed page, so a printed or
-save-as-PDF copy of any page is just its content — which is what lets the CV
-live inside the compliant layout and still print as a clean document. The
-selectors are scoped to the layout's own masthead, nav and footer so a page's
-own <header> (the CV's name-and-contact block) is not swallowed. The
-pagination rules keep a heading with what follows it and a citation on one
-page.
+Print: hide the masthead, navigation and footer. SCM confirmed (Adam Glenn,
+2 Sep 2026) that a printed page does not need the masthead or footer, so a
+printed or save-as-PDF copy of any page holds only its content. This lets the
+CV use the standard layout and print as a plain document. The selectors match
+only the layout's own masthead, nav and footer, so a page's own <header> (the
+CV's name-and-contact block) still prints. The pagination rules keep a heading
+with the text after it and keep each citation on one page.
 {% endcomment -%}
 <style>
 .interior-head { padding: 3rem 0 1rem; }
@@ -155,9 +154,9 @@ page.
       <div class="container">
          {%- comment %}
          Below the lg breakpoint the Design System hides .wvu-site-nav__items
-         until its script adds is-opened; this button is the DS's own toggle
-         markup, class for class, so that script drives it. Without JavaScript
-         the footer's Site Menu still lists every route.
+         until its script adds is-opened. This button copies the DS toggle
+         markup class for class, so that script drives it. Without JavaScript
+         the footer's Site Menu lists every route.
          {% endcomment %}
          <button aria-controls="wvu-site-nav__items" aria-expanded="false" type="button"
                  class="wvu-site-nav__toggle js-wvu-site-nav-toggle border-0 bg-transparent text-white position-relative ps-0 pe-3 d-flex d-lg-none align-items-center">
@@ -205,9 +204,9 @@ page.
 
                {%- comment %}
                Common Elements requires physical address, mailing address, email,
-               phone and fax on EVERY page. Every value comes from the contact:
-               block in _config.yml — the same source /contact/ reads — so the
-               two cannot disagree. The fax is the department's; the lab has none.
+               phone and fax on every page. Every value comes from the contact:
+               block in _config.yml, which /contact/ also reads, so the two
+               always match. The fax is the department's; the lab has none.
                {% endcomment -%}
                <address class="mb-0">
                   {{ site.contact.building }}<br>
@@ -267,8 +266,8 @@ page.
                <p class="mb-1">&copy; {{ 'now' | date: "%Y" }} <a href="https://www.wvu.edu/">West Virginia University</a>.</p>
 
                {%- comment %}
-               REQUIRED, and absent from both the official Hugo theme and
-               designsystem.wvu.edu's own footer — verified. Do not remove.
+               Required. Missing from both the official Hugo theme and
+               designsystem.wvu.edu's own footer. Do not remove.
                {% endcomment -%}
 
                <ul class="list-inline mb-3">

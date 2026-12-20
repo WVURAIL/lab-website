@@ -1,4 +1,4 @@
-# All lab members. Add/remove people here — the People section renders automatically.
+# All lab members. Add or remove people here; the People section renders from this file.
 # Fields: name (required), photo, roles[], bio, open (bool), email, phone,
 #         office, link{text,url}, publication{label,title,url,year}.
 

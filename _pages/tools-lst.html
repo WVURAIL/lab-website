@@ -6,15 +6,15 @@ meta_title: "Local Sidereal Time Calculator | WVU RAIL"
 description: "Calculate the current local sidereal time for any longitude. Use this WVU RAIL astronomy tool to plan observations at your location."
 ---
 {%- comment %}
-Port of /tools/lst/ onto the Design System. All behaviour lives in
-assets/js/tools.js (with assets/js/astro.js for the maths) and attaches by
-element id -- no inline handlers and no inline <script>.
+Local Sidereal Time tool. All behaviour is in assets/js/tools.js (with
+assets/js/astro.js for the maths) and attaches by element id. There are no
+inline handlers and no inline <script>.
 
 The reading re-ticks every second, so it cannot carry aria-live; the
 visually-hidden role="status" node below it is written only when Update is
-pressed. The Pause button (WCAG 2.2.2) clears the interval. Buttons ship
-disabled until tools.js enables them, so a visitor without JavaScript is never
-offered a control that cannot work.
+pressed. The Pause button (WCAG 2.2.2) clears the interval. Buttons are
+disabled until tools.js enables them, so a visitor without JavaScript does not
+get a control that cannot work.
 {% endcomment -%}
 
 <div class="interior-head">

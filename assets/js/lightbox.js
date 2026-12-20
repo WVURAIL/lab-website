@@ -1,6 +1,6 @@
-/* WVU RAIL — gallery lightbox, for the DSPIRA archive pages.
+/* WVU RAIL gallery lightbox, for the DSPIRA archive pages.
 
-   Ported from the previous site's site.js. A gallery is any element carrying
+   Based on the previous site's site.js. A gallery is any element carrying
    data-lightbox; the thumbnails inside it are
 
      <a href="/images/full-size.jpg"><img src="..." alt="..."></a>
@@ -16,18 +16,18 @@
    left to the browser so "open in new tab" keeps working, and a link with no
    image inside it is not intercepted.
 
-   Keyboard, unchanged from the previous site:
+   Keyboard, as on the previous site:
      - focus moves to the Close button when the dialog opens;
      - Tab and Shift+Tab are contained in the dialog (with Close as the only
-       focusable control, they simply keep focus on it);
+       focusable control, they keep focus on it);
      - Escape closes it, as does the Close button or a click on the backdrop;
      - on close, focus returns to the thumbnail link that opened it.
    Page scrolling is locked while the dialog is open.
 
    The dialog is role="dialog" aria-modal="true", styled with Design System /
-   Bootstrap utilities only. The two things utilities cannot express -- a
-   z-index above the sticky masthead, and a viewport-relative max-height for
-   the image -- are set through the CSSOM (element.style), which a CSP without
+   Bootstrap utilities only. Two things utilities cannot express (a
+   z-index above the sticky masthead and a viewport-relative max-height for
+   the image) are set through the CSSOM (element.style), which a CSP without
    'unsafe-inline' still permits. No inline handlers, no inline <script>:
    everything attaches with addEventListener. Loaded with `defer` from the
    pages that carry a gallery. */

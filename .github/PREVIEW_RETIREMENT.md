@@ -4,9 +4,9 @@ The approved site is published from `main` at https://rail.wvu.edu/.
 The lab, DSPIRA, and LightWork repositories own their respective site sections.
 The `rail-preview` repository assembled an approval copy; it did not own separate lesson content.
 
-The useful build tools and their tests now live in `.github/site-tools/` here.
-The lab workflow uses that local copy. DSPIRA uses a pinned revision of this
-repository. Preview deletion therefore does not remove a live build dependency.
+The build tools and their tests are in `.github/site-tools/` here. The lab
+workflow uses that copy and DSPIRA uses a pinned revision of this repository,
+so deleting the preview does not remove a live build dependency.
 
 Before deleting the preview repository:
 

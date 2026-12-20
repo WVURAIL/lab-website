@@ -2,16 +2,15 @@
 # Rendered as the "Where we work" band on the home page.
 #
 # Fields:
-#   place        — short place name (the big line)
-#   region       — country/state, shown as the small mono label above it
-#   instruments  — what we run or contribute to there. Each entry is
+#   place        short place name (the big line)
+#   region       country/state, shown as the small mono label above it
+#   instruments  what we run or contribute to there. Each entry is
 #                  { name, note, url }; `note` and `url` are optional.
 #                  If `url` is set the name becomes a link.
 #
-# Note on GBO: the acronym is genuinely overloaded — Green Bank Observatory and
-# Green Bank Outrigger are both in use. The notes below state what each thing
-# IS rather than expanding the acronym, so they read correctly either way.
-# Please keep it that way.
+# GBO stands for both Green Bank Observatory and Green Bank Outrigger. The notes
+# below say what each item is instead of expanding the acronym, so they read
+# correctly either way. Keep it that way.
 
 - region: United States
   place: West Virginia

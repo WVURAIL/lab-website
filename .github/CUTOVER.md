@@ -8,9 +8,9 @@ unchanged, so existing citations and bookmarks keep working.
 
 - The University manages `rail.wvu.edu` DNS and points it at GitHub Pages.
 - This repository's `CNAME` is `rail.wvu.edu`. GitHub serves only this repository
-  there: every other WVURAIL project site is served under the organization site's
-  domain, `wvurail.org`. Anything that must appear under `rail.wvu.edu` is
-  therefore built into this site, as DSPIRA is at `/dspira/`.
+  there. Every other WVURAIL project site is served under the organization site's
+  domain, `wvurail.org`. Anything that must appear under `rail.wvu.edu` is built
+  into this site, as DSPIRA is at `/dspira/`.
 - The organization site (`wvurail.github.io`) keeps `wvurail.org`. The lab manages
   that domain through Squarespace; keep it registered while published citations
   use it.
@@ -32,15 +32,15 @@ on `wvurail.org`. The older GNU Radio and hardware repositories retain their
 source histories. Use optional links to the university site. Leave the original
 pages and their download addresses in place.
 
-The recovery releases were intentionally deleted on September 30, 2026. Their
+The recovery releases were deleted on purpose on September 30, 2026. Their
 archive-dependent `/dspira-archive/`, `/cra/`, `/gr-transient/`, and
 `/dspira/history/sites/` publications are retired.
 See DSPIRA's [archive retirement record](https://github.com/WVURAIL/dspira-site/blob/main/.github/ARCHIVE_RETIREMENT.md) for current ownership and retained material.
 
 ## Preserved material and current paths
 
-Use the current information structure when adding or updating resources. Trace
-renames and superseded versions before treating a historical file as missing.
+Use the current site structure when adding or updating resources. Check for
+renames and newer versions before treating a historical file as missing.
 Retain unique historical material at an appropriate current location and link it
 from the website. Do not recreate obsolete source trees or overwrite maintained
 software with older versions.

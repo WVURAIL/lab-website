@@ -1,10 +1,10 @@
-/* WVU RAIL — click-to-play GIF, for the DSPIRA 2017 archive page.
+/* WVU RAIL click-to-play GIF, for the DSPIRA 2017 archive page.
 
    An animated GIF starts itself and cannot be paused, which fails WCAG 2.2.2
-   for motion that runs past five seconds. Each .gif-player host is therefore
-   held behind a button until the visitor asks for it; this also keeps the
-   2 MB file off the page until then. With JavaScript off, the <noscript>
-   image inside the host is what renders, so nothing is lost.
+   for motion that runs past five seconds. Each .gif-player host is kept
+   behind a button until the visitor starts it, which also saves loading the
+   2 MB file until then. With JavaScript off, the <noscript> image inside the
+   host renders instead.
 
    Markup the script expects (Design System utilities only, no custom CSS):
 
