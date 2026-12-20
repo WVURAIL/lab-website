@@ -24,7 +24,7 @@ unchanged, so existing citations and bookmarks keep working.
 | `dspira-software` | Maintained telescope applications and observation-processing tools |
 | `dspira-hardware` | Maintained amplifier designs and assembly references imported by DSPIRA |
 | `radio-research-software` | Research acquisition, detection, and transient experiments; notebooks imported by DSPIRA |
-| `lightwork` | Memo source for the standalone series and the versioned copy built at `/lightwork/` |
+| `lightwork` | `main`: the original site at wvurail.org/lightwork; `rail-wvu-edu`: the memo source built at `/lightwork/` |
 
 Keep all nine legacy repositories active. The lab, DSPIRA program, lessons,
 JupyterLite, CRA and transient sites continue to serve their original pages
@@ -63,17 +63,18 @@ a forum on the University domain.
 
 ## LightWork release order
 
-The lab build uses an explicit LightWork commit for the university copy.
-When that commit changes, validate the standalone build first. Run its memo
-index, site and download checks. The lab then reads the full memo build
-without changing it. It copies current downloads and the older names
-referenced by the memo pages and PDFs. The standalone build on wvurail.org
-keeps every historical download address. Retain the original files and history.
+LightWork keeps two copies, one per branch. `main` is the original site,
+published to wvurail.org/lightwork by GitHub Pages with the Minimal theme; it
+keeps every historical download address. `rail-wvu-edu` holds the new layout
+and memo catalog. A new memo is added to both.
 
-Check the combined site size and the printed list of legacy filenames in CI.
-Before switching the standalone series, verify the links in the revised PDFs
-on the deployed university host. A preview alone cannot validate live routing.
-Keep the previous pinned revision available for rollback.
+The lab build pins an explicit commit of `rail-wvu-edu` for the university copy.
+Before moving the pin, check that the branch's **Validate memos** workflow passed
+on that commit. The lab then reads the full memo build without changing it. It
+copies current downloads and the older names referenced by the memo pages and
+PDFs. Check the combined site size and the printed list of legacy filenames in CI.
+Verify the links in revised PDFs on the deployed university host; a preview alone
+cannot validate live routing. Keep the previous pinned revision available for rollback.
 
 ## Build and deployment
 
