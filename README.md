@@ -57,7 +57,7 @@ section, so the workflow asserts the counts as well as the exit code.
 | `assets/reports/` | Preserved student reports. For published research, use the canonical DOI, ADS, or WVU Research Repository record. |
 | `.github/workflows/build.yml` | Builds with locked Jekyll 4.4 dependencies, runs shared tool checks, trims CSS, generates compatibility routes, and validates the rendered output. The publication workflow reuses this build. |
 | `.github/workflows/links.yml`, `lesson-count.yml`, `.github/scripts/` | Weekly checks that every link on the built site works and that the lesson count and module list in `education.yml` match the lessons site. |
-| `.github/CUTOVER.md` | Current domain migration record, publishing ownership, and compatibility limits. |
+| `.github/CUTOVER.md` | Domain records, publishing ownership, and the plan for retiring wvurail.org in 2028 and 2029. |
 
 The WVU Design System stylesheet is stored in `assets/wvu-design-system/`; its
 README records the upstream version and update procedure. Publication trims unused
