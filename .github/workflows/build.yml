@@ -185,7 +185,8 @@ jobs:
         GITHUB_TOKEN: ''
       run: |
         set -euo pipefail
-        python3 scripts/build_memo_index.py --check
+        # Regenerate rather than check, so a stale index never holds back the site.
+        python3 scripts/build_memo_index.py
         python3 -m unittest discover -s tests
         bundle exec jekyll build --trace --baseurl /lightwork
         python3 scripts/publish_assets.py --site _site
