@@ -2,11 +2,23 @@
 
 The lab website is live at `https://rail.wvu.edu` and is built from this
 repository. The legacy lab site and its project sites stay at `wvurail.org`,
-unchanged, so existing citations and bookmarks keep working.
+so existing citations and bookmarks keep working. They retire on July 1, 2028;
+see [Retiring wvurail.org](#retiring-wvurailorg).
 
 ## Domain ownership
 
-- The University manages `rail.wvu.edu` DNS and points it at GitHub Pages.
+- The University manages `rail.wvu.edu` DNS (ITS help desk). It needs these records:
+
+  | Name | Type | Value |
+  | --- | --- | --- |
+  | `rail.wvu.edu` | CNAME | `wvurail.github.io` |
+  | `_github-pages-challenge-WVURAIL.rail.wvu.edu` | TXT | the code on the organization's Pages settings page |
+
+  The CNAME is the organization's name followed by `.github.io`, whatever this
+  repository is called. GitHub expects this form when it issues the certificate.
+  Do not rename the `WVURAIL` organization.
+- Keep `rail.wvu.edu` in the organization's Pages settings and in this repository's
+  Pages settings. Removing it takes the site offline.
 - This repository's `CNAME` is `rail.wvu.edu`. GitHub serves only this repository
   there. Every other WVURAIL project site is served under the organization site's
   domain, `wvurail.org`. Anything that must appear under `rail.wvu.edu` is built
@@ -26,8 +38,8 @@ unchanged, so existing citations and bookmarks keep working.
 | `radio-research-software` | Research acquisition, detection, and transient experiments; notebooks imported by DSPIRA |
 | `lightwork` | `main`: the original site at wvurail.org/lightwork; `rail-wvu-edu`: the memo source built at `/lightwork/` |
 
-Keep all nine legacy repositories active. The lab, DSPIRA program, lessons,
-JupyterLite, CRA and transient sites continue to serve their original pages
+Until the retirement below, keep all nine legacy repositories active. The lab,
+DSPIRA program, lessons, JupyterLite, CRA and transient sites continue to serve their original pages
 on `wvurail.org`. The older GNU Radio and hardware repositories retain their
 source histories. Use optional links to the university site. Leave the original
 pages and their download addresses in place.
@@ -36,6 +48,43 @@ The recovery releases were deleted on purpose on September 30, 2026. Their
 archive-dependent `/dspira-archive/`, `/cra/`, `/gr-transient/`, and
 `/dspira/history/sites/` publications are retired.
 See DSPIRA's [archive retirement record](https://github.com/WVURAIL/dspira-site/blob/main/.github/ARCHIVE_RETIREMENT.md) for current ownership and retained material.
+
+## Retiring wvurail.org
+
+Seven repositories serve the old site: `wvurail.github.io`, `dspira`,
+`dspira-lessons`, `dspira-jupyter`, `lightwork` (its `main` branch),
+`gr-transient` and `cra`.
+
+**Before May 22, 2027:** renew the `wvurail.org` registration at Squarespace. The
+plan below needs it renewed through May 22, 2029.
+
+**July 1, 2028: replace the old pages with redirects.**
+
+1. In `wvurail.github.io`, replace the pages with an `index.html` that forwards to
+   `https://rail.wvu.edu/` and a `404.html` that looks up the requested address in
+   [old-addresses.csv](old-addresses.csv) and forwards to the new one. Addresses
+   without a new one go to the home page. Keep `wvurail.org` as the custom domain.
+2. Turn off Pages in the other six repositories, one at a time. Check after each one
+   that its old addresses reach the `404.html` from step 1.
+3. Archive the repositories that are no longer used. Archiving keeps their history.
+   Do not archive or delete `lightwork`: its `rail-wvu-edu` branch is the current site.
+
+**May 22, 2029 (planned): finish with the domain.** If the registration is renewed
+past this date, the redirects can keep running and this step moves with it.
+
+1. Confirm that Pages is off in the other six repositories. The organization's main
+   site also serves the pages of its other repositories, so after step 4 the old
+   `dspira` and `lightwork` pages would replace `/dspira/` and `/lightwork/` here.
+2. Remove `wvurail.org` from the old repository's Pages settings, then from the
+   organization's Pages and verified domain lists.
+3. Rename the old `wvurail.github.io` repository, for example to
+   `wvurail-org-archive`, and archive it.
+4. Rename this repository to `wvurail.github.io`, GitHub's standard name for an
+   organization's site. Keep `rail.wvu.edu` as its custom domain.
+5. Update this repository's name in the workflows and Markdown files here and in
+   `lightwork`. Check the lab site, `/dspira/`, `/lightwork/` and the certificate.
+
+The University's DNS records do not change in either step.
 
 ## Preserved material and current paths
 
