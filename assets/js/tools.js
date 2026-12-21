@@ -185,7 +185,7 @@
       function announceCoords() {
          update();
          announce.textContent = err.hidden
-            ? "Local Sidereal Time " + lstEl.textContent +
+            ? "Local sidereal time " + lstEl.textContent +
               ", Right Ascension " + raEl.textContent +
               ", Declination " + decEl.textContent
             : err.textContent;

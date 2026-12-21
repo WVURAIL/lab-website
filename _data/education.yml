@@ -97,13 +97,13 @@ materials:
   # check_lesson_count.py compares these names against the live module index
   # every Monday. Names, count and order are compared; capitalisation is not.
   modules:
-    - Horn Construction
-    - Receiver Electronics
-    - Software Setup
+    - Horn construction
+    - Receiver electronics
+    - Software setup
     - Observing
-    - Digital Signal Processing
+    - Digital signal processing
     - Astronomy
-    - Community Labs
+    - Community labs
   extras:
     - text: Browse all lessons
       url: "/dspira/all/"
