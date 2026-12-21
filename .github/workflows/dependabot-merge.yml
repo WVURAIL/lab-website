@@ -19,7 +19,7 @@ jobs:
       group: merge-dependabot-main
       cancel-in-progress: false
     if: >-
-      github.repository == 'WVURAIL/lab-website' &&
+      github.repository == 'WVURAIL/rail.wvu.github.io' &&
       github.event.workflow_run.event == 'pull_request' &&
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.head_repository.id == github.event.repository.id &&

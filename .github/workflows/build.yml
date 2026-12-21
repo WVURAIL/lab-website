@@ -146,7 +146,8 @@ jobs:
         BUNDLE_GEMFILE: ${{ github.workspace }}/.dependencies/dspira/Gemfile
     - name: Build the lessons
       run: |
-        bundle exec jekyll build --trace -d ../../_lessons
+        # velocity-lab.yml adds the "Run in browser" button. The editor it opens is built below.
+        bundle exec jekyll build --trace --config _config.yml,tools/velocity-lab.yml -d ../../_lessons
       working-directory: .dependencies/dspira
       env:
         BUNDLE_GEMFILE: ${{ github.workspace }}/.dependencies/dspira/Gemfile
@@ -162,6 +163,24 @@ jobs:
         if [ -f .dependencies/dspira/tools/check_forum.rb ]; then
           ruby .dependencies/dspira/tools/check_forum.rb _lessons
         fi
+    # The later steps use the system Python and its packages, so this one stays off PATH.
+    - name: Set up Python for the browser notebook
+      id: notebook-python
+      uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      with:
+        python-version: '3.12'
+        update-environment: false
+    - name: Build the browser notebook at /dspira/jupyterlite/
+      env:
+        GITHUB_TOKEN: ''
+        NOTEBOOK_PYTHON: ${{ steps.notebook-python.outputs.python-path }}
+      run: |
+        set -euo pipefail
+        "$NOTEBOOK_PYTHON" -m venv "$RUNNER_TEMP/velocity-env"
+        source "$RUNNER_TEMP/velocity-env/bin/activate"
+        python -m pip install --quiet --only-binary=:all: --require-hashes -r .dependencies/dspira/tools/velocity-lab-requirements.txt
+        python -m pip check
+        python .dependencies/dspira/tools/build_velocity_lab.py --site _lessons
     - name: Check out LightWork's rail-wvu-edu branch
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
@@ -204,7 +223,8 @@ jobs:
         mkdir -p _site/dspira
         cp -a _lessons/. _site/dspira/
         for page in index.html all/index.html start/index.html teach/index.html \
-          kits/index.html software/index.html hardware/index.html dsp-examples/index.html; do
+          kits/index.html software/index.html hardware/index.html dsp-examples/index.html \
+          jupyterlite/lab/index.html; do
           test -s "_site/dspira/$page" || { echo "::error::_site/dspira/$page is missing or empty"; exit 1; }
         done
         site_bytes=$(du -sb _site | cut -f1)

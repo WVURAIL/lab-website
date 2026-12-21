@@ -60,3 +60,6 @@ exclude:
   # copied verbatim to the site root, so a working note is otherwise public at
   # /<name>.md with no warning. Give it a leading underscore, which Jekyll
   # ignores, and also list it here. No working notes exist at present.
+
+# A page whose front matter is not valid YAML stops the build (quote any value that holds a colon).
+strict_front_matter: true
