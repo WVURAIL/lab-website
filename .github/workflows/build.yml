@@ -163,16 +163,20 @@ jobs:
         if [ -f .dependencies/dspira/tools/check_forum.rb ]; then
           ruby .dependencies/dspira/tools/check_forum.rb _lessons
         fi
+    # The later steps use the system Python and its packages, so this one stays off PATH.
     - name: Set up Python for the browser notebook
+      id: notebook-python
       uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
       with:
         python-version: '3.12'
+        update-environment: false
     - name: Build the browser notebook at /dspira/jupyterlite/
       env:
         GITHUB_TOKEN: ''
+        NOTEBOOK_PYTHON: ${{ steps.notebook-python.outputs.python-path }}
       run: |
         set -euo pipefail
-        python -m venv "$RUNNER_TEMP/velocity-env"
+        "$NOTEBOOK_PYTHON" -m venv "$RUNNER_TEMP/velocity-env"
         source "$RUNNER_TEMP/velocity-env/bin/activate"
         python -m pip install --quiet --only-binary=:all: --require-hashes -r .dependencies/dspira/tools/velocity-lab-requirements.txt
         python -m pip check
