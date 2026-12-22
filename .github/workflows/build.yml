@@ -181,12 +181,12 @@ jobs:
         python -m pip install --quiet --only-binary=:all: --require-hashes -r .dependencies/dspira/tools/velocity-lab-requirements.txt
         python -m pip check
         python .dependencies/dspira/tools/build_velocity_lab.py --site _lessons
-    - name: Check out LightWork's rail-wvu-edu branch
+    - name: Check out the LightWork memos
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
-        # The tip of the branch, so the daily Pages run publishes new memos.
-        repository: WVURAIL/lightwork
-        ref: rail-wvu-edu
+        # The latest main, so the daily Pages run publishes new memos.
+        repository: WVURAIL/lightwork-memos
+        ref: main
         path: .dependencies/lightwork
         persist-credentials: false
     - name: Install locked memo dependencies

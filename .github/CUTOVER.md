@@ -36,7 +36,8 @@ see [Retiring wvurail.org](#retiring-wvurailorg).
 | `dspira-software` | Maintained telescope applications and observation-processing tools |
 | `dspira-hardware` | Maintained amplifier designs and assembly references imported by DSPIRA |
 | `radio-research-software` | Research acquisition, detection, and transient experiments; notebooks imported by DSPIRA |
-| `lightwork` | `main`: the original site at wvurail.org/lightwork; `rail-wvu-edu`: the memo source built at `/lightwork/` |
+| `lightwork-memos` | Current LightWork memos, built at `/lightwork/` (no Pages site of its own) |
+| `lightwork` | The original memo site at wvurail.org/lightwork |
 
 Until the retirement below, keep all nine legacy repositories active. The lab,
 DSPIRA program, lessons, JupyterLite, CRA and transient sites continue to serve their original pages
@@ -52,8 +53,7 @@ See DSPIRA's [archive retirement record](https://github.com/WVURAIL/dspira-site/
 ## Retiring wvurail.org
 
 Seven repositories serve the old site: `wvurail.github.io`, `dspira`,
-`dspira-lessons`, `dspira-jupyter`, `lightwork` (its `main` branch),
-`gr-transient` and `cra`.
+`dspira-lessons`, `dspira-jupyter`, `lightwork`, `gr-transient` and `cra`.
 
 **Before May 22, 2027:** renew the `wvurail.org` registration at Squarespace. The
 plan below needs it renewed through May 22, 2029.
@@ -67,7 +67,6 @@ plan below needs it renewed through May 22, 2029.
 2. Turn off Pages in the other six repositories, one at a time. Check after each one
    that its old addresses reach the `404.html` from step 1.
 3. Archive the repositories that are no longer used. Archiving keeps their history.
-   Do not archive or delete `lightwork`: its `rail-wvu-edu` branch is the current site.
 
 **May 22, 2029 (planned): finish with the domain.** If the registration is renewed
 past this date, the redirects can keep running and this step moves with it.
@@ -82,7 +81,7 @@ past this date, the redirects can keep running and this step moves with it.
 4. Rename this repository to `wvurail.github.io`, GitHub's standard name for an
    organization's site. Keep `rail.wvu.edu` as its custom domain.
 5. Update this repository's name in the workflows and Markdown files here and in
-   `lightwork`. Check the lab site, `/dspira/`, `/lightwork/` and the certificate.
+   `lightwork-memos`. Check the lab site, `/dspira/`, `/lightwork/` and the certificate.
 
 The University's DNS records do not change in either step.
 
@@ -112,12 +111,12 @@ a forum on the University domain.
 
 ## LightWork release order
 
-LightWork keeps two copies, one per branch. `main` is the original site,
-published to wvurail.org/lightwork by GitHub Pages with the Minimal theme; it
-keeps every historical download address. `rail-wvu-edu` holds the new layout
+LightWork keeps two copies, each in its own repository. `lightwork` is the original
+site, published to wvurail.org/lightwork by GitHub Pages with the Minimal theme; it
+keeps every historical download address. `lightwork-memos` holds the new layout
 and memo catalog. A new memo is added to both.
 
-The lab build reads the tip of `rail-wvu-edu`, so the daily **Publish Pages** run
+The lab build reads the latest `lightwork-memos`, so the daily **Publish Pages** run
 (09:17 UTC) puts a new memo on rail.wvu.edu within a day. The lab reads the full
 memo build without changing it and copies current downloads and the older names
 referenced by the memo pages and PDFs. If the memo checks, the site size check or
