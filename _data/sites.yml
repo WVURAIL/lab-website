@@ -17,20 +17,20 @@
   instruments:
     - name: GBO
       note: CHIME/FRB outrigger station at Green Bank Observatory, West Virginia
-      url: "https://www.chime-frb.ca"
+      url: "https://chime-frb.ca/"
     - name: TONE
       note: Outrigger pathfinder array at Green Bank
       url: "https://doi.org/10.1142/S2251171724500107"
     - name: GBT and other Green Bank telescopes
       note: With the WVU Center for Gravitational Waves and Cosmology
-      url: "https://greenbankobservatory.org/science/telescopes/gbt/"
+      url: "https://greenbankobservatory.org/portal/gbt/"
 
 - region: United States
   place: California
   instruments:
     - name: HCO
       note: CHIME/FRB outrigger station at Hat Creek Radio Observatory, California
-      url: "https://www.chime-frb.ca"
+      url: "https://chime-frb.ca/"
 
 - region: Canada
   place: British Columbia

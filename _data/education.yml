@@ -30,20 +30,20 @@ award:
   start: January 1, 2017
   end: December 31, 2021
   amount: "$577,815"
-  url: "https://www.nsf.gov/awardsearch/show-award?AWD_ID=1611114"
+  url: "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=1611114"
   outcome_url: "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=1611114#outcomes-heading"
 
 follow_on:
   stars:
     number: "2426044"
-    url: "https://www.nsf.gov/awardsearch/show-award?AWD_ID=2426044"
+    url: "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2426044"
     program_url: "https://www.concord.edu/stars/"
   outreach_hardware:
     number: "2511256"
     title: "Collaborative Research: Advanced Digital Calibrators for 21cm Cosmology"
     start: 2025
     end: 2028
-    url: "https://www.nsf.gov/awardsearch/show-award?AWD_ID=2511256"
+    url: "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2511256"
 
 principal_investigators:
   - Natalia Schmid
