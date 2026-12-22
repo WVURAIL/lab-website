@@ -22,7 +22,7 @@ jobs:
         persist-credentials: false
     - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
-        node-version: '22'
+        node-version: '26'
     - name: Check shared site tools
       run: |
         python3 -m pip install -r .github/site-tools/requirements-checks.txt
@@ -213,7 +213,7 @@ jobs:
     - name: Include memo targets at /lightwork/ before the site size check
       run: |
         set -euo pipefail
-        python3 -m pip install pypdf==6.21.4
+        python3 -m pip install pypdf==7.4.2
         python3 -m unittest discover -s .github/scripts -p test_include_lightwork.py -v
         python3 .github/scripts/include_lightwork.py .dependencies/lightwork/_site .dependencies/lightwork/docs/file-map.json _site/lightwork
         test -s _site/lightwork/index.html
