@@ -15,7 +15,7 @@ bundle exec jekyll serve --config _config.yml,_config.dev.yml
 # open http://localhost:4000
 ```
 
-Use Ruby 3.3 and the committed `Gemfile.lock`, which pins Jekyll 4.4.
+Use Ruby 3.4 and the committed `Gemfile.lock`, which pins Jekyll 4.4.
 Local builds, pull request checks, and publication use this same dependency set.
 The Pages workflow deploys the artifact that passed the complete website checks.
 
@@ -253,6 +253,6 @@ control that cannot work. The font stylesheet also uses an inline load handler;
 
 ## Build and publication
 
-Use Ruby 3.3 and the committed `Gemfile.lock` for local previews and CI.
+Use Ruby 3.4 and the committed `Gemfile.lock` for local previews and CI.
 Run `bundle install`, then `bundle exec jekyll serve`.
 Pull requests run the full website checks. Publishing from `main` deploys the same validated artifact.
