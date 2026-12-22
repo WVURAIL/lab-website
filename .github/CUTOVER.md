@@ -128,7 +128,7 @@ commit; re-enable **Publish Pages** under Actions if that happens.
 
 ## Build and deployment
 
-Active sites publish from `main`. The lab uses Ruby 3.3 and locked Jekyll 4.4
+Active sites publish from `main`. The lab uses Ruby 3.4 and locked Jekyll 4.4
 dependencies. Its Publish Pages workflow runs the reusable Build workflow and
 deploys the resulting validated artifact. The build also trims the pinned WVU
 Design System stylesheet and generates compatibility routes.

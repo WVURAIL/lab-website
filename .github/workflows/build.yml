@@ -33,7 +33,7 @@ jobs:
     - name: Set up Ruby
       uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1
       with:
-        ruby-version: '3.3'
+        ruby-version: '3.4'
         bundler-cache: true
       env:
         BUNDLE_GEMFILE: ${{ github.workspace }}/Gemfile
@@ -140,7 +140,7 @@ jobs:
     - name: Install locked lesson dependencies
       uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1
       with:
-        ruby-version: '3.3'
+        ruby-version: '3.4'
         bundler-cache: true
       env:
         BUNDLE_GEMFILE: ${{ github.workspace }}/.dependencies/dspira/Gemfile
@@ -192,7 +192,7 @@ jobs:
     - name: Install locked memo dependencies
       uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1
       with:
-        ruby-version: '3.3'
+        ruby-version: '3.4'
         bundler-cache: true
       env:
         BUNDLE_GEMFILE: ${{ github.workspace }}/.dependencies/lightwork/Gemfile
