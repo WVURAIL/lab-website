@@ -98,8 +98,9 @@ historical context. These retained files live in the active repositories and do
 not require the deleted recovery releases. Keep original author credits,
 licenses, and historical bytes intact. Links that cite an old commit of
 `transient-search` resolve through its history and its `pinned-<commit>` tags;
-keep the tags. Some DSPIRA pages cite old commits of `dspira-software` that
-`gr-rail` does not have, so archive `dspira-software` rather than delete it.
+keep the tags. `gr-rail` is `dspira-software` renamed, so old links
+forward to it. Some DSPIRA pages cite old commits of `dspira-software`: keep the
+`archive/` tags in `gr-rail`, which hold them.
 
 Three recording files referenced by historical notebooks were not found in the
 reachable repository histories. Recovery requests remain open in
