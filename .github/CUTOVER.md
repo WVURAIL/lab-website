@@ -32,12 +32,11 @@ see [Retiring wvurail.org](#retiring-wvurailorg).
 | Repository | Role |
 | --- | --- |
 | `rail.wvu.github.io` | Lab site; its Build workflow also builds DSPIRA into `/dspira/` |
-| `dspira-site` | Current DSPIRA lessons, retained historical files, and resource catalogs (no Pages site of its own) |
-| `dspira-software` | Maintained telescope applications, their GNU Radio blocks and observation-processing tools |
+| `dspira-site` | Current DSPIRA lessons, observation-processing scripts, retained historical files, and resource catalogs (no Pages site of its own) |
+| `gr-rail` | The lab's GNU Radio package: its blocks, DSPIRA's telescope programs and Glen Langston's observing programs. It replaced `dspira-software` and `lightwork-software` in December 2026 |
 | `dspira-hardware` | Maintained amplifier designs and assembly references imported by DSPIRA |
-| `transient-search` | Pulsar and fast radio burst search, with a GNU Radio dedispersion block; notebooks imported by DSPIRA |
+| `transient-search` | Notebooks, GNU Radio graphs and recordings for finding pulsars and fast radio bursts; notebooks imported by DSPIRA. Called `radio-research-software` until December 2026 |
 | `lightwork-memos` | Current LightWork memos, built at `/lightwork/` (no Pages site of its own) |
-| `lightwork-software` | Glen Langston's programs for hydrogen spectra and event detection, with their GNU Radio blocks |
 | `lightwork` | The original memo site at wvurail.org/lightwork |
 
 Until the retirement below, keep all ten older repositories active. The lab,
@@ -98,8 +97,9 @@ The DSPIRA history page at `/dspira/history/` provides individual resources and
 historical context. These retained files live in the active repositories and do
 not require the deleted recovery releases. Keep original author credits,
 licenses, and historical bytes intact. Links that cite an old commit of
-`dspira-software`, `dspira-hardware`, or `transient-search` resolve
-through `pinned-<commit>` tags in those repositories; keep the tags.
+`transient-search` resolve through its history and its `pinned-<commit>` tags;
+keep the tags. Some DSPIRA pages cite old commits of `dspira-software` that
+`gr-rail` does not have, so archive `dspira-software` rather than delete it.
 
 Three recording files referenced by historical notebooks were not found in the
 reachable repository histories. Recovery requests remain open in
