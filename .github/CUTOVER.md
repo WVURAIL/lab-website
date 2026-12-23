@@ -52,8 +52,9 @@ See DSPIRA's [archive retirement record](https://github.com/WVURAIL/dspira-site/
 
 ## Retiring wvurail.org
 
-Seven repositories serve the old site: `wvurail.github.io`, `dspira`,
-`dspira-lessons`, `dspira-jupyter`, `lightwork`, `gr-transient` and `cra`.
+Six repositories serve the old site: `wvurail.github.io`, `dspira`,
+`dspira-lessons`, `lightwork`, `gr-transient` and `cra`. A seventh, `dspira-jupyter`,
+was deleted on December 22, 2026; its addresses stay in the table for the redirects.
 
 **Before May 22, 2027:** renew the `wvurail.org` registration at Squarespace. The
 plan below needs it renewed through May 22, 2029.
@@ -64,14 +65,14 @@ plan below needs it renewed through May 22, 2029.
    `https://rail.wvu.edu/` and a `404.html` that looks up the requested address in
    [old-addresses.csv](old-addresses.csv) and forwards to the new one. Addresses
    without a new one go to the home page. Keep `wvurail.org` as the custom domain.
-2. Turn off Pages in the other six repositories, one at a time. Check after each one
+2. Turn off Pages in the other five repositories, one at a time. Check after each one
    that its old addresses reach the `404.html` from step 1.
 3. Archive the repositories that are no longer used. Archiving keeps their history.
 
 **May 22, 2029 (planned): finish with the domain.** If the registration is renewed
 past this date, the redirects can keep running and this step moves with it.
 
-1. Confirm that Pages is off in the other six repositories. The organization's main
+1. Confirm that Pages is off in the other five repositories. The organization's main
    site also serves the pages of its other repositories, so after step 4 the old
    `dspira` and `lightwork` pages would replace `/dspira/` and `/lightwork/` here.
 2. Remove `wvurail.org` from the old repository's Pages settings, then from the
