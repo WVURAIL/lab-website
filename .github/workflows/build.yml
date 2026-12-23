@@ -184,9 +184,10 @@ jobs:
     - name: Check out the LightWork memos
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
-        # The latest main, so the daily Pages run publishes new memos.
-        repository: WVURAIL/lightwork-memos
-        ref: main
+        # The latest commit, so the daily Pages run publishes new memos.
+        # The main branch is the original site at wvurail.org/lightwork.
+        repository: WVURAIL/lightwork
+        ref: lightwork-memos
         path: .dependencies/lightwork
         persist-credentials: false
     - name: Install locked memo dependencies
