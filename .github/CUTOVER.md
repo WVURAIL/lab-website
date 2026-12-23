@@ -33,15 +33,16 @@ see [Retiring wvurail.org](#retiring-wvurailorg).
 | --- | --- |
 | `rail.wvu.github.io` | Lab site; its Build workflow also builds DSPIRA into `/dspira/` |
 | `dspira-site` | Current DSPIRA lessons, retained historical files, and resource catalogs (no Pages site of its own) |
-| `dspira-software` | Maintained telescope applications, Glen Langston's NSF programs and observation-processing tools |
+| `dspira-software` | Maintained telescope applications, their GNU Radio blocks and observation-processing tools |
 | `dspira-hardware` | Maintained amplifier designs and assembly references imported by DSPIRA |
-| `transient-search` | Pulsar and fast radio burst search; notebooks imported by DSPIRA |
+| `transient-search` | Pulsar and fast radio burst search, with a GNU Radio dedispersion block; notebooks imported by DSPIRA |
 | `lightwork-memos` | Current LightWork memos, built at `/lightwork/` (no Pages site of its own) |
+| `lightwork-software` | Glen Langston's programs for hydrogen spectra and event detection, with their GNU Radio blocks |
 | `lightwork` | The original memo site at wvurail.org/lightwork |
 
-Until the retirement below, keep all nine legacy repositories active. The lab,
-DSPIRA program, lessons, JupyterLite, CRA and transient sites continue to serve their original pages
-on `wvurail.org`. The older GNU Radio and hardware repositories retain their
+Until the retirement below, keep all ten older repositories active. The lab,
+DSPIRA program, lessons, JupyterLite, CRA, transient and LightWork sites continue to
+serve their original pages on `wvurail.org`. The older GNU Radio and hardware repositories retain their
 source histories. Use optional links to the university site. Leave the original
 pages and their download addresses in place.
 
