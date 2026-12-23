@@ -33,9 +33,9 @@ see [Retiring wvurail.org](#retiring-wvurailorg).
 | --- | --- |
 | `rail.wvu.github.io` | Lab site; its Build workflow also builds DSPIRA into `/dspira/` |
 | `dspira-site` | Current DSPIRA lessons, observation-processing scripts, retained historical files, and resource catalogs (no Pages site of its own) |
-| `gr-rail` | The lab's GNU Radio package: its blocks, DSPIRA's telescope programs and Glen Langston's observing programs. It replaced `dspira-software` and `lightwork-software` in December 2026 |
+| `gr-rail` | The lab's GNU Radio package: its blocks, DSPIRA's telescope programs, Glen Langston's observing programs and the flowgraphs of `gr-transient`. It replaced `dspira-software` and `lightwork-software` in December 2026 |
 | `dspira-hardware` | Maintained amplifier designs and assembly references imported by DSPIRA |
-| `transient-search` | Notebooks, GNU Radio graphs and recordings for finding pulsars and fast radio bursts; notebooks imported by DSPIRA. Called `radio-research-software` until December 2026 |
+| `transient-search` | Notebooks, notes and records for finding pulsars and fast radio bursts; notebooks imported by DSPIRA. Called `radio-research-software` until December 2026 |
 | `lightwork-memos` | Current LightWork memos, built at `/lightwork/` (no Pages site of its own) |
 | `lightwork` | The original memo site at wvurail.org/lightwork |
 
