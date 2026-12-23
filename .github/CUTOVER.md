@@ -32,16 +32,16 @@ see [Retiring wvurail.org](#retiring-wvurailorg).
 | Repository | Role |
 | --- | --- |
 | `rail.wvu.github.io` | Lab site; its Build workflow also builds DSPIRA into `/dspira/` |
-| `dspira-site` | Current DSPIRA lessons, retained historical files, and resource catalogs (no Pages site of its own) |
-| `dspira-software` | Maintained telescope applications and observation-processing tools |
+| `dspira-site` | Current DSPIRA lessons, observation-processing scripts, retained historical files, and resource catalogs (no Pages site of its own) |
+| `gr-rail` | The lab's GNU Radio package: its blocks, DSPIRA's telescope programs, Glen Langston's observing programs and the flowgraphs of `gr-transient`. It replaced `dspira-software` and `lightwork-software` in December 2026 |
 | `dspira-hardware` | Maintained amplifier designs and assembly references imported by DSPIRA |
-| `radio-research-software` | Research acquisition, detection, and transient experiments; notebooks imported by DSPIRA |
+| `transient-search` | Notebooks, notes and records for finding pulsars and fast radio bursts; notebooks imported by DSPIRA. Called `radio-research-software` until December 2026 |
 | `lightwork-memos` | Current LightWork memos, built at `/lightwork/` (no Pages site of its own) |
 | `lightwork` | The original memo site at wvurail.org/lightwork |
 
-Until the retirement below, keep all nine legacy repositories active. The lab,
-DSPIRA program, lessons, JupyterLite, CRA and transient sites continue to serve their original pages
-on `wvurail.org`. The older GNU Radio and hardware repositories retain their
+Until the retirement below, keep all ten older repositories active. The lab,
+DSPIRA program, lessons, JupyterLite, CRA, transient and LightWork sites continue to
+serve their original pages on `wvurail.org`. The older GNU Radio and hardware repositories retain their
 source histories. Use optional links to the university site. Leave the original
 pages and their download addresses in place.
 
@@ -52,8 +52,9 @@ See DSPIRA's [archive retirement record](https://github.com/WVURAIL/dspira-site/
 
 ## Retiring wvurail.org
 
-Seven repositories serve the old site: `wvurail.github.io`, `dspira`,
-`dspira-lessons`, `dspira-jupyter`, `lightwork`, `gr-transient` and `cra`.
+Six repositories serve the old site: `wvurail.github.io`, `dspira`,
+`dspira-lessons`, `lightwork`, `gr-transient` and `cra`. A seventh, `dspira-jupyter`,
+was deleted on December 22, 2026; its addresses stay in the table for the redirects.
 
 **Before May 22, 2027:** renew the `wvurail.org` registration at Squarespace. The
 plan below needs it renewed through May 22, 2029.
@@ -64,14 +65,14 @@ plan below needs it renewed through May 22, 2029.
    `https://rail.wvu.edu/` and a `404.html` that looks up the requested address in
    [old-addresses.csv](old-addresses.csv) and forwards to the new one. Addresses
    without a new one go to the home page. Keep `wvurail.org` as the custom domain.
-2. Turn off Pages in the other six repositories, one at a time. Check after each one
+2. Turn off Pages in the other five repositories, one at a time. Check after each one
    that its old addresses reach the `404.html` from step 1.
 3. Archive the repositories that are no longer used. Archiving keeps their history.
 
 **May 22, 2029 (planned): finish with the domain.** If the registration is renewed
 past this date, the redirects can keep running and this step moves with it.
 
-1. Confirm that Pages is off in the other six repositories. The organization's main
+1. Confirm that Pages is off in the other five repositories. The organization's main
    site also serves the pages of its other repositories, so after step 4 the old
    `dspira` and `lightwork` pages would replace `/dspira/` and `/lightwork/` here.
 2. Remove `wvurail.org` from the old repository's Pages settings, then from the
@@ -97,13 +98,15 @@ The DSPIRA history page at `/dspira/history/` provides individual resources and
 historical context. These retained files live in the active repositories and do
 not require the deleted recovery releases. Keep original author credits,
 licenses, and historical bytes intact. Links that cite an old commit of
-`dspira-software`, `dspira-hardware`, or `radio-research-software` resolve
-through `pinned-<commit>` tags in those repositories; keep the tags.
+`transient-search` resolve through its history and its `pinned-<commit>` tags;
+keep the tags. `gr-rail` is `dspira-software` renamed, so old links
+forward to it. Some DSPIRA pages cite old commits of `dspira-software`: keep the
+`archive/` tags in `gr-rail`, which hold them.
 
 Three recording files referenced by historical notebooks were not found in the
 reachable repository histories. Recovery requests remain open in
-`radio-research-software` [issue 1](https://github.com/WVURAIL/radio-research-software/issues/1)
-and [issue 2](https://github.com/WVURAIL/radio-research-software/issues/2).
+`transient-search` [issue 1](https://github.com/WVURAIL/transient-search/issues/1)
+and [issue 2](https://github.com/WVURAIL/transient-search/issues/2).
 The notebooks and their saved results remain available.
 
 Discussion pages at `/dspira/forum/` link to GitHub Discussions. They do not embed
