@@ -33,11 +33,13 @@ see [Retiring wvurail.org](#retiring-wvurailorg).
 | --- | --- |
 | `rail.wvu.github.io` | Lab site; its Build workflow also builds DSPIRA into `/dspira/` |
 | `dspira-site` | Current DSPIRA lessons, observation-processing scripts, retained historical files, and resource catalogs (no Pages site of its own) |
-| `gr-rail` | The lab's GNU Radio package: its blocks, DSPIRA's telescope programs, Glen Langston's observing programs and the flowgraphs of `gr-transient`. It replaced `dspira-software` and `lightwork-software` in December 2026 |
-| `dspira-hardware` | Maintained amplifier designs and assembly references imported by DSPIRA |
-| `transient-search` | Notebooks, notes and records for finding pulsars and fast radio bursts; notebooks imported by DSPIRA. Called `radio-research-software` until December 2026 |
-| `lightwork-memos` | Current LightWork memos, built at `/lightwork/` (no Pages site of its own) |
-| `lightwork` | The original memo site at wvurail.org/lightwork |
+| `gr-radio_astro`, branch `gr-rail` | The lab's GNU Radio package: its blocks, DSPIRA's telescope programs, Glen Langston's observing programs and the flowgraphs of `gr-transient`. It replaced `dspira-software` and `lightwork-software` in December 2026 |
+| `os_radio_astro_hw`, branch `dspira-hardware` | Maintained amplifier designs and assembly references imported by DSPIRA |
+| `gr-transient`, branch `transient-search` | Notebooks, notes and records for finding pulsars and fast radio bursts; notebooks imported by DSPIRA. Called `radio-research-software` until December 2026 |
+| `lightwork`, branch `lightwork-memos` | Current LightWork memos, built at `/lightwork/` (no Pages site of its own) |
+
+The `main` branches of these four repositories hold the original files. `main` in
+`lightwork` is the original memo site at wvurail.org/lightwork.
 
 Until the retirement below, keep the eight older repositories active. The lab,
 DSPIRA program, lessons, CRA, transient and LightWork sites continue to
@@ -71,6 +73,9 @@ every day.
 2. Turn off Pages in the other five repositories, one at a time. Check after each one
    that its old addresses reach the `404.html` from step 1.
 3. Archive the repositories that are no longer used. Archiving keeps their history.
+   Do not archive `gr-radio_astro`, `os_radio_astro_hw`, `gr-transient` or `lightwork`:
+   that would also freeze their current branches. Make `gr-rail`, `dspira-hardware`,
+   `transient-search` and `lightwork-memos` the default branches there instead.
 
 **May 22, 2029 (planned): finish with the domain.** If the registration is renewed
 past this date, the redirects can keep running and this step moves with it.
@@ -84,8 +89,8 @@ past this date, the redirects can keep running and this step moves with it.
    `wvurail-org-archive`, and archive it.
 4. Rename this repository to `wvurail.github.io`, GitHub's standard name for an
    organization's site. Keep `rail.wvu.edu` as its custom domain.
-5. Update this repository's name in the workflows and Markdown files here and in
-   `lightwork-memos`. Check the lab site, `/dspira/`, `/lightwork/` and the certificate.
+5. Update this repository's name in the workflows and Markdown files here and on
+   the `lightwork-memos` branch. Check the lab site, `/dspira/`, `/lightwork/` and the certificate.
 
 The University's DNS records do not change in either step.
 
@@ -100,16 +105,18 @@ software with older versions.
 The DSPIRA history page at `/dspira/history/` provides individual resources and
 historical context. These retained files live in the active repositories and do
 not require the deleted recovery releases. Keep original author credits,
-licenses, and historical bytes intact. Links that cite an old commit of
-`transient-search` resolve through its history and its `pinned-<commit>` tags;
-keep the tags. `gr-rail` is `dspira-software` renamed, so old links
-forward to it. Some DSPIRA pages cite old commits of `dspira-software`: keep the
-`archive/` tags in `gr-rail`, which hold them.
+licenses, and historical bytes intact. Some DSPIRA pages link to old commits in
+`gr-radio_astro`, `gr-transient` and `os_radio_astro_hw`. Keep the branches there and
+the `archive/` and `pinned-<commit>` tags, which hold those commits.
+
+`gr-rail`, `dspira-hardware`, `transient-search` and `lightwork-memos` were
+repositories of their own until December 23, 2026. Links to those addresses, and to
+the earlier names `dspira-software` and `radio-research-software`, no longer work.
 
 Three recording files referenced by historical notebooks were not found in the
 reachable repository histories. Recovery requests remain open in
-`transient-search` [issue 1](https://github.com/WVURAIL/transient-search/issues/1)
-and [issue 2](https://github.com/WVURAIL/transient-search/issues/2).
+`dspira-site` [issue 42](https://github.com/WVURAIL/dspira-site/issues/42)
+and [issue 43](https://github.com/WVURAIL/dspira-site/issues/43).
 The notebooks and their saved results remain available.
 
 Discussion pages at `/dspira/forum/` link to GitHub Discussions. They do not embed
@@ -117,7 +124,7 @@ a forum on the University domain.
 
 ## LightWork release order
 
-LightWork keeps two copies, each in its own repository. `lightwork` is the original
+LightWork keeps two copies, on two branches of `lightwork`. `main` is the original
 site, published to wvurail.org/lightwork by GitHub Pages with the Minimal theme; it
 keeps every historical download address. `lightwork-memos` holds the new layout
 and memo catalog. A new memo is added to both.
