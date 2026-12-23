@@ -1,0 +1,68 @@
+# Opens the front page of each old wvurail.org site once a day.
+#
+# If one doesn't open, or shows a different page, the run fails and GitHub emails
+# the person who last changed the schedule. The email names the site.
+# If they are all offline at once, check the wvurail.org domain first.
+#
+# Delete this file when the old sites retire. See .github/CUTOVER.md.
+name: Old websites
+
+on:
+  schedule:
+    # 12:23 UTC: 7:23 am Eastern in winter, 8:23 am in summer.
+    - cron: "23 12 * * *"
+  workflow_dispatch:
+  # Run on any push that changes this check.
+  push:
+    paths:
+      - ".github/workflows/old-websites.yml"
+
+permissions: {}
+
+jobs:
+  open:
+    name: ${{ matrix.site }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        # `text` is a phrase from the page itself, so another page at the same
+        # address doesn't pass.
+        include:
+          - site: wvurail.org
+            repository: wvurail.github.io
+            text: Radio Astronomy Instrumentation Laboratory
+          - site: wvurail.org/dspira
+            repository: dspira
+            text: Digital Signal Processing in Radio Astronomy
+          - site: wvurail.org/dspira-lessons
+            repository: dspira-lessons
+            text: Digital Signal Processing in Radio Astronomy
+          - site: wvurail.org/cra
+            repository: cra
+            text: Radio Telescope System Construction
+          - site: wvurail.org/lightwork
+            repository: lightwork
+            text: Lightwork Memo Series
+          - site: wvurail.org/gr-transient
+            repository: gr-transient
+            text: A Radio Transient Detector Pipeline using GNU Radio
+    steps:
+      - name: Open the front page
+        env:
+          SITE: ${{ matrix.site }}
+          REPOSITORY: ${{ matrix.repository }}
+          TEXT: ${{ matrix.text }}
+        run: |
+          # Three tries, five minutes apart, so a short interruption sends no email.
+          for try in 1 2 3; do
+            if page=$(curl -sSfL --max-time 60 "https://$SITE/") && grep -qF "$TEXT" <<< "$page"; then
+              echo "https://$SITE/ opened."
+              exit 0
+            fi
+            echo "Try $try: https://$SITE/ didn't open, or showed a different page."
+            if [ "$try" -lt 3 ]; then sleep 300; fi
+          done
+          echo "::error::$SITE is offline. To publish it again: gh api -X POST repos/WVURAIL/$REPOSITORY/pages/builds"
+          exit 1
