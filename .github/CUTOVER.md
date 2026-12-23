@@ -39,9 +39,10 @@ see [Retiring wvurail.org](#retiring-wvurailorg).
 | `lightwork-memos` | Current LightWork memos, built at `/lightwork/` (no Pages site of its own) |
 | `lightwork` | The original memo site at wvurail.org/lightwork |
 
-Until the retirement below, keep all ten older repositories active. The lab,
-DSPIRA program, lessons, JupyterLite, CRA, transient and LightWork sites continue to
-serve their original pages on `wvurail.org`. The older GNU Radio and hardware repositories retain their
+Until the retirement below, keep the eight older repositories active. The lab,
+DSPIRA program, lessons, CRA, transient and LightWork sites continue to
+serve their original pages on `wvurail.org`. The **Old websites** workflow opens each
+one every day and reports any that is offline. The older GNU Radio and hardware repositories retain their
 source histories. Use optional links to the university site. Leave the original
 pages and their download addresses in place.
 
@@ -59,7 +60,9 @@ was deleted on December 22, 2026; its addresses stay in the table for the redire
 **Before May 22, 2027:** renew the `wvurail.org` registration at Squarespace. The
 plan below needs it renewed through May 22, 2029.
 
-**July 1, 2028: replace the old pages with redirects.**
+**July 1, 2028: replace the old pages with redirects.** Delete
+`.github/workflows/old-websites.yml` first, or it will report the old pages as offline
+every day.
 
 1. In `wvurail.github.io`, replace the pages with an `index.html` that forwards to
    `https://rail.wvu.edu/` and a `404.html` that looks up the requested address in
@@ -126,7 +129,7 @@ referenced by the memo pages and PDFs. If the memo checks, the site size check o
 any other check fails, nothing is deployed and the last good site stays live.
 To hold back a LightWork change, set `ref:` in `build.yml` to the last good commit.
 GitHub pauses scheduled workflows in a public repository after 60 days without a
-commit; re-enable **Publish Pages** under Actions if that happens.
+commit; re-enable **Publish Pages** and **Old websites** under Actions if that happens.
 
 ## Build and deployment
 
