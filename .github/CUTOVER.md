@@ -33,9 +33,9 @@ see [Retiring wvurail.org](#retiring-wvurailorg).
 | --- | --- |
 | `rail.wvu.github.io` | Lab site; its Build workflow also builds DSPIRA into `/dspira/` |
 | `dspira-site` | Current DSPIRA lessons, retained historical files, and resource catalogs (no Pages site of its own) |
-| `dspira-software` | Maintained telescope applications and observation-processing tools |
+| `dspira-software` | Maintained telescope applications, Glen Langston's NSF programs and observation-processing tools |
 | `dspira-hardware` | Maintained amplifier designs and assembly references imported by DSPIRA |
-| `radio-research-software` | Research acquisition, detection, and transient experiments; notebooks imported by DSPIRA |
+| `transient-search` | Pulsar and fast radio burst search; notebooks imported by DSPIRA |
 | `lightwork-memos` | Current LightWork memos, built at `/lightwork/` (no Pages site of its own) |
 | `lightwork` | The original memo site at wvurail.org/lightwork |
 
@@ -97,13 +97,13 @@ The DSPIRA history page at `/dspira/history/` provides individual resources and
 historical context. These retained files live in the active repositories and do
 not require the deleted recovery releases. Keep original author credits,
 licenses, and historical bytes intact. Links that cite an old commit of
-`dspira-software`, `dspira-hardware`, or `radio-research-software` resolve
+`dspira-software`, `dspira-hardware`, or `transient-search` resolve
 through `pinned-<commit>` tags in those repositories; keep the tags.
 
 Three recording files referenced by historical notebooks were not found in the
 reachable repository histories. Recovery requests remain open in
-`radio-research-software` [issue 1](https://github.com/WVURAIL/radio-research-software/issues/1)
-and [issue 2](https://github.com/WVURAIL/radio-research-software/issues/2).
+`transient-search` [issue 1](https://github.com/WVURAIL/transient-search/issues/1)
+and [issue 2](https://github.com/WVURAIL/transient-search/issues/2).
 The notebooks and their saved results remain available.
 
 Discussion pages at `/dspira/forum/` link to GitHub Discussions. They do not embed
