@@ -16,8 +16,9 @@ Findings land in one of three buckets:
   BROKEN    Confirmed dead. Worth fixing.
   CHECK     Could not be settled automatically. Google Drive and Google Docs
             answer "200 OK" for files that were deleted or made private, and
-            many sites block scripts. These cannot be confirmed broken, so
-            they are listed separately.
+            many sites block scripts. If the front page of a website fails
+            too, the whole site is down, which says nothing about one link.
+            These cannot be confirmed broken, so they are listed separately.
   OK        Responded normally.
 
 The offline half - internal page links, heading anchors and local files - needs
@@ -35,10 +36,12 @@ kramdown gems and breaks things on purpose to check that this checker notices.
 Run it after touching anything in here.
 """
 
-import argparse, concurrent.futures, glob, html, os, re, sys, unicodedata
+import argparse, concurrent.futures, functools, glob, html, os, re, sys, unicodedata
 import urllib.error, urllib.parse, urllib.request
 from collections import defaultdict
 
+# Links to these have to work, even if the whole website is down.
+OUR_SITES = {"rail.wvu.edu", "wvurail.org", "www.wvurail.org"}
 TIMEOUT = 20
 WORKERS = 12
 UA = "Mozilla/5.0 (compatible; dspira-link-check/1.0)"
@@ -348,8 +351,36 @@ def check_youtube(items):
     return "OK", "YouTube has it"
 
 
+def website_is_down(url):
+    """True if the front page of this website fails too. One link then proves nothing: the whole site is down."""
+    parts = urllib.parse.urlsplit(url)
+    if parts.hostname in OUR_SITES:       # our own sites have to work, so their links always count
+        return False
+    return front_page_fails(f"{parts.scheme}://{parts.netloc}/")
+
+
+@functools.lru_cache(maxsize=None)
+def front_page_fails(front_page):
+    try:
+        request = urllib.request.Request(front_page, headers={"User-Agent": UA})
+        urllib.request.urlopen(request, timeout=TIMEOUT).close()
+    except urllib.error.HTTPError as e:
+        return e.code in (404, 410) or 500 <= e.code < 600
+    except Exception:                                 # noqa: BLE001
+        return True
+    return False
+
+
 def check_url(url):
-    """Return (bucket, detail). Tries HEAD, falls back to GET."""
+    """Return (bucket, detail)."""
+    bucket, detail = ask(url)
+    if bucket == "BROKEN" and not youtube_items(url) and website_is_down(url):
+        return "CHECK", f"{detail} - the whole website is down"
+    return bucket, detail
+
+
+def ask(url):
+    """Return (bucket, detail) for one address. Tries HEAD, falls back to GET."""
     items = youtube_items(url)
     if items:
         return check_youtube(items)
