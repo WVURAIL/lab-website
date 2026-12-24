@@ -12,7 +12,7 @@ The lesson web pages live in `_posts` because Jekyll requires that directory.
 Their `permalink` fields preserve public addresses independently of source filenames.
 
 `lessons` holds instructional guides and background handouts, and `worksheets` the student exercises.
-Many topics have a folder of the same name in both, and in `images`. Look for the folder of your topic before you make a new one.
+Many topics have a folder of the same name in both, and some also in `images`. Look for the folder of your topic before you make a new one.
 
 Some of the folders in `lessons`:
 
