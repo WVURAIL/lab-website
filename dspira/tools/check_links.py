@@ -510,7 +510,7 @@ def main():
             else:
                 key = path.split("/")[0] if "/" in path else path
                 if path not in slugs and key not in slugs:
-                    if not os.path.isdir(path):
+                    if not os.path.exists(path):
                         internal.append((u, f, line, "no page publishes this URL"))
                 elif frag:
                     # A cross-page fragment: /dsplab-sdr/#21-introduction. The

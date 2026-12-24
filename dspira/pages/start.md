@@ -16,6 +16,8 @@ Choose the basic, advanced, or physics worksheet. You need internet access and a
 For a software activity, [the introductory GNU Radio lab]({{ '/dsplab-intro/' | relative_url }}) explores signals and sound.
 Install GNU Radio before starting. Later receiver labs require additional equipment.
 
+For a complete sequence, follow [the summer course]({{ '/course/' | relative_url }}). It has seven labs in order, with lectures and slides.
+
 Browse [more activities you can do without a telescope]({{ '/all/' | relative_url }}?no_telescope=1)
 or use the [teaching guide]({{ '/teach/' | relative_url }}) to prepare a class.
 

@@ -1,5 +1,7 @@
 - text: Start here
   url: /start/
+- text: Course
+  url: /course/
 - text: Lessons
   footer: All lessons
   url: /all/

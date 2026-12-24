@@ -7,6 +7,9 @@ order: 100
 # Add verified details; omit fields that are not known yet.
 equipment: "List the equipment needed for this activity."
 preparation: "Describe prerequisites and setup."
+# needs: "The least a class needs, such as: Worksheets and a browser"
+# no_telescope: "What students can do without a telescope."
+# handouts: "your-lesson"  # the heading of its worksheets on the teacher downloads page, in lowercase with hyphens
 # keywords: ["words people search for", "that are not in the title or summary"]
 # timing: "Confirmed class duration and preparation time."
 # tested_setup: "Software versions and receiver used."

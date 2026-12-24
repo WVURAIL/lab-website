@@ -18,8 +18,8 @@ accessibility statement is the lab's and covers this site too.
                   <h2 class="helvetica-neue-bold h4"><span class="d-block">DSPIRA</span></h2>
                   <p class="fs-5">Digital Signal Processing in Radio Astronomy</p>
                   <p>
-                     Free lessons on building and using a horn radio telescope, written by the
-                     high school teachers who did it. Produced by
+                     Free lessons on building and using a horn radio telescope, written by
+                     high school teachers and the lab. Produced by
                      <a href="{{ site.lab_url }}/">WVU RAIL</a> with the
                      <a href="https://greenbankobservatory.org/">Green Bank Observatory</a>,
                      funded by the National Science Foundation.
@@ -89,7 +89,7 @@ accessibility statement is the lab's and covers this site too.
                   <li class="mb-3"><a class="text-decoration-none" href="{{ site.lab_url }}/education/">The program</a></li>
                   <li class="mb-3"><a class="text-decoration-none" href="https://www.youtube.com/@dspira">DSPIRA on YouTube</a></li>
                   <li class="mb-3">
-                     <a class="text-decoration-none" href="https://github.com/{{ site.github_username }}/dspira-site">
+                     <a class="text-decoration-none" href="{{ site.data.sources[page.path] | default: 'https://github.com/WVURAIL/rail.wvu.github.io/tree/main/dspira' }}">
                         <span class="me-1" aria-hidden="true">{% include icon.html name="github" %}</span>Source on GitHub
                      </a>
                   </li>

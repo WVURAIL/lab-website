@@ -86,7 +86,7 @@ CSS counter, so that on /all/ the filter cannot renumber the curriculum.
          <li class="lesson-card">
             <div class="card h-100 {% if body != '' %}bg-white{% else %}bg-wvu-not-quite-white{% endif %}">
                <div class="card-body p-4">
-                  <p class="fw-bold small text-wvu-blue mb-2" aria-hidden="true">{% if post.order < 10 %}0{% endif %}{{ post.order }}</p>{% if post.optional %}<p class="small fw-bold">Optional activity</p>{% endif %}
+                  <p class="fw-bold small text-wvu-blue mb-2" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</p>{% if post.optional %}<p class="small fw-bold">Optional activity</p>{% endif %}
                   <h3 class="h5 helvetica-neue-bold mb-2"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
                   {%- if post.summary %}
                   <p class="text-body-secondary mb-0">{{ post.summary }}</p>

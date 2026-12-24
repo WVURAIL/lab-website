@@ -67,7 +67,8 @@ def publish(site, manifest, fetch=download, snapshots=SNAPSHOTS):
         if 'source' in entry:
             source = inside(site, entry['source'])
             if not source.is_file():
-                raise ValueError('Missing published asset: ' + entry['source'])
+                raise ValueError(f"Missing published asset: {entry['source']}. dspira/_data/legacy_assets.json in "
+                                 f"rail.wvu.github.io uses it for the old address {entry['legacy']}.")
             data = source.read_bytes()
         else:
             if 'snapshot' in entry:

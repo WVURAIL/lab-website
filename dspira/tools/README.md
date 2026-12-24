@@ -1,4 +1,16 @@
-# tools
+# Tools
+
+Run these commands in `_dspira`, the folder that [`assemble.py`](assemble.py) writes. [Preview the site](../README.md#preview-the-site) shows how to make it.
+A script or page that you change must be changed in its original place, not in `_dspira`.
+
+Some commands need Python packages. Make a place for them once, and activate it in each new terminal:
+
+```sh
+python3 -m venv ~/dspira-tools
+. ~/dspira-tools/bin/activate
+```
+
+On Ubuntu, run `sudo apt install python3-venv` first.
 
 ## Notebook publication
 
@@ -15,8 +27,8 @@ python3 tools/check_notebook_pages.py --site _site
 ```
 
 Teaching sources live in `lesson-examples/`. Edit their `.ipynb` files, retaining plot descriptions in output metadata under `dspira_alt`.
-Research sources stay on the `transient-search` branch of `WVURAIL/gr-transient`; each build reads all four from one resolved commit.
-The daily publication check detects research updates as well as hardware updates.
+Research sources stay on the `new-site` branch of `WVURAIL/gr-transient`; each build reads all four from one resolved commit.
+The site is rebuilt every day, so a research update appears within a day.
 Notebook publication never executes code. It shows saved outputs when available and labels examples without saved outputs.
 It extracts static plots from older Matplotlib widgets and removes executable notebook HTML.
 The built-page check verifies displayed code, matching downloads, plot descriptions, and section links.
@@ -30,15 +42,16 @@ Both original webpage addresses remain available. Notebook pages use the site's 
 ## Assembly instructions
 
 The horn, cradle, and stand webpages include text and original illustrations exported from their teaching Word documents.
-Edit the `.docx` guides in `assets/lessons/horn-construction/`, export their matching PDFs, then run:
+They are on the `new-site` branch of dspira-lessons. Edit the `.docx` guides in `assets/lessons/horn-construction/` and export their matching PDFs.
+Then run this from the top of this repository, naming your copy of that branch:
 
 ```sh
-python3 tools/export_assembly_guides.py
-python3 tools/export_assembly_guides.py --check
+python3 dspira/tools/export_assembly_guides.py --root ../dspira-lessons
+python3 dspira/tools/export_assembly_guides.py --root ../dspira-lessons --check
 ```
 
-Commit the documents, `_includes/assembly/`, and `images/horn-construction/assembly/` together.
-Build and publication checks reject stale website exports.
+Commit the documents, `_includes/assembly/`, and `images/horn-construction/assembly/` together on that branch.
+The check on that branch rejects outdated exports.
 The exporter preserves measurements, tables, step order, image descriptions, and image bytes.
 It changes paper-page references to webpage directions. Update its image names when adding or removing illustrations.
 Review the resulting webpages and PDFs before publishing.
@@ -49,18 +62,17 @@ Keep those explanations consistent when changing the guide's probe or can dimens
 ## Hardware document publication
 
 `publish_assets.py` also publishes the hardware documents listed in `_data/hardware_publication.json`.
-Each build copies their original bytes from one commit of the `dspira-hardware` branch of `WVURAIL/os_radio_astro_hw`.
+Each build copies their original bytes from one commit of the `new-site` branch of `WVURAIL/os_radio_astro_hw`.
 Files appear under `_site/assets/hardware/`; `source.json` records the source commit and each file's SHA256 checksum.
 PDF and Word links receive content versions, so revised documents get fresh browser URLs.
 Missing files or invalid document formats fail the build, leaving the last successful website online.
 
-Edit amplifier guides in `dspira-hardware`. Add new publication paths to `_data/hardware_publication.json` in this repository.
+Edit amplifier guides there. Add new publication paths to `dspira/_data/hardware_publication.json`.
 Use `/assets/hardware/<source-path>` with Jekyll's `relative_url` filter when linking a published document.
-Register PDF and Word pairs in `_data/hardware_documents.json` to include them in the teacher catalog.
+Register PDF and Word pairs in `dspira/_data/hardware_documents.json` to include them in the teacher catalog.
 
-The Publish Pages workflow checks for hardware updates daily and skips rebuilding when the source revision is unchanged.
-The check uses `_config.yml` for the website address, including after a domain change.
-Run Publish Pages manually to publish sooner. Pushes to this repository also publish the current hardware documents.
+The site is rebuilt every day, so a hardware change appears within a day.
+Run the Publish Pages workflow by hand to publish it sooner.
 
 For a local build:
 
@@ -76,7 +88,7 @@ Rerun the publication step after rebuilding Jekyll.
 
 ## Example scripts
 
-CI runs the tests of [sky-mapping](../lesson-examples/sky-mapping/README.md#tests) and [signal-sources](../lesson-examples/signal-sources/README.md#trace-the-sample-numbers) on Ubuntu 24.04.
+CI runs the tests of [sky-mapping](https://github.com/WVURAIL/dspira/blob/new-site/lesson-examples/sky-mapping/README.md#tests) and [signal-sources](https://github.com/WVURAIL/dspira/blob/new-site/lesson-examples/signal-sources/README.md#trace-the-sample-numbers) on Ubuntu 24.04.
 Their guides list the commands.
 
 ## check_links.py
@@ -88,10 +100,10 @@ python3 tools/check_links.py              # everything, a few minutes
 python3 tools/check_links.py --offline    # skip the internet, about a second
 ```
 
-Run it from the top of the repository. It uses only the Python 3 standard
+It uses only the Python 3 standard
 library. Results go to `link-report.md`, which is gitignored.
 
-Full URLs pointing to this site's `/dspira/` pages are checked locally instead of fetched. The script defines its own host name. Update it during the rail.wvu.edu migration, as described in the lab repository's `.github/CUTOVER.md`.
+Full URLs pointing to this site's `/dspira/` pages are checked locally instead of fetched. The script defines its own host name. Change it there if the site's address ever changes.
 
 The offline half checks links between lesson pages, heading anchors, and
 whether referenced images and PDFs exist. Most real breakage shows up there, so
@@ -162,7 +174,7 @@ Two cases were found by this check:
 
 - A lesson title containing `spectrometer_w_cal.grc`. Headings can reach 3.1rem. One unbreakable 25-character word can exceed a 320px phone's width.
   The page overflowed by 54px, and had since 2020.
-- A sixth entry in the navigation. Five navigation items fit; six overflowed by up to 38px. This happened only between **721 and 756px**, just above the mobile-menu breakpoint.
+- A sixth entry in an earlier version of the menu. It overflowed by up to 38px, only between **721 and 756px**, just above the mobile-menu breakpoint. Run this check after you change `dspira/_data/nav.yml`.
 
 The second case is why the sweep is continuous. A check that tests only 375,
 768 and 1280px would miss a bug between 721 and 756px.
@@ -194,12 +206,19 @@ page that was fine.
 The checker has two guards. It detects meta-refresh stubs from their files and reports them as skipped, since they have no layout to measure. After any failed load the page is parked at `about:blank`, or
 replaced if it will not park. Forcing every first load to fail verified retry recovery on all 79 pages. `--self-test` includes a redirect stub before other pages, reproducing the original failure.
 
-Pages with an accepted overflow are listed in `ALLOW` at the top of the script,
-each with a reason. There are two, both exported Jupyter notebooks carrying
-their own inlined Bootstrap. To accept a new overflow, add it to that list
-with its reason.
+To accept an overflow on one page, add the page to `ALLOW` at the top of the
+script, with the reason. There are none now.
 
 It only looks for horizontal overflow. It cannot assess appearance or detect overlapping text, poor contrast, or distorted images.
+
+## check_lessons.py
+
+Checks the file name, topic, number and address of every lesson. Jekyll reports none of these mistakes: the lesson just does not appear, or it replaces another one.
+
+```bash
+python3 tools/check_lessons.py               # a fraction of a second
+python3 tools/check_lessons.py --self-test   # check the rules themselves
+```
 
 ## check_headings.py
 
@@ -210,7 +229,7 @@ python3 tools/check_headings.py               # a fraction of a second
 python3 tools/check_headings.py --self-test   # check the rules themselves
 ```
 
-If it flags a real name, add the name to `tools/heading_names.txt`.
+If it flags a real name, add the name to `dspira/tools/heading_names.txt`.
 
 ## check_math.py
 

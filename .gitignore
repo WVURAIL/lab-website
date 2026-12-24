@@ -25,6 +25,9 @@ node_modules/
 
 /.dependencies/
 
+# The lesson site, put together by dspira/tools/assemble.py
+/_dspira/
+
 /_retired/
 
 /_lessons/

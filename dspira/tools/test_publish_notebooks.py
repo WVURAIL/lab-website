@@ -45,7 +45,7 @@ class NotebookPublication(unittest.TestCase):
 
     def fetch(self, url):
         self.calls.append(url)
-        if url.endswith('/commits/transient-search'):
+        if url.endswith('/commits/new-site'):
             return json.dumps({'sha': REVISION}).encode()
         self.assertIn('/' + REVISION + '/', url)
         return self.data
@@ -69,7 +69,7 @@ class NotebookPublication(unittest.TestCase):
         original = self.page.read_bytes()
         publish_notebooks(self.site, self.entries, REVISION, fetch=self.fetch)
         self.assertEqual(self.page.read_bytes(), original)
-        self.assertEqual(sum(url.endswith('/commits/transient-search') for url in self.calls), 1)
+        self.assertEqual(sum(url.endswith('/commits/new-site') for url in self.calls), 1)
 
     def test_missing_outputs_are_labeled_and_active_content_is_removed(self):
         notebook = nbformat.v4.new_notebook(cells=[nbformat.v4.new_markdown_cell(

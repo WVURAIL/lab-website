@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   links:
-    name: Check every link on the built site
+    name: Check every link on the lab's pages
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -25,3 +25,29 @@ jobs:
     - name: Check links, with one retry
       run: "# Retry once after five minutes so a single transient 502 from another\n# server does not send an email.\n\
         if python3 .github/scripts/check_links.py; then\n  exit 0\nfi\necho \"::notice::first pass found broken links. Waiting 5 minutes and trying again.\"\nsleep 300\npython3 .github/scripts/check_links.py\n"
+  dspira:
+    # Fails only on links that are confirmed dead. The report also lists links
+    # that need a person: Google Drive and Mediasite answer 200 for deleted items.
+    name: Check every link in the DSPIRA lessons
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - name: Put the lesson site together
+      run: python3 dspira/tools/assemble.py
+    - name: Check links, with one retry
+      working-directory: _dspira
+      run: |
+        # Retry once after five minutes, so a short outage elsewhere sends no email.
+        if python3 tools/check_links.py --fail-on all; then
+          exit 0
+        fi
+        echo "::notice::first pass found broken links; waiting 5 minutes and trying again"
+        sleep 300
+        python3 tools/check_links.py --fail-on all
+    - name: Keep the report either way
+      if: always()
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: link-report
+        path: _dspira/link-report.md
+        retention-days: 30

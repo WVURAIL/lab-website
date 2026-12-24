@@ -11,27 +11,30 @@ Start with the DSPIRA website for lessons and downloads. Contributors can use th
 
 ## Current projects
 
-| Project | What belongs there |
+| Repository | What belongs there |
 | --- | --- |
-| [dspira-site](https://github.com/WVURAIL/dspira-site) | This website: lessons, worksheets, teacher guides, and analysis scripts |
-| [gr-rail](https://github.com/WVURAIL/gr-radio_astro/tree/gr-rail) | Our GNU Radio blocks and telescope programs |
-| [dspira-hardware](https://github.com/WVURAIL/os_radio_astro_hw/tree/dspira-hardware) | Schematics, board layouts, and fabrication files |
-| [transient-search](https://github.com/WVURAIL/gr-transient/tree/transient-search) | Notebooks, notes, and records for finding pulsars and fast radio bursts |
-| [lightwork-memos](https://github.com/WVURAIL/lightwork/tree/lightwork-memos) | Numbered technical memos |
-| [rail.wvu.github.io](https://github.com/WVURAIL/rail.wvu.github.io) | The [lab website](https://rail.wvu.edu/), with people, research, publications, and contact information |
+| [dspira](https://github.com/WVURAIL/dspira/tree/new-site) | The [summer course]({{ '/course/' | relative_url }}): seven labs, lectures, and the program's history |
+| [cra](https://github.com/WVURAIL/cra/tree/new-site) | Classroom activities, worksheets, and [teacher notes]({{ '/teach/' | relative_url }}) |
+| [dspira-lessons](https://github.com/WVURAIL/dspira-lessons/tree/new-site) | Lessons on building, setting up, and using a horn telescope |
+| [gr-radio_astro](https://github.com/WVURAIL/gr-radio_astro/tree/new-site) | gr-rail: our GNU Radio blocks and telescope programs |
+| [os_radio_astro_hw](https://github.com/WVURAIL/os_radio_astro_hw/tree/new-site) | Schematics, board layouts, and fabrication files |
+| [gr-transient](https://github.com/WVURAIL/gr-transient/tree/new-site) | Notebooks, notes, and records for finding pulsars and fast radio bursts |
+| [lightwork](https://github.com/WVURAIL/lightwork/tree/new-site) | Numbered technical memos |
+| [rail.wvu.github.io](https://github.com/WVURAIL/rail.wvu.github.io) | The [lab website](https://rail.wvu.edu/). Its [`dspira` folder](https://github.com/WVURAIL/rail.wvu.github.io/tree/main/dspira) has what these lesson pages share, such as the menus |
 
-gr-rail, dspira-hardware, transient-search and lightwork-memos are branches of our older repositories. The links open the right branch.
+In all but the last, the current files are on the branch `new-site`, which these links open.
 
 gr-rail has two groups of telescope programs. Both use the same blocks, so you [install one package]({{ '/install-software/' | relative_url }}).
 
-- [`examples/dspira`](https://github.com/WVURAIL/gr-radio_astro/tree/gr-rail/examples/dspira): the classroom programs for these lessons
-- [`examples/nsf`](https://github.com/WVURAIL/gr-radio_astro/tree/gr-rail/examples/nsf): Glen Langston's programs for hydrogen spectra and event detection, which the memos describe
+- [`examples/dspira`](https://github.com/WVURAIL/gr-radio_astro/tree/new-site/examples/dspira): the classroom programs for these lessons
+- [`examples/nsf`](https://github.com/WVURAIL/gr-radio_astro/tree/new-site/examples/nsf): Glen Langston's programs for hydrogen spectra and event detection, which the memos describe
 
-It also has Kevin Bandura's lightning detectors in [`examples/lightning`](https://github.com/WVURAIL/gr-radio_astro/tree/gr-rail/examples/lightning) and Andrew Dyck's pulsar search with simulated data in [`examples/transient`](https://github.com/WVURAIL/gr-radio_astro/tree/gr-rail/examples/transient).
+It also has Kevin Bandura's lightning detectors in [`examples/lightning`](https://github.com/WVURAIL/gr-radio_astro/tree/new-site/examples/lightning) and Andrew Dyck's pulsar search with simulated data in [`examples/transient`](https://github.com/WVURAIL/gr-radio_astro/tree/new-site/examples/transient).
 
 ## Older names and links
 
 gr-rail is the successor to `gr-radio_astro`. It also replaces `dspira-software` and `lightwork-software`.
+The lesson pages were in one repository, `dspira-site`, until December 2026.
 The original files stay on the `main` branch of each older repository, such as `gr-radio_astro`, so existing lesson plans and links keep working. They receive fixes only.
 The list below shows where the updated copy of each file is.
 

@@ -1,8 +1,8 @@
 # Content consolidation
 
-This record uses the repository names of September 2026. `radio-research-software` is now the `transient-search` branch of `gr-transient`, and `dspira-hardware` is a branch of `os_radio_astro_hw`.
-Glen Langston's programs, which `radio-research-software` also held, are on the `gr-rail` branch of `gr-radio_astro`. So are its GNU Radio graphs and the samples that they read, in `examples/transient`.
-The `dspira-software` files are on that branch too, except the analysis scripts and the signal source exercises, which are in `lesson-examples` here.
+This record uses the repository names of September 2026. `radio-research-software` is now the `new-site` branch of `gr-transient`, and `dspira-hardware` is the `new-site` branch of `os_radio_astro_hw`.
+Glen Langston's programs, which `radio-research-software` also held, are on the `new-site` branch of `gr-radio_astro`. So are its GNU Radio graphs and the samples that they read, in `examples/transient`.
+The `dspira-software` files are on that branch too, except the analysis scripts and the signal source exercises, which are in `lesson-examples` on the `new-site` branch of `dspira`. The files that it lists for `dspira-site` are on the three lesson branches and in this folder; [REPOSITORY_MAP.md](REPOSITORY_MAP.md) says which.
 
 Useful materials now live as ordinary files in their active projects and have links from the DSPIRA website.
 The retained resources are stored in active repositories and do not depend on the deleted recovery releases.
@@ -34,7 +34,7 @@ The thirteen failing institute graphs and the older detection graph remain label
 
 ## Coverage
 
-CONTENT_CONSOLIDATION.json records every source file, hash, disposition, reason, and current destination where applicable.
+[CONTENT_CONSOLIDATION.json](CONTENT_CONSOLIDATION.json) records every source file, hash, disposition, reason, and current destination where applicable.
 This is a content review, not a claim that every historic experiment is supported software.
 
 - already-present: 166 files

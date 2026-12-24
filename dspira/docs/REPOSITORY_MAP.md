@@ -2,20 +2,25 @@
 
 ## Active ownership
 
-| Project | Where it is | Responsibility |
-| --- | --- | --- |
-| dspira-site | its own repository | Educational site, lessons, worksheets, teacher guides, small lesson-specific code, observation-processing scripts |
-| gr-rail | `gr-rail` branch of gr-radio_astro | GNU Radio blocks and telescope programs: the classroom's in examples/dspira, Glen Langston's in examples/nsf, the 2019 pulsar search in examples/transient. The successor to the package on `main`; it replaces dspira-software and lightwork-software |
-| dspira-hardware | `dspira-hardware` branch of os_radio_astro_hw | Physical designs and fabrication files |
-| transient-search | `transient-search` branch of gr-transient | Pulsar and fast radio burst search, 2019: notebooks, notes and records; called radio-research-software until December 2026 |
-| lightwork-memos | `lightwork-memos` branch of lightwork | Numbered technical memos |
-| rail.wvu.github.io | its own repository | Lab website, rail.wvu.edu, which also publishes the lessons |
+| Repository | What its `new-site` branch holds |
+| --- | --- |
+| dspira | The summer course: seven labs, lectures, lesson notebooks, observation-processing scripts, and the program's history |
+| cra | Classroom activities, worksheets, teacher notes, and templates |
+| dspira-lessons | Lessons on building, setting up, and using a horn telescope |
+| gr-radio_astro | gr-rail: GNU Radio blocks and telescope programs: the classroom's in examples/dspira, Glen Langston's in examples/nsf, the 2019 pulsar search in examples/transient. The successor to the package on `main`; it replaces dspira-software and lightwork-software |
+| os_radio_astro_hw | Physical designs and fabrication files |
+| gr-transient | Pulsar and fast radio burst search, 2019: notebooks, notes and records; called radio-research-software until December 2026 |
+| lightwork | Numbered technical memos |
 
-The `main` branches of the older repositories stay as they are for people who still use them, with fixes only.
-The four branches were repositories of their own until December 23, 2026. Links to those addresses no longer work.
+The lab website, rail.wvu.edu, is rail.wvu.github.io. Its `dspira` folder has what the lesson pages share, and its build publishes the lessons.
+
+The `main` branches of the seven repositories above stay as they are for people who still use them, with fixes only.
+gr-rail, dspira-hardware, transient-search and lightwork-memos were repositories of their own until December 23, 2026. Links to those addresses no longer work.
+The lesson site was one repository, dspira-site, until the same day. Each of its files went to one of the three lesson branches or to the `dspira` folder.
+The branches keep the history of their own files. The complete history of dspira-site is in dspira: see [ARCHIVE_RETIREMENT.md](ARCHIVE_RETIREMENT.md).
 Pages and data files here link to old commits in gr-radio_astro, gr-transient and os_radio_astro_hw. Keep all branches there and the `archive/` and `pinned-` tags, which hold most of those commits.
 Two of them in gr-radio_astro, 9de98c9 and cdbda4f, are held only by its pull requests 51 to 53.
-GitHub reads the settings for Dependabot, scheduled checks and manual runs from the default branch, `main`, which we keep as it is. Update the actions and packages of the four branches by hand.
+GitHub reads the settings for Dependabot, scheduled checks and manual runs from the default branch, `main`, which we keep as it is. Update the actions and packages of those branches by hand. The three lesson branches have none: their checks run from rail.wvu.github.io, which Dependabot updates.
 GNU Radio blocks and telescope programs have one maintained home in gr-rail.
 gr-rail installs `gnuradio.rail`; the older gr-radio_astro package installs `gnuradio.radio_astro`. Both can be on one computer.
 Block identifiers begin with `rail_`. gr-rail also defines the older identifiers, so saved flowgraphs open.
@@ -26,11 +31,11 @@ Its docs/blocks.md lists the names that changed.
 The public map is generated from `_data/repository_links.json` and available at
 `/dspira/repository-map/` and `/dspira/repository-links.json`.
 
-- `main` in os_radio_astro_hw and gr-radio_astro holds the older files. For maintained hardware and software, link to the `dspira-hardware` and `gr-rail` branches.
+- `main` in os_radio_astro_hw and gr-radio_astro holds the older files. For maintained hardware and software, link to their `new-site` branches.
 - The older repositories keep their files at their original addresses. The map lists the
   maintained copy of each file and a link to the original commit.
 - Archive-dependent websites and recovery downloads were retired after their releases were deleted.
-- See ARCHIVE_RETIREMENT.md for current hosting ownership and retained material.
+- See [ARCHIVE_RETIREMENT.md](ARCHIVE_RETIREMENT.md) for current hosting ownership and retained material.
 - Original commit messages, tags, citations, binary documents, and frozen research
   instructions retain historical names. Their continued presence is intentional.
 - Ubuntu 20.04 instructions use the gr38 branch of gr-radio_astro. They do not refer
@@ -40,7 +45,6 @@ The public map is generated from `_data/repository_links.json` and available at
 
 The original audit reviewed text in all 24 organization repositories, plus the DSPIRA
 and gr-radio_astro wikis. The approval preview, rail-preview, is no longer on GitHub.
-The lab publishes the lessons from main. The lesson build carries its own stylesheet tools in .github/site-tools.
 Binary attachments were preserved. Search counts below identify repositories that
 contained relevant names before the reorganization; they are not broken-link counts.
 

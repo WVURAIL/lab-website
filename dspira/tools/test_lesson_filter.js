@@ -191,7 +191,7 @@ const SEARCHES = [
   ['dark matter', '/Astronomy_VelocityCurve_Overview', '/Astronomy_Lecture_Recordings/'], ['rotation curves', '/Astronomy_VelocityCurve_Overview'],
   ['doppler', '/ObserveTools', '/EarthAroundSun'], ['doppler effect', '/ObserveTools', '/EarthAroundSun'], ['redshift', '/EarthAroundSun'],
   ['light', '/ObserveTools'], ['21 cm', '/HornOperation_Intro', '/Observations/'], ['21cm', '/HornOperation_Intro'], ['hydrogen line', '/HornOperation_Intro'],
-  ['drift scan', '/Observations/', 'Institute labs and drift scan'], ['notebooks', '/Observations/', 'Notebooks'], ['pulsar', 'Notebooks'],
+  ['drift scan', '/Observations/', 'The DSPIRA summer course'], ['institute', 'The DSPIRA summer course'], ['notebooks', '/Observations/', 'Notebooks'], ['pulsar', 'Notebooks'],
   ['memo', 'LightWork memos'], ['soldering', '/DetailedLNAInstructions', '/assemblingcan', '/LNA'], ['cradle assembly', '/cradle-and-stand/'],
   ['intro video', '/HornTelescope_IntroVideo'], ['stellarium', '/ObserveTools'], ['spreadsheets', '/EarthAroundSun', '/Astro_MWG'],
   ['fourier transform', '/MakingWavesFourier'], ['interferometer', '/SettingUp2HornInterferometer', '/Interferometry'],

@@ -18,7 +18,7 @@ from version_downloads import CanonicalURL
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / '_data/notebooks.json'
 REPOSITORY = 'WVURAIL/gr-transient'
-BRANCH = 'transient-search'
+BRANCH = 'new-site'
 
 
 def revision_value(value):

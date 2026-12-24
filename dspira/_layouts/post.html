@@ -10,8 +10,9 @@ Previous/next walk the lesson's own module in curriculum order. The dates are
 publication dates and several lessons share one, so a pager by date would put
 the two-horn interferometer after the horn-construction overview.
 
-Every lesson has exactly one category and an `order`, so the chain through a
-module is unambiguous.
+Every lesson has exactly one category and an `order` of its own there, so the
+chain through a module is unambiguous. The orders may have gaps: the page shows
+the lesson's place in the module.
 
 Only core Liquid is used here (one sort and one pass over the sibling list)
 because GitHub Pages runs Jekyll 3.9, and anything newer fails the build
@@ -28,7 +29,7 @@ targets it for images, tables and figures in the markdown.
 {%- assign takenext = false -%}
 {%- for s in siblings -%}
    {%- if takenext %}{% assign nextpost = s %}{% assign takenext = false %}{% endif -%}
-   {%- if s.url == page.url %}{% assign found = true %}{% assign takenext = true %}{% endif -%}
+   {%- if s.url == page.url %}{% assign found = true %}{% assign takenext = true %}{% assign position = forloop.index %}{% endif -%}
    {%- unless found %}{% assign prevpost = s %}{% endunless -%}
 {%- endfor -%}
 {%- assign module_url = module | slugify | prepend: '/categories/' | append: '/' | relative_url -%}
@@ -61,7 +62,7 @@ targets it for images, tables and figures in the markdown.
                   {%- if module %}
                   <li class="breadcrumb-item"><a href="{{ module_url }}">{{ module }}</a></li>
                   {%- if page.order %}
-                  <li class="breadcrumb-item active" aria-current="page">Lesson {{ page.order }} of {{ siblings | size }}</li>
+                  <li class="breadcrumb-item active" aria-current="page">Lesson {{ position }} of {{ siblings | size }}</li>
                   {%- endif %}
                   {%- endif %}
                </ol>

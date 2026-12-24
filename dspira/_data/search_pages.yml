@@ -21,9 +21,9 @@
 - title: Notebooks
   url: /notebooks/
   words: ["Python", "Jupyter", "data analysis", "pulsar", "drift scan", "interferometry", "velocity curve"]
-- title: Institute labs and drift scan
-  url: /institute/
-  words: ["drift scan", "Green Bank Telescope", "calculator", "CSV"]
+- title: The DSPIRA summer course
+  url: /course/
+  words: ["institute", "seven labs", "lab 1", "lectures", "recordings", "slides", "drift scan", "Green Bank Telescope", "calculator", "CSV"]
 - title: Amplifier design files
   url: /hardware/
   words: ["schematic", "circuit board", "PCB", "Gerber", "Altium", "LNA"]

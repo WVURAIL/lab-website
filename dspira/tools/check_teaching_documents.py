@@ -150,7 +150,8 @@ def check_restored_figures(package, path, expected):
         key = (figure['width'], figure['height'], figure['sha256'])
         assert key in found, (
             f'{path}: restored figure changed or lost transparency '
-            f'({figure["width"]} x {figure["height"]}); compare with the original before updating its reference')
+            f'({figure["width"]} x {figure["height"]}); compare with the original before updating '
+            'dspira/tools/teaching_figure_checks.json in rail.wvu.github.io')
 
 
 def main():
@@ -161,7 +162,8 @@ def main():
     root = Path(__file__).resolve().parents[1]
     figure_checks = {item['editable']: item['figures'] for item in
                      json.loads((root / 'tools/teaching_figure_checks.json').read_text())}
-    groups = json.loads((root / '_data/teaching_documents.json').read_text())
+    groups = [group for path in sorted((root / '_data/teaching_documents').glob('*.json'))
+              for group in json.loads(path.read_text())]
     templates = json.loads((root / '_data/teaching_templates.json').read_text())
     groups.append({'title': 'Teacher templates', 'documents': templates})
     seen = set()
@@ -204,7 +206,7 @@ def main():
     for folder in ('assets/lessons', 'assets/worksheets', 'assets/templates'):
         for path in (root / folder).rglob('*'):
             if path.suffix in ('.pdf', '.docx', '.pptx', '.dotx', '.potx'):
-                assert path.relative_to(root) in seen, f'Missing catalog entry: {path.relative_to(root)}'
+                assert path.relative_to(root) in seen, f'Not listed in _data/teaching_documents: {path.relative_to(root)}'
     print(f'Checked {count} teaching resources with matching PDF and editable files.')
     if args.style:
         print(f'Checked headers on {pages} PDF pages and consistent Word export fonts.')

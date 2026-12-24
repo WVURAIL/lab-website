@@ -13,7 +13,7 @@ from urllib.request import Request, urlopen
 from zipfile import BadZipFile, ZipFile
 
 REPOSITORY = 'WVURAIL/os_radio_astro_hw'
-BRANCH = 'dspira-hardware'
+BRANCH = 'new-site'
 MANIFEST = Path(__file__).resolve().parents[1] / '_data/hardware_publication.json'
 
 

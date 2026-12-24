@@ -78,7 +78,8 @@ def main():
                 failed += 1
                 print('::error file=%s,line=%d::Heading "%s": %s.' % (path, number, text, problem))
     if failed:
-        sys.exit('Use sentence case with no closing period or colon. Add real names to %s.' % NAMES)
+        sys.exit('Use sentence case with no closing period or colon. Add real names to '
+                 'dspira/%s in rail.wvu.github.io.' % NAMES)
     if count < 200:
         sys.exit('Only %d headings found; the check is not reading the pages.' % count)
     print('%d titles and headings follow one style.' % count)

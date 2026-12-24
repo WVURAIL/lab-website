@@ -1,95 +1,69 @@
-# DSPIRA lessons
+# The DSPIRA lesson site
 
-Lessons and classroom resources for Digital Signal Processing in Radio Astronomy.
-Visit the [DSPIRA website](https://rail.wvu.edu/dspira/) for teaching materials and downloads.
-Start with [CONTRIBUTING.md](CONTRIBUTING.md) to suggest changes or submit a lesson.
+This folder holds what the pages of <https://rail.wvu.edu/dspira/> share: the look, the menus, the front pages, the help pages and the checks.
+The teaching material is on the `new-site` branch of each of the three DSPIRA repositories:
 
-The lab website build publishes the main branch at https://rail.wvu.edu/dspira/.
+| Section | Where to edit it | What is there |
+| --- | --- | --- |
+| Course | [dspira](https://github.com/WVURAIL/dspira/tree/new-site) | The seven labs, the lectures and slides, notebooks and analysis scripts, and the program's history |
+| For teachers | [cra](https://github.com/WVURAIL/cra/tree/new-site) | Classroom activities, worksheets, teacher notes, and templates |
+| Lessons | [dspira-lessons](https://github.com/WVURAIL/dspira-lessons/tree/new-site) | How to build, set up, and use a horn telescope |
 
-## Find the right files
+The `main` branch of each of those repositories is the original site at wvurail.org. It stays as it is until July 2028.
 
-| Path | Purpose |
-| --- | --- |
-| [_posts](_posts/) | Individual lesson pages |
-| [assets/lessons](assets/lessons/) | Lesson guides, background handouts, and construction instructions |
-| [assets/lessons/lectures](assets/lessons/lectures/) | Lecture slides grouped by subject, with known years in filenames |
-| [assets/worksheets](assets/worksheets/) | Student exercises, answer keys, and editable originals |
-| [assets/templates](assets/templates/) | Lesson contribution templates |
-| [images](images/) | Figures, screenshots, photographs, and branding, grouped by topic |
-| [lesson-examples](lesson-examples/) | Lesson notebooks, analysis scripts, sample data, and figure generators |
-| [pages](pages/) | Teaching, installation, hardware, history, and contribution guides |
-| [categories](categories/) | Module introduction pages |
-| [_data](_data/) | Navigation, module definitions, resource catalogs, and compatibility maps |
-| [_layouts](_layouts/), [_includes](_includes/) | Shared page templates and common elements |
-| [css](css/), [assets/js](assets/js/) | Site styles and behavior |
-| [tools](tools/) | Build helpers and link, layout, math, and contrast checks |
-| [.github](.github/) | Publishing workflows, issue templates, and migration records |
+To find the file behind a page, open the page and choose **Source on GitHub** at the bottom.
+To add or change a lesson, read [CONTRIBUTING.md](CONTRIBUTING.md).
 
-The [frozen download guide](tools/compatibility/README.md) explains how the site keeps earlier downloads available independently of the old hosts. See [LICENSE](https://github.com/WVURAIL/dspira-site/blob/main/LICENSE) for the site project and [LICENSE.txt](LICENSE.txt) for third-party notices. Retain the credits and file-specific terms with each contributed resource.
+## How the site is put together
 
-The [asset directory guide](assets/README.md) lists the attachment folders and explains old download addresses.
-`FilesUploaded` has been replaced by folders grouped by lesson or topic.
+[`tools/assemble.py`](tools/assemble.py) copies this folder and the three branches into one folder. Jekyll builds that folder.
+[`_data/parts.json`](_data/parts.json) lists the branches. Each file has one home: the script stops if two parts hold the same file.
 
-## Keep each resource in one project
+The lab's [Publish Pages](https://github.com/WVURAIL/rail.wvu.github.io/actions/workflows/pages.yml) workflow does this every day at 09:17 UTC and after every change in this repository.
+So a change on one of the three branches is online within a day. To publish it sooner, open that workflow and choose **Run workflow**.
+If that run fails, nothing is published and the last good site stays online.
+It does not repeat every check, so merge a lesson change only when its own check is green.
 
-- Lesson pages, worksheets, teacher materials, and analysis scripts belong here.
-- GNU Radio blocks, flowgraphs, and telescope programs belong in [gr-rail](https://github.com/WVURAIL/gr-radio_astro/tree/gr-rail).
-- Board designs and amplifier assembly references belong in [dspira-hardware](https://github.com/WVURAIL/os_radio_astro_hw/tree/dspira-hardware).
-- Technical memos belong in [lightwork-memos](https://github.com/WVURAIL/lightwork/tree/lightwork-memos).
+## Preview the site
 
-Link to the maintained resource instead of uploading another copy.
-Keep original author credits, licenses, and editable files with the material.
-
-Amplifier PDFs and Word files are published automatically from `dspira-hardware` during the site build.
-Edit the originals there; the website copies are generated files.
-A daily check republishes DSPIRA when the hardware files change.
-See the [hardware publication instructions](tools/README.md#hardware-document-publication) for adding a document or rebuilding immediately.
-
-## Add or update a lesson
-
-Teachers can use the [submission guide](https://rail.wvu.edu/dspira/newpost/) without using GitHub.
-For repository contributions, follow [CONTRIBUTING.md](CONTRIBUTING.md) and the [lesson template](_includes/lesson-template.txt).
-
-Each lesson needs one module, a position within that module, and a stable public address.
-Store worksheets under `assets/worksheets/<lesson-slug>/`, keeping printable PDFs beside their editable originals.
-Put instructional guides under `assets/lessons/<lesson-slug>/` and illustrations under `images/<topic>/`.
-Use lowercase filenames with hyphens, such as `2026-09-25-horn-calibration.md` or `receiver-settings.png`.
-Published lesson addresses are set by `permalink`, independently of source filenames.
-Start body headings at `##`; the layout supplies the page title.
-
-All published material is public. Keep student records and restricted answer keys in your school's classroom system.
-
-## Preview and validation
-
-The site uses Jekyll 4.4 and the plugins listed in `Gemfile`.
-CI and publication use the same `Gemfile.lock` with Ruby 3.4.
-Publication deploys the artifact that passed the full website checks, including scheduled imports.
-For a local preview:
+You need Python 3, Git and Ruby 3.4. From the top of this repository:
 
 ```sh
+python3 dspira/tools/assemble.py
+cd _dspira
 bundle install
 bundle exec jekyll serve
 ```
 
-Open `http://localhost:4000/dspira/`.
-For hardware documents and old download addresses, also follow the [compatibility build instructions](assets/README.md#old-download-addresses).
-See [the tools guide](tools/README.md) for checks run by CI.
+Open <http://localhost:4000/dspira/>.
 
-The WVU Design System stylesheet is vendored under `assets/wvu-design-system`.
-Page layouts use the common masthead, footer, and contact settings from `_config.yml`.
-Site publishing trims unused stylesheet rules and checks the resulting pages.
+To see changes in your own copy of a branch, get the copy once, next to this repository, and name its folder:
 
-## Naming conventions
+```sh
+git clone --branch new-site --single-branch https://github.com/WVURAIL/dspira-lessons.git ../dspira-lessons
+python3 dspira/tools/assemble.py --lessons ../dspira-lessons
+```
 
-Use lowercase, hyphenated names for lesson sources, web pages, images, and teaching downloads.
-Lesson sources retain Jekyll's required `YYYY-MM-DD-` prefix.
-Python scripts, notebooks, and their data use lowercase names with underscores under `lesson-examples/`.
-Jekyll directories and data keys retain their required underscores.
-Standard project files such as `README.md`, `LICENSE`, `CITATION.cff`, and `Gemfile` keep their conventional names.
-Preserved source notices and vendored libraries retain their original naming.
+Run the second command again after each change, from the top of this repository.
+For the other two branches, use `--course` with `dspira` and `--classroom` with `cra`.
+If you fork one of them on GitHub, clear **Copy the `main` branch only**, because the lessons are on another branch.
 
-## Historical material
+Without internet, add `--offline` to use the other branches from the last run.
+If the preview looks wrong, delete `_dspira` and start again.
 
-The [history page](https://rail.wvu.edu/dspira/history/) links retained experiments, original files, and lab images.
-These resources are stored in active repositories and remain independent of the deleted recovery releases.
-The [repository map](https://rail.wvu.edu/dspira/repository-map/) explains old names and current ownership.
+Edit the original files, not the copies in `_dspira`. The preview leaves out the hardware documents, the notebook pages and the old download addresses.
+[The tools guide](tools/README.md) shows how to add those and how to run the checks.
+
+## What is in this folder
+
+| Path | What it is |
+| --- | --- |
+| `index.html`, `pages/`, `categories/`, `tags/`, `forum/`, `all/` | The front page, the help pages, and the topic pages |
+| `_data/` | The menu, the topics, the search words, and the lists of notebooks, hardware documents and old addresses |
+| `_layouts/`, `_includes/`, `css/`, `assets/js/` | Page templates, styles and scripts |
+| `assets/wvu-design-system/` | WVU's stylesheet. Publication removes the rules that no page uses |
+| `images/` | Logos and the pictures on the front and topic pages |
+| `tools/` | Scripts that put the site together, add the downloads and check the result |
+| `docs/` | Records: [which repository holds what](docs/REPOSITORY_MAP.md), [what was retired](docs/ARCHIVE_RETIREMENT.md), and [where older files went](docs/CONTENT_CONSOLIDATION.md) |
+
+The site is under the MIT [license](LICENSE), unlike the rest of this repository. [LICENSE.txt](LICENSE.txt) lists the parts that others wrote.

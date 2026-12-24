@@ -37,14 +37,12 @@ contact:
 
 baseurl:     "/dspira"
 
-# The lab site is a separate site on this host. Links to its education pages
-# use lab_url, which can be overridden for a local or isolated preview.
-# LightWork is published separately at wvurail.org/lightwork/
+# The lab site and LightWork share this host. Links to them use lab_url,
+# which can be overridden for a local or isolated preview.
 lab_url: ""
 # The custom domain is inherited from the organization site's CNAME.
 # This URL supplies canonical links, og:url, and the sitemap; keep it aligned
-# with the live domain. Publishing ownership and compatibility routes are
-# maintained in the separate lab publishing project.
+# with the live domain.
 url:         "https://rail.wvu.edu"
 date_format: "%B %-d, %Y"
 
@@ -69,13 +67,14 @@ plugins:
 # index (readme-index), in the `page` layout (default-layout), titled from their
 # opening "# Heading" (titles-from-headings). The layout writes that title as
 # the page's h1, so the heading is stripped from the body. Otherwise each page
-# would have two h1s, which .github/workflows/build.yml rejects. GitHub still
+# would have two h1s, which .github/workflows/dspira.yml rejects. GitHub still
 # shows the heading.
 titles_from_headings:
   strip_title: true
 
 exclude:
   - tools/
+  - docs/
   - assets/README.md
   - assets/lessons/lectures/README.md
   - images/program/README.md

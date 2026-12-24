@@ -195,7 +195,7 @@
       "original_sha256": "f622e8468a4eb107a2af36c9d5368ef49414f8c4637ab630ef4f5720ee5fc580",
       "snapshot": "dspira-hardware/f7b3a53464d1/assembly/reference/parts-guide-v3.pdf.payload",
       "original_url": "https://raw.githubusercontent.com/WVURAIL/os_radio_astro_hw/8364473308b7d7b804ffda5ea0726f29c01963df/assembly/reference/parts-guide-v3.pdf",
-      "canonical": "https://raw.githubusercontent.com/WVURAIL/os_radio_astro_hw/dspira-hardware/assembly/reference/parts-guide-v3.pdf",
+      "canonical": "https://raw.githubusercontent.com/WVURAIL/os_radio_astro_hw/new-site/assembly/reference/parts-guide-v3.pdf",
       "owner": "dspira-hardware",
       "destination": "assembly/reference/parts-guide-v3.pdf",
       "sha256": "101b8276583b7cb8436869d63de2b2854c44cd0598f1787c2b2392b10ab19af4"
@@ -205,7 +205,7 @@
       "original_sha256": "e2c175601ffa5437e47fb3d63b55955f4c29b6ab902efc445f3b73e63bb8133a",
       "snapshot": "dspira-hardware/f7b3a53464d1/assembly/parts-guide-v4.pdf.payload",
       "original_url": "https://raw.githubusercontent.com/WVURAIL/os_radio_astro_hw/8364473308b7d7b804ffda5ea0726f29c01963df/assembly/parts-guide-v4.pdf",
-      "canonical": "https://raw.githubusercontent.com/WVURAIL/os_radio_astro_hw/dspira-hardware/assembly/parts-guide-v4.pdf",
+      "canonical": "https://raw.githubusercontent.com/WVURAIL/os_radio_astro_hw/new-site/assembly/parts-guide-v4.pdf",
       "owner": "dspira-hardware",
       "destination": "assembly/parts-guide-v4.pdf",
       "sha256": "9989692bf7f135edeb6d89b317d9f6b71cb9ce58d714a9e73cc191f37a1080b9"
@@ -220,7 +220,7 @@
       "original_sha256": "8b4081ee1e8e29a31c9a83db934db9618bfc6303b23959cf55ecda3a36282a49",
       "snapshot": "dspira-hardware/f7b3a53464d1/design/amplifier-v3.pdf.payload",
       "original_url": "https://raw.githubusercontent.com/WVURAIL/os_radio_astro_hw/8364473308b7d7b804ffda5ea0726f29c01963df/design/amplifier-v3.pdf",
-      "canonical": "https://raw.githubusercontent.com/WVURAIL/os_radio_astro_hw/dspira-hardware/design/amplifier-v3.pdf",
+      "canonical": "https://raw.githubusercontent.com/WVURAIL/os_radio_astro_hw/new-site/design/amplifier-v3.pdf",
       "owner": "dspira-hardware",
       "destination": "design/amplifier-v3.pdf",
       "sha256": "847024b0ddf688fcf77c7f82502ef2f24502d4678ec8694edd4bf982213f9459"
@@ -286,7 +286,7 @@
       "original_sha256": "f1f98a2294991c817ea7709a7abc263483538eb96f72bc13c9cc5407db4018a0",
       "snapshot": "dspira-hardware/32f40e174012/assembly/component-locations.jpg.payload",
       "original_url": "https://raw.githubusercontent.com/WVURAIL/os_radio_astro_hw/33b1eceb86a0c412e473c37577df1566ea4d1f89/assembly/component-locations.jpg",
-      "canonical": "https://raw.githubusercontent.com/WVURAIL/os_radio_astro_hw/dspira-hardware/assembly/component-locations.jpg",
+      "canonical": "https://raw.githubusercontent.com/WVURAIL/os_radio_astro_hw/new-site/assembly/component-locations.jpg",
       "owner": "dspira-hardware",
       "destination": "assembly/component-locations.jpg",
       "sha256": "f1f98a2294991c817ea7709a7abc263483538eb96f72bc13c9cc5407db4018a0"
@@ -306,7 +306,7 @@
       "original_sha256": "ba8b5026247c43bdaee1cb7302c3aaf618f7d2216e420a68dbe76362a90e6fa0",
       "snapshot": "dspira/08b58638e1c3/FilesUploaded/interferometer_simpleSpectrometer_Lime_adding.grc.payload",
       "original_url": "https://raw.githubusercontent.com/WVURAIL/dspira/08b58638e1c3b65e5512f0547b32cd48172afde3/FilesUploaded/interferometer_simpleSpectrometer_Lime_adding.grc",
-      "canonical": "https://raw.githubusercontent.com/WVURAIL/gr-radio_astro/gr-rail/examples/dspira/interferometry/limesdr-adding.grc",
+      "canonical": "https://raw.githubusercontent.com/WVURAIL/gr-radio_astro/new-site/examples/dspira/interferometry/limesdr-adding.grc",
       "owner": "gr-rail",
       "destination": "examples/dspira/interferometry/limesdr-adding.grc",
       "sha256": "ba8b5026247c43bdaee1cb7302c3aaf618f7d2216e420a68dbe76362a90e6fa0"
@@ -316,7 +316,7 @@
       "original_sha256": "c7cc31991cb0a5383bd903083ba37f40ff165a980ce2b97aab91e21258000469",
       "snapshot": "dspira/08b58638e1c3/FilesUploaded/interferometer_simpleSpectrometer_Lime_multiplying.grc.payload",
       "original_url": "https://raw.githubusercontent.com/WVURAIL/dspira/08b58638e1c3b65e5512f0547b32cd48172afde3/FilesUploaded/interferometer_simpleSpectrometer_Lime_multiplying.grc",
-      "canonical": "https://raw.githubusercontent.com/WVURAIL/gr-radio_astro/gr-rail/examples/dspira/interferometry/limesdr-multiplying.grc",
+      "canonical": "https://raw.githubusercontent.com/WVURAIL/gr-radio_astro/new-site/examples/dspira/interferometry/limesdr-multiplying.grc",
       "owner": "gr-rail",
       "destination": "examples/dspira/interferometry/limesdr-multiplying.grc",
       "sha256": "c7cc31991cb0a5383bd903083ba37f40ff165a980ce2b97aab91e21258000469"
@@ -326,7 +326,7 @@
       "original_sha256": "172d8809b81f3d2365334c5e05c1d3490017c5808720831f5347ca983e68f812",
       "snapshot": "dspira-software/06c18a0e014c/examples/fourier-wave-explorer/Fourier_Series_Wave_Explorer.grc.payload",
       "original_url": "https://raw.githubusercontent.com/WVURAIL/gr-radio_astro/06c18a0e014c3eb3b67f4cab61139d2cc345f56d/examples/fourier-wave-explorer/Fourier_Series_Wave_Explorer.grc",
-      "canonical": "https://raw.githubusercontent.com/WVURAIL/gr-radio_astro/gr-rail/examples/dspira/fourier-analysis/wave-explorer.grc",
+      "canonical": "https://raw.githubusercontent.com/WVURAIL/gr-radio_astro/new-site/examples/dspira/fourier-analysis/wave-explorer.grc",
       "owner": "gr-rail",
       "destination": "examples/dspira/fourier-analysis/wave-explorer.grc",
       "sha256": "172d8809b81f3d2365334c5e05c1d3490017c5808720831f5347ca983e68f812"
@@ -1573,7 +1573,7 @@
       "snapshot": "dspira/03a631722c23/assets/lessons/lectures/README.txt.payload",
       "original_url": "https://raw.githubusercontent.com/WVURAIL/dspira/03a631722c23f02a339bcbbbb6df2a12f4b3270c/assets/lessons/lectures/README.txt",
       "sha256": "485b53786e208492dfa7ca58367d74ce5540570583a7d9c0a3a25105f7c5c9ab",
-      "canonical": "https://github.com/WVURAIL/dspira-site/blob/main/assets/lessons/lectures/README.md",
+      "canonical": "https://github.com/WVURAIL/dspira/blob/new-site/assets/lessons/lectures/README.md",
       "owner": "dspira",
       "destination": "assets/lessons/lectures/README.md"
     },
@@ -1698,7 +1698,7 @@
       "snapshot": "dspira/03a631722c23/assets/lessons/lectures/README.txt.payload",
       "original_url": "https://raw.githubusercontent.com/WVURAIL/dspira/03a631722c23f02a339bcbbbb6df2a12f4b3270c/assets/lessons/lectures/README.txt",
       "sha256": "485b53786e208492dfa7ca58367d74ce5540570583a7d9c0a3a25105f7c5c9ab",
-      "canonical": "https://github.com/WVURAIL/dspira-site/blob/main/assets/lessons/lectures/README.md",
+      "canonical": "https://github.com/WVURAIL/dspira/blob/new-site/assets/lessons/lectures/README.md",
       "owner": "dspira",
       "destination": "assets/lessons/lectures/README.md"
     },
@@ -1775,8 +1775,8 @@
       "sha256": "66f281de091a28e60398f47ffca49530ff8095209b2b4407ea3cb67d024fb52c",
       "original_sha256": "c447d5698a1779e63f4f81a835037062abd83e4515a4b9dbd43e483c135fa018",
       "source_revision": "1ed12e3a2994336fd8364ca59982c943f8a1a72e",
-      "canonical": "https://github.com/WVURAIL/dspira-site/blob/main/lesson-examples/sky-mapping/README.md",
-      "owner": "dspira-site",
+      "canonical": "https://github.com/WVURAIL/dspira/blob/new-site/lesson-examples/sky-mapping/README.md",
+      "owner": "dspira",
       "destination": "lesson-examples/sky-mapping/README.md"
     },
     {
@@ -1786,8 +1786,8 @@
       "sha256": "22d1ef093f8cf1d77d38eee6a131a096dc16045d503493554d547751e4952563",
       "original_sha256": "22d1ef093f8cf1d77d38eee6a131a096dc16045d503493554d547751e4952563",
       "source_revision": "1ed12e3a2994336fd8364ca59982c943f8a1a72e",
-      "canonical": "https://github.com/WVURAIL/dspira-site/blob/main/lesson-examples/sky-mapping/az_el_to_galactic.py",
-      "owner": "dspira-site",
+      "canonical": "https://github.com/WVURAIL/dspira/blob/new-site/lesson-examples/sky-mapping/az_el_to_galactic.py",
+      "owner": "dspira",
       "destination": "lesson-examples/sky-mapping/az_el_to_galactic.py"
     },
     {
@@ -1797,8 +1797,8 @@
       "sha256": "1fe54e6ef39248e8c4a6bd6ac1a91265d7534a69a1ef8e0f6a378f986c288fef",
       "original_sha256": "1fe54e6ef39248e8c4a6bd6ac1a91265d7534a69a1ef8e0f6a378f986c288fef",
       "source_revision": "1ed12e3a2994336fd8364ca59982c943f8a1a72e",
-      "canonical": "https://github.com/WVURAIL/dspira-site/blob/main/lesson-examples/sky-mapping/convert_to_temperature.py",
-      "owner": "dspira-site",
+      "canonical": "https://github.com/WVURAIL/dspira/blob/new-site/lesson-examples/sky-mapping/convert_to_temperature.py",
+      "owner": "dspira",
       "destination": "lesson-examples/sky-mapping/convert_to_temperature.py"
     },
     {
@@ -1808,8 +1808,8 @@
       "sha256": "d44123554a5a5d2f70ba0cd42e2fd24fe7ed2e38c4ca3f4c25f9dea951a166f3",
       "original_sha256": "d44123554a5a5d2f70ba0cd42e2fd24fe7ed2e38c4ca3f4c25f9dea951a166f3",
       "source_revision": "1ed12e3a2994336fd8364ca59982c943f8a1a72e",
-      "canonical": "https://github.com/WVURAIL/dspira-site/blob/main/lesson-examples/sky-mapping/hdf5_to_csv.py",
-      "owner": "dspira-site",
+      "canonical": "https://github.com/WVURAIL/dspira/blob/new-site/lesson-examples/sky-mapping/hdf5_to_csv.py",
+      "owner": "dspira",
       "destination": "lesson-examples/sky-mapping/hdf5_to_csv.py"
     },
     {
@@ -1819,8 +1819,8 @@
       "sha256": "05bf668374e892c111aeca582eb3f6c24b5e8ecb1e2879562c2e8a4cb71719e1",
       "original_sha256": "05bf668374e892c111aeca582eb3f6c24b5e8ecb1e2879562c2e8a4cb71719e1",
       "source_revision": "1ed12e3a2994336fd8364ca59982c943f8a1a72e",
-      "canonical": "https://github.com/WVURAIL/dspira-site/blob/main/lesson-examples/sky-mapping/map_from_csv.py",
-      "owner": "dspira-site",
+      "canonical": "https://github.com/WVURAIL/dspira/blob/new-site/lesson-examples/sky-mapping/map_from_csv.py",
+      "owner": "dspira",
       "destination": "lesson-examples/sky-mapping/map_from_csv.py"
     },
     {
@@ -1830,8 +1830,8 @@
       "sha256": "43db3227dc9b22ba6e94433ff22a84ebe99fe11a7791caae809c3000fd9d0704",
       "original_sha256": "43db3227dc9b22ba6e94433ff22a84ebe99fe11a7791caae809c3000fd9d0704",
       "source_revision": "1ed12e3a2994336fd8364ca59982c943f8a1a72e",
-      "canonical": "https://github.com/WVURAIL/dspira-site/blob/main/lesson-examples/sky-mapping/map_hydrogen_drift.py",
-      "owner": "dspira-site",
+      "canonical": "https://github.com/WVURAIL/dspira/blob/new-site/lesson-examples/sky-mapping/map_hydrogen_drift.py",
+      "owner": "dspira",
       "destination": "lesson-examples/sky-mapping/map_hydrogen_drift.py"
     },
     {
@@ -1841,8 +1841,8 @@
       "sha256": "e871838368914e0baa3a95c7a85af3d051f4fd8db21bad22f4ee44997f6094d6",
       "original_sha256": "e871838368914e0baa3a95c7a85af3d051f4fd8db21bad22f4ee44997f6094d6",
       "source_revision": "1ed12e3a2994336fd8364ca59982c943f8a1a72e",
-      "canonical": "https://github.com/WVURAIL/dspira-site/blob/main/lesson-examples/sky-mapping/plot_total_power.py",
-      "owner": "dspira-site",
+      "canonical": "https://github.com/WVURAIL/dspira/blob/new-site/lesson-examples/sky-mapping/plot_total_power.py",
+      "owner": "dspira",
       "destination": "lesson-examples/sky-mapping/plot_total_power.py"
     },
     {
@@ -1852,8 +1852,8 @@
       "sha256": "fe51abd21e23912c51ddf439ebdd5e6279f370aaf421f9b8475db7bdf2d74eba",
       "original_sha256": "fe51abd21e23912c51ddf439ebdd5e6279f370aaf421f9b8475db7bdf2d74eba",
       "source_revision": "1ed12e3a2994336fd8364ca59982c943f8a1a72e",
-      "canonical": "https://github.com/WVURAIL/dspira-site/blob/main/lesson-examples/sky-mapping/tests/test_parse_pointing.py",
-      "owner": "dspira-site",
+      "canonical": "https://github.com/WVURAIL/dspira/blob/new-site/lesson-examples/sky-mapping/tests/test_parse_pointing.py",
+      "owner": "dspira",
       "destination": "lesson-examples/sky-mapping/tests/test_parse_pointing.py"
     },
     {

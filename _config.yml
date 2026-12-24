@@ -55,7 +55,9 @@ exclude:
   - Gemfile.ci          # written by CI only
   - Gemfile.ci.lock
   - README.md
+  - MAINTAINING.md
   - vendor
+  - dspira/             # the lesson site, built separately; see dspira/README.md
   # Add internal working notes to this list. Markdown without front matter is
   # copied verbatim to the site root, so a working note is otherwise public at
   # /<name>.md with no warning. Give it a leading underscore, which Jekyll

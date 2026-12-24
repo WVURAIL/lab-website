@@ -175,13 +175,14 @@ def export_guide(root, name, image_names):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Fail if committed exports need updating")
+    parser.add_argument("--root", type=Path, default=ROOT, help="Folder with the lesson files, such as a copy of dspira-lessons, branch new-site")
     args = parser.parse_args()
     files = {}
     for name, image_names in GUIDES.items():
-        files.update(export_guide(ROOT, name, image_names))
+        files.update(export_guide(args.root, name, image_names))
     outdated = []
     for relative, data in files.items():
-        path = ROOT / relative
+        path = args.root / relative
         if args.check:
             actual = path.read_bytes() if path.is_file() else b""
             if path.suffix == ".html":
@@ -192,7 +193,7 @@ def main():
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(data)
     if outdated:
-        raise SystemExit("Run python3 tools/export_assembly_guides.py:\n" + "\n".join(outdated))
+        raise SystemExit("The web copies of the Word guides need updating. Run export_assembly_guides.py; dspira/tools/README.md in rail.wvu.github.io shows how:\n" + "\n".join(outdated))
     print(f"{'Checked' if args.check else 'Exported'} {len(GUIDES)} guides and {len(files) - len(GUIDES)} illustrations.")
 
 

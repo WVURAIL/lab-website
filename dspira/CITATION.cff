@@ -4,7 +4,7 @@ title: "dspira: Digital Signal Processing in Radio Astronomy Curriculum"
 authors:
   - name: "WVU Radio Astronomy Instrumentation Lab (WVURAIL)"
     website: "https://github.com/WVURAIL"
-repository-code: "https://github.com/WVURAIL/dspira-site"
+repository-code: "https://github.com/WVURAIL/rail.wvu.github.io"
 url: "https://rail.wvu.edu/dspira/"
 keywords:
   - "education"
