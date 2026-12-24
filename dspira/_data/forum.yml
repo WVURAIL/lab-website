@@ -11,38 +11,32 @@ rooms:
     blurb: >-
       Questions about the lessons or the program, introductions, and anything
       that does not belong in one of the other rooms.
-    # thread: "dspira/forum/"
   antennas:
     category: Antennas
     slug: antennas
     blurb: >-
       Horn telescopes and other antennas: designs, construction, mounts, and how
       they perform on the sky.
-    # thread: "dspira/forum/antennas/"
   astronomy:
     category: Astronomy
     slug: astronomy
     blurb: >-
       Explore the astronomy behind observations: neutral hydrogen's 21 cm line, Milky Way rotation, and spectral interpretation.
-    # thread: "dspira/forum/astronomy/"
   dsp:
     category: DSP
     slug: dsp
     blurb: >-
       Digital signal processing in general: sampling, the Fourier transform,
       filters, and how a spectrometer works.
-    # thread: "dspira/forum/dsp/"
   electronics:
     category: Electronics
     slug: electronics
     blurb: >-
       The electronics between the horn and the computer: low-noise amplifiers,
       filters, software-defined radios, cables and power.
-    # thread: "dspira/forum/electronics/"
   gnuradio:
     category: GNU Radio
     slug: gnu-radio
     blurb: >-
       GNU Radio and related software-defined radio tools: installing them, the
-      flowgraphs in the lessons, and the blocks and programs of gr-rail.
-    # thread: "dspira/forum/gnuradio/"
+      flowgraphs in the lessons, and the blocks and programs of gr-radio_astro.

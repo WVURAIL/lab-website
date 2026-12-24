@@ -12,9 +12,8 @@ The source of <https://rail.wvu.edu>: the lab's own pages, and the parts that th
 | Find out what each repository is for and how they fit together | [REPOSITORIES.md](.github/REPOSITORIES.md) |
 
 The site is built with [Jekyll](https://jekyllrb.com/) and hosted on GitHub Pages.
-The build removes styles that no page uses, and makes the redirects and downloads that keep old addresses working.
-The WVU Design System stylesheet is pinned in `assets/wvu-design-system/`.
-[CUTOVER.md](.github/CUTOVER.md) records the move to this address and who publishes the site.
+The build removes styles that no page uses.
+[OLD-WEBSITES.md](.github/OLD-WEBSITES.md) has the DNS records of this address, and the plan for the old website, wvurail.org.
 
 ## Run locally
 
@@ -39,7 +38,7 @@ JEKYLL_ENV=production bundle exec jekyll build --trace
 The Publish Pages workflow runs the reusable Build workflow before deployment.
 Failures are visible in GitHub Actions and leave the previously deployed site in
 place. The checks cover the rendered output: expected pages, populated publication
-and people lists, compatibility routes, and unrendered Liquid tags.
+and people lists, internal links, and unrendered Liquid tags.
 
 A filter that returns nothing still gives a successful build with an empty
 section, so the workflow asserts the counts as well as the exit code.
@@ -58,18 +57,18 @@ section, so the workflow asserts the counts as well as the exit code.
 | `_layouts/wvu.html` | **The only layout.** The `<head>` (title, description, canonical and social metadata), pinned Design System stylesheet and Adobe Fonts links, masthead and primary navigation, Common Elements footer, and shared presentation rules. |
 | `_includes/cohort-roster.html`, `_includes/cohort-footer.html` | The shared head and tail of the three DSPIRA cohort pages. The roster is looked up in `education.yml` by the page's `year`. |
 | `index.html`, `404.html` | The home page and the not-found page, at the repo root. Both use the `wvu` layout. |
-| `_pages/` | Every other page, one file each, all `layout: wvu`. `redirect-*.html` and `projects.html` are layout-less meta-refresh stubs that keep old URLs working (`/apps/`, `/ret-dspira/`, `/projects/` and others). Do not give them a layout. |
+| `_pages/` | Every other page, one file each, all `layout: wvu`. |
 | `assets/js/site.js` | Loaded by the layout on every page. Adds the `js` class to `<html>` (the progressive-enhancement flag), reveals and wires the print buttons, and runs the publications filter. |
 | `assets/js/gif-player.js` | Click-to-play GIF for the 2017 cohort page. An animated GIF cannot be paused, so it stays behind a button (WCAG 2.2.2) and the file is not fetched until asked for. |
-| `assets/js/tools.js`, `assets/js/astro.js` | The `/tools/` pages. `astro.js` is the sidereal-time and coordinate math (Node can `require` it for testing); `tools.js` wires it to the three pages by element id. `/apps/` redirects here. |
-| `images/` | Photographs, diagrams, and branding, including recovered historical images. |
+| `assets/js/tools.js`, `assets/js/astro.js` | The `/tools/` pages. `astro.js` is the sidereal-time and coordinate math (Node can `require` it for testing); `tools.js` wires it to the three pages by element id. |
+| `images/` | Photographs and the card that link previews show. |
 | `dspira/` | What the DSPIRA lesson pages share, published at `/dspira/` with the lessons from three other repositories. It has its own [guide](dspira/README.md) and license. |
 | `assets/reports/` | Preserved student reports. For published research, use the canonical DOI, ADS, or WVU Research Repository record. |
-| `.github/workflows/build.yml` | Builds with locked Jekyll 4.4 dependencies, runs shared tool checks, trims CSS, generates compatibility routes, and validates the rendered output. It also adds the DSPIRA lessons and the LightWork memos. The publication workflow reuses this build. |
+| `.github/workflows/build.yml` | Builds with locked Jekyll 4.4 dependencies, runs shared tool checks, trims CSS, and validates the rendered output. It also adds the DSPIRA lessons and the LightWork memos. The publication workflow reuses this build. |
 | `.github/workflows/dspira.yml` | Checks the DSPIRA lesson site: links, headings, equations, layout, contrast, documents, and example scripts. The three lesson branches use it too. |
 | `.github/workflows/links.yml`, `lesson-count.yml`, `.github/scripts/` | Weekly checks that every link on the lab's pages and in the lessons works and that the lesson count and module list in `education.yml` match the lessons site. |
-| `.github/workflows/old-websites.yml` | Opens the front pages of the six old wvurail.org sites every day. If one is offline, GitHub emails the person who last changed the schedule. |
-| `.github/CUTOVER.md` | Domain records, publishing ownership, and the plan for retiring wvurail.org in 2028 and 2029. |
+| `.github/workflows/old-websites.yml` | Opens the front pages of the five old wvurail.org sites every day. If one is offline, GitHub emails the person who last changed the schedule. |
+| `.github/OLD-WEBSITES.md` | The DNS records, who links to the old websites, and the plan for retiring wvurail.org in 2028 and 2029. |
 | `MAINTAINING.md` | What someone who takes over the websites needs to know. |
 | `.github/REPOSITORIES.md` | A chart of the lab's repositories, and where new work goes. |
 
@@ -145,8 +144,8 @@ The minimum is:
 
 `type` matters: `/publications/` and `/bandura/` are grouped by it, so an entry
 without one is absent from every band on `/publications/` and from `/bandura/`.
-It is still counted in the site-wide totals and can appear in the home-page
-recent list. No warning is given.
+It is still counted in the site-wide totals, and it can appear on the home page
+if it has `highlight: true`. No warning is given.
 
 Extra optional keys: `people` (lab members on the paper, rendered as "Lab
 authors"), `preprint: true`, `highlight: true` (adds a "Selected work" label),
@@ -158,8 +157,8 @@ and renders as a badge on `/bandura/`. Only set this where the issue's own cover
 blurb names the paper. A paper that only appears in an issue with a cover does
 not qualify.
 
-`highlight` and `cover` do not affect the home page. It lists the five most
-recent entries by `year`.
+The home page lists five papers with `highlight: true`: those with a `cover`
+first, then the newest. A paper without `highlight` is not on the home page.
 
 The page groups entries by `type`, then by year within each band. Dissertations and
 theses are **not** listed here. They come from the `publication:` block on each
@@ -250,15 +249,12 @@ served at a public URL with no warning.
   `<button data-action="print" hidden>`; `site.js` reveals and wires them.
 - **Links.** Every internal href, `src` and CSS `url()` goes through
   `relative_url`, for example `href="{{ '/people/' | relative_url }}"` and
-  `src="{{ pi.photo | relative_url }}"`. The whole site can then be served under
-  a subpath such as `/rail-preview/` for staging by setting `baseurl`, while
-  production keeps `baseurl: ""`. Links to `/dspira/` and `/lightwork/`,
-  which the Build workflow adds to this site, stay root-absolute. Link current content at its
-current address, not through an old alias.
+  `src="{{ pi.photo | relative_url }}"`. The site then still works if `baseurl` in `_config.yml` changes. Links to `/dspira/` and `/lightwork/`,
+  which the Build workflow adds to this site, stay root-absolute.
 - **JavaScript.** Site interactions use local vanilla JavaScript and attach
   with `addEventListener`. Controls that need JavaScript ship hidden or disabled
   and the script enables them, so a visitor without JavaScript does not see a
-control that cannot work. The font stylesheet also uses an inline load handler;
+  control that cannot work. The font stylesheet also uses an inline load handler;
   test font loading as well as interactions before changing a Content Security Policy.
 - **Images.** Give every `<img>` its real pixel `width`/`height` so the page does
   not jump as photographs load. The cohort pages take them from front matter

@@ -10,11 +10,6 @@
 # derived from the category, so adding a module means adding the file under
 # the matching name.
 #
-# Eleven modules became seven in August 2026. Four of the old ones existed only
-# to hold two lessons that were each filed under two names, and four more had
-# names that were hard to tell apart on the index (Telescope Hardware Setup,
-# Telescope Software setup, Horn Operation, Telescope Operation). The old slugs
-# redirect; see categories/.
 # `group: telescope` puts a module in the numbered list on the home page.
 - category: Horn construction
   group: telescope
@@ -42,7 +37,7 @@
   preparation: "Check the software compatibility guide before changing your computer."
   next_module: Observing
   blurb: >-
-    Ubuntu, GNU Radio, and gr-rail, the telescope software. Review compatibility before choosing an installation route for your computer.
+    Ubuntu, GNU Radio, and gr-radio_astro, the telescope software. Review compatibility before choosing an installation route for your computer.
   alt: A GNU Radio flowgraph for the DSPIRA spectrometer.
 
 - category: Observing

@@ -4,14 +4,14 @@ title: Notebook examples
 permalink: /notebooks/
 eyebrow: Worked examples
 lead: Read Python examples, explore their plots, and download notebooks to try yourself.
-meta_description: "Read DSPIRA notebook examples for radio astronomy, I/Q sampling, interferometry, and pulsar simulations. Download notebooks and available sample data."
+meta_description: "Read DSPIRA notebook examples for radio astronomy, I/Q sampling, interferometry, and a pulsar simulation. Download notebooks and available sample data."
 ---
 
 These pages show each notebook's explanations, code, and available results.
 You can read them without installing Python or opening GitHub.
 Each page also includes a notebook download and notes about running it.
 
-{% assign groups = 'Teaching examples,Research examples' | split: ',' %}
+{%- assign groups = 'Teaching examples,Research example' | split: ',' %}
 {% for group in groups %}
 <h2>{{ group }}</h2>
 <ul>
@@ -20,5 +20,3 @@ Each page also includes a notebook download and notes about running it.
 {% endif %}{% endfor %}
 </ul>
 {% endfor %}
-
-Some research examples lack saved outputs or require unavailable data. Their pages explain these limits before the code.

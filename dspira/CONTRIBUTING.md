@@ -1,7 +1,7 @@
 # Contributing to DSPIRA
 
 Teachers can send a Word document, shared document, or worksheet to rail@wvu.edu.
-Start with the [submission guide](https://rail.wvu.edu/dspira/newpost/). GitHub is optional for lesson authors.
+Start with the [submission guide](https://rail.wvu.edu/dspira/contribute/). GitHub is optional for lesson authors.
 
 Choose the template that fits your contribution:
 
@@ -14,19 +14,19 @@ Use the submission guide's download links to save these files. Save the Markdown
 
 Lessons are in three repositories, each on its `new-site` branch. Pick the one that fits your lesson:
 
-- [dspira](https://github.com/WVURAIL/dspira/tree/new-site): the seven labs, the lectures and slides, the lesson notebooks and analysis scripts, and the program's history.
+- [dspira](https://github.com/WVURAIL/dspira/tree/new-site): the seven labs, the lectures and slides, the lesson notebooks and analysis scripts.
 - [cra](https://github.com/WVURAIL/cra/tree/new-site): classroom activities, worksheets, teacher notes, and templates.
 - [dspira-lessons](https://github.com/WVURAIL/dspira-lessons/tree/new-site): building, setting up, and using a telescope, including two horns together.
 
 The menus, page templates, and checks are in the [`dspira` folder of rail.wvu.github.io](https://github.com/WVURAIL/rail.wvu.github.io/tree/main/dspira).
 Other material has its own place:
 
-- [gr-radio_astro](https://github.com/WVURAIL/gr-radio_astro/tree/new-site): gr-rail, our GNU Radio blocks and telescope programs. The classroom's are in `examples/dspira`, Glen Langston's in `examples/nsf`, and the pulsar search in `examples/transient`.
+- [gr-radio_astro](https://github.com/WVURAIL/gr-radio_astro/tree/new-site): gr-radio_astro, our GNU Radio blocks and telescope programs. The classroom's are in `examples/dspira`, Glen Langston's in `examples/nsf`, and the pulsar search in `examples/transient`.
 - [os_radio_astro_hw](https://github.com/WVURAIL/os_radio_astro_hw/tree/new-site): board designs and fabrication files.
-- [gr-transient](https://github.com/WVURAIL/gr-transient/tree/new-site): notebooks, notes, and records for finding pulsars and fast radio bursts.
 - [lightwork](https://github.com/WVURAIL/lightwork/tree/new-site): numbered technical memos.
+- [transient-search](https://github.com/WVURAIL/transient-search): a notebook, notes, and results for finding pulsars and fast radio bursts.
 
-These are on `new-site` branches too. Choose `new-site` as the base of a pull request; GitHub suggests `main`.
+`transient-search` has one branch, `main`. The others have `new-site` branches too, so choose `new-site` as the base of a pull request; GitHub suggests `main`.
 `main` is the old version there, for people who still use it, and gets fixes only. `lightwork` is the exception: its `main` also gets each new memo until July 2028.
 
 Link to the original application or hardware download instead of copying it.
@@ -37,7 +37,8 @@ system images need a separate download location, linked from the lesson page.
 
 1. Start from the [website lesson template](https://rail.wvu.edu/dspira/assets/templates/lesson-template.txt). Replace every prompt.
 2. Save it under `_posts/` as `YYYY-MM-DD-short-name.md`, with today's date, on the `new-site` branch of the repository you chose above. A lesson with a later date stays hidden until that day.
-3. Set `title`, `summary`, `categories`, `order`, and a permanent `permalink`. Each lesson needs its own permalink. For an activity with worksheets, also set `needs` and `handouts`, and `level` and `answers` if you know them: the [page for teachers](https://rail.wvu.edu/dspira/teach/) shows them.
+   The short name is the address: `2026-12-24-building-a-horn.md` is at rail.wvu.edu/dspira/building-a-horn/. Use a few plain words, in lowercase with hyphens.
+3. Set `title`, `summary`, `categories`, and `order`. For an activity with worksheets, also set `needs` and `handouts`, and `level` and `answers` if you know them: the [page for teachers](https://rail.wvu.edu/dspira/teach/) shows them.
 4. Choose exactly one category from [`_data/modules.yml`](_data/modules.yml). `order` places the lesson within it: a larger number comes later, and gaps are fine. A topic can have lessons in more than one repository; the check says if a number is taken.
 5. Put worksheets under `assets/worksheets/<lesson-slug>/`, with PDFs beside their editable originals.
    Put guides under `assets/lessons/<lesson-slug>/` and illustrations under `images/<topic>/`.
@@ -78,34 +79,24 @@ The title becomes a linked caption that also works in print. The player loads la
 
 Put short instructions directly on the lesson page.
 Keep PDFs that serve a printing purpose, such as construction plans, worksheets, presentations, and teacher planning sheets.
-When retiring a duplicate PDF, preserve its old download addresses in [`_data/legacy_assets.json`](_data/legacy_assets.json).
 
-## Keep teaching downloads consistent
+## Worksheets, guides and slides
 
-Publish a PDF beside every teaching document. Keep Word files for worksheets and guides, and PowerPoint files for slides.
-Use matching filenames, such as `worksheet.docx` and `worksheet.pdf`.
-Start from the Word or PowerPoint template in the [teaching catalog](https://rail.wvu.edu/dspira/teaching-resources/).
+Every teaching document has two files with the same name: one to edit and a PDF to print, such as `worksheet.docx` and `worksheet.pdf`.
+Start from the Word or PowerPoint template in the [teaching catalog](https://rail.wvu.edu/dspira/teaching-resources/). They have the page setup, the headings, the header and the footer.
 
-- Use Arial for body text and headings, preserving specialist math fonts where needed.
-- Use a WVU DSPIRA header and a footer with the site address and page number.
-- Use the Word template's page setup, 11-point body text, and built-in heading styles.
-- Use the PowerPoint template's widescreen layouts, title styles, and branded slide master.
-- Preserve the physical dimensions of printable models and technical drawings.
-- Use actual headings, lists, and tables. Keep directions and response areas editable.
-- Keep author credits, citations, image descriptions, and source notices.
-- Export the PDF from the editable source after each change. Check every page for clipped text and broken equations.
-- Export legacy slide equations through PowerPoint when other exporters misread their embedded graphics.
-- Add both formats to the list in `_data/teaching_documents/` on the same branch. The teacher download catalog shows them.
-- Link to the PDF from the related lesson page. Keep editable download links in the teacher catalog.
+- Use Arial. Equations and labels in diagrams may keep their own fonts.
+- Keep the template's header, and the footer with the site address and page number. The colors are [WVU's](https://scm.wvu.edu/brand/visual-identity/): navy `#002855` and gold `#EEAA00`.
+- Use real headings, lists and tables. Leave space for students' answers.
+- Keep author credits, citations, image descriptions and source notices.
+- Keep the size of printable models and technical drawings, and say how to print them.
+- Change the editable file first, then export the PDF again, with Arial installed. Look at every page for cut-off text, missing symbols and broken equations.
+- If the equations of an old slide come out wrong, export the PDF from PowerPoint itself.
+- Add both files to the list in `_data/teaching_documents/` on the same branch. The teaching catalog shows them.
+- On the lesson page, link to the PDF. The teaching catalog has the editable file.
 
-The PDF is the printing copy. Update the editable file first so both versions stay synchronized.
-Some legacy diagrams remain images. Retain those figures when adapting the surrounding text.
-Original diagram labels, equations, and credited source figures may retain their specialist typography.
-Do not place a banner over an old page layout as a substitute for applying the template.
-Rewrite fragmented directions into clear steps. Keep each figure beside its explanation and caption.
-Compare converted figures with their original PDFs. Preserve transparency masks, dimensions, labels, and source credits.
-The document check protects previously restored figures using [`tools/teaching_figure_checks.json`](tools/teaching_figure_checks.json).
-Update a figure reference only after checking the replacement against its original.
+Some figures are protected: the document check compares them with [`tools/teaching_figure_checks.json`](tools/teaching_figure_checks.json).
+When you replace one, compare it with the original first, then change its entry there. This is [a change in two places](../MAINTAINING.md#a-change-in-two-places).
 
 ## Review and publication
 
@@ -119,26 +110,26 @@ provide access control.
 
 ## Where files belong
 
-All three repositories use the same folders. Read [the file organization guide](assets/README.md) before adding a download.
-Lecture slides belong directly in `assets/lessons/lectures/<subject>/`.
-Put a known year at the end of the filename, such as `dark-matter-2018.pptx`.
-Record presenters, authors, and source details in the lecture README. Do not create a folder for a single course year.
-Worksheets belong in `assets/worksheets/<lesson-slug>/`, including complete worksheets saved as images.
-Figures, screenshots, and photographs belong in `images/<topic>/`.
-Guides and background handouts belong in `assets/lessons/<lesson-slug>/`.
-GNU Radio blocks, flowgraphs, and telescope programs belong in `gr-radio_astro`. Analysis scripts belong in `lesson-examples/`.
-Board designs and amplifier assembly references belong in `os_radio_astro_hw`.
-Technical memos belong in `lightwork`. Link to their maintained files instead of uploading another copy.
+The three repositories use the same folders. Put a file in the repository of the lesson that uses it.
 
-The former `FilesUploaded` directory is generated during publication for old links.
-Add new material to its proper source folder. When you move a published file, record its old address in [`_data/legacy_assets.json`](_data/legacy_assets.json).
-That file is in the shared folder, so the move needs two pull requests: see [A change in two places](../MAINTAINING.md#a-change-in-two-places).
-Keep each published lesson's `permalink` unchanged when renaming its source file.
-Python files under `lesson-examples/` use lowercase names with underscores; standard project files retain conventional names.
+| Folder | What goes there |
+| --- | --- |
+| `_posts/` | The lesson pages |
+| `assets/worksheets/<lesson-slug>/` | Worksheets and their public answer keys, also a worksheet that is an image |
+| `assets/lessons/<lesson-slug>/` | Guides, background handouts and teacher notes |
+| `assets/lessons/lectures/<subject>/` | Lecture slides, in `dspira`. The README there lists presenters, authors and sources |
+| `assets/lessons/astronomy-figures/` | Printable figures, in `dspira`, with their credits |
+| `assets/templates/` | The Word, PowerPoint and Markdown templates, in `cra` |
+| `images/<topic>/` | Pictures on the pages: figures, screenshots and photographs |
+| `lesson-examples/` | Notebooks, analysis scripts and sample data of the lessons in the same repository |
 
-## Prepare the first contribution trial
+- Look for the folder of your topic before you make a new one.
+- Use lowercase file names with hyphens. Python files use underscores.
+- Put a known year at the end of the name, such as `dark-matter-2018.pptx`. Do not guess a year.
+- Keep credits, licenses and editable originals with their files.
+- Programs, board designs and memos have [their own repositories](#choose-the-right-place). Link to them instead of adding a copy.
 
-The template and submission routes are ready. When a teacher is available, use one
-real lesson to try the full process. Record where instructions caused confusion,
-how much formatting help was needed, and whether the preview matched the author's intent.
-No classroom trial is assumed to have happened yet.
+If you rename a lesson that is online, its address changes too. Add the old address to the `redirect_from:` line at the top of the lesson, so that old links still open it.
+Most lessons already have this line. Keep what is in it and make a list: `redirect_from: [/LNA, /its-old-name/]`.
+Links in other lessons must change too; the check names them.
+A download has no such line. Keep its name when you replace it, because others may link to it.

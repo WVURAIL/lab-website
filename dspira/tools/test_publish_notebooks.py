@@ -6,11 +6,10 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from urllib.error import HTTPError
 
 import nbformat
 from bs4 import BeautifulSoup
-from publish_notebooks import BRANCH, REPOSITORY, needs_update, publish_notebooks, render_notebook
+from publish_notebooks import BRANCH, REPOSITORY, publish_notebooks, render_notebook
 
 REVISION = 'a' * 40
 PNG = base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=')
@@ -45,7 +44,7 @@ class NotebookPublication(unittest.TestCase):
 
     def fetch(self, url):
         self.calls.append(url)
-        if url.endswith('/commits/new-site'):
+        if url.endswith('/commits/' + BRANCH):
             return json.dumps({'sha': REVISION}).encode()
         self.assertIn('/' + REVISION + '/', url)
         return self.data
@@ -69,7 +68,7 @@ class NotebookPublication(unittest.TestCase):
         original = self.page.read_bytes()
         publish_notebooks(self.site, self.entries, REVISION, fetch=self.fetch)
         self.assertEqual(self.page.read_bytes(), original)
-        self.assertEqual(sum(url.endswith('/commits/new-site') for url in self.calls), 1)
+        self.assertEqual(sum(url.endswith('/commits/' + BRANCH) for url in self.calls), 1)
 
     def test_missing_outputs_are_labeled_and_active_content_is_removed(self):
         notebook = nbformat.v4.new_notebook(cells=[nbformat.v4.new_markdown_cell(
@@ -112,7 +111,7 @@ class NotebookPublication(unittest.TestCase):
         with self.assertRaises(ValueError):
             publish_notebooks(self.site, self.entries, REVISION, fetch=self.fetch)
 
-    def test_local_source_and_daily_change_detection(self):
+    def test_local_source_needs_no_download(self):
         path = self.root / 'examples/example.ipynb'
         path.parent.mkdir()
         path.write_bytes(self.data)
@@ -121,12 +120,7 @@ class NotebookPublication(unittest.TestCase):
         entries[0].pop('branch')
         record = publish_notebooks(self.site, entries, REVISION, fetch=self.fetch, source_root=self.root)
         self.assertFalse(self.calls)
-        fetch = lambda url: json.dumps(record).encode()
-        self.assertFalse(needs_update(entries, REVISION, 'https://example.edu/source.json', fetch))
-        self.assertTrue(needs_update(entries, 'b' * 40, 'https://example.edu/source.json', fetch))
-        def missing(url):
-            raise HTTPError(url, 404, 'Not found', {}, None)
-        self.assertTrue(needs_update(entries, REVISION, 'https://example.edu/source.json', missing))
+        self.assertEqual((self.site / record['notebooks']['example']['download']).read_bytes(), self.data)
 
 
 if __name__ == '__main__':

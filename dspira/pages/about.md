@@ -11,7 +11,7 @@ Teachers developed these activities through an NSF program at West Virginia Univ
 The documented summer cohorts ran from 2017 through 2019. The lessons and educator community continue beyond those summer programs.
 
 [Choose where to start]({{ '/' | relative_url }}), or take [the course]({{ '/course/' | relative_url }}).
-Teachers can [prepare a class]({{ '/teach/' | relative_url }}) or [contribute materials by email]({{ '/newpost/' | relative_url }}).
+Teachers can [prepare a class]({{ '/teach/' | relative_url }}) or [contribute materials by email]({{ '/contribute/' | relative_url }}).
 
 <figure class="lesson-video" id="welcome-video">
 {% include youtube.html title="Welcome to DSPIRA" url="https://www.youtube.com/watch?v=mfUJNtRLFJY" video="mfUJNtRLFJY" %}

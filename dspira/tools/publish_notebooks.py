@@ -1,5 +1,4 @@
 """Publish readable notebook pages and downloads without executing their code."""
-import argparse
 import base64
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
@@ -9,7 +8,6 @@ import json
 from pathlib import Path, PurePosixPath
 import re
 import struct
-from urllib.error import HTTPError
 from urllib.parse import quote, urlsplit
 
 from publish_hardware import download
@@ -17,8 +15,8 @@ from version_downloads import CanonicalURL
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / '_data/notebooks.json'
-REPOSITORY = 'WVURAIL/gr-transient'
-BRANCH = 'new-site'
+REPOSITORY = 'WVURAIL/transient-search'
+BRANCH = 'main'
 
 
 def revision_value(value):
@@ -58,19 +56,6 @@ def validate_manifest(entries):
         urls.add(entry['url'])
     if not ids:
         raise ValueError('Notebook catalog is empty')
-
-
-def needs_update(entries, revision, published_url, fetch=download):
-    validate_manifest(entries)
-    revision_value(revision)
-    try:
-        published = json.loads(fetch(published_url))
-    except HTTPError as error:
-        if error.code == 404:
-            return True
-        raise
-    return (published.get('repository') != REPOSITORY or published.get('revision') != revision
-            or set(published.get('notebooks', {})) != {entry['id'] for entry in entries})
 
 
 def render_notebook(data, entry, base):
@@ -205,24 +190,3 @@ def publish_notebooks(site, entries, revision=None, fetch=download, source_root=
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
     return record
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--site', type=Path)
-    parser.add_argument('--revision')
-    parser.add_argument('--published-url')
-    args = parser.parse_args()
-    entries = json.loads(MANIFEST.read_text())
-    revision = args.revision or current_revision()
-    if args.site:
-        result = publish_notebooks(args.site, entries, revision)
-        print(f"Published {len(result['notebooks'])} notebook examples.")
-    else:
-        publish = not args.published_url or needs_update(entries, revision, args.published_url)
-        print('revision=' + revision)
-        print('publish=' + str(publish).lower())
-
-
-if __name__ == '__main__':
-    main()

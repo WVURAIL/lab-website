@@ -1,7 +1,8 @@
 ---
 layout: category
 category: Software setup
-lead: Ubuntu, GNU Radio and gr-rail, on a laptop, a flash drive or a Raspberry Pi.
+redirect_from: [/categories/gnu-radio/, /categories/gnuradio/, /categories/raspberry-pi/, /categories/telescope-software-setup/]
+lead: Ubuntu, GNU Radio and gr-radio_astro, on a laptop, a flash drive or a Raspberry Pi.
 meta_description: "Set up a computer for DSPIRA radio astronomy. Install Ubuntu, GNU Radio, receiver drivers, and telescope software using the lesson sequence."
 ---
 
@@ -9,13 +10,13 @@ meta_description: "Set up a computer for DSPIRA radio astronomy. Install Ubuntu,
 
 * The horn telescope uses a software-defined radio (SDR) to collect and process radio signals.
 
-* An SDR device (dongle) is needed for this system. See the [SDR options page]({{ site.baseurl }}/SDR).
+* An SDR device (dongle) is needed for this system. See the [SDR options page]({{ site.baseurl }}/sdr/).
 
 * A computer receives the SDR data. A *spectrometer* program processes it at the telescope's back end.
 
-* The spectrometer program called *calibrated-spectrometer.grc* runs on the free, open-source software *GNU Radio* on the *Ubuntu* operating system. The *Installation of Ubuntu and SDR software on a Windows-based computer* instructions cover the required software. They explain obtaining *Ubuntu*, *GNU Radio*, and *gr-rail*, which has the spectrometer program.
+* The spectrometer program called *calibrated-spectrometer.grc* runs on the free, open-source software *GNU Radio* on the *Ubuntu* operating system. The *Installation of Ubuntu and SDR software on a Windows-based computer* instructions cover the required software. They explain obtaining *Ubuntu*, *GNU Radio*, and *gr-radio_astro*, which has the spectrometer program.
 
-* Instructions on how to use the *calibrated-spectrometer.grc* program can be found [here]({{ site.baseurl }}/HornOperation_runningSpectrometer){:target="_blank"}.
+* Instructions on how to use the *calibrated-spectrometer.grc* program can be found [here]({{ site.baseurl }}/running-the-spectrometer/){:target="_blank"}.
 
 * Another option is to build a simple spectrometer program in *GNU Radio*. Instructions for doing this are provided below under *Build a simple spectrometer in GNU Radio*. These instructions teach *GNU Radio*, then introduce digital signal processing (DSP). The DSP lessons explain processes used in the spectrometer. Then steps on how to build a simple spectrometer in *GNU Radio* are provided.
 
@@ -24,10 +25,10 @@ You may wish to read the following intro to the Ubuntu environment. [**What is U
 
 **Get the software**
 
-* [**Installation on a bootable flash drive**]({{ site.baseurl }}/Install_Ubuntu_spectrometer_onFlashdrive). This needs no installation on the computer itself.  A 32 GB flash drive lets users run the software on Windows-based computers without dedicating a PC to it. The bootable flash drive holds all required software: Ubuntu, *GNU Radio*, and the spectrometer program under its older name, *spectrometer_w_cal.grc*.
+* [**Installation on a bootable flash drive**]({{ site.baseurl }}/ubuntu-spectrometer-bootable-usb/). This needs no installation on the computer itself.  A 32 GB flash drive lets users run the software on Windows-based computers without dedicating a PC to it. The bootable flash drive holds all required software: Ubuntu, *GNU Radio*, and the spectrometer program under its older name, *spectrometer_w_cal.grc*.
 
-* [**Installation of Ubuntu and SDR software on a Windows-based computer**]({{ site.baseurl }}/BuildingHorn_SoftwareInfo). Covers installing Ubuntu, *GNU Radio*, and *gr-rail*, with *calibrated-spectrometer.grc*.  **Apple computers:** DSPIRA has not successfully run GNU Radio on Apple computers. We therefore provide no Apple support material here.
+* [**Installation of Ubuntu and SDR software on a Windows-based computer**]({{ site.baseurl }}/telescope-software-overview/). Covers installing Ubuntu, *GNU Radio*, and *gr-radio_astro*, with *calibrated-spectrometer.grc*.  **Apple computers:** DSPIRA has not successfully run GNU Radio on Apple computers. We therefore provide no Apple support material here.
 
 **Build a simple spectrometer in *GNU Radio***
 
-* [**Simple spectrometer**]({{ site.baseurl }}/Simple_Spectrometer). Introduces *GNU Radio*, basic DSP lessons, and steps for building a spectrometer in *GNU Radio*.
+* [**Simple spectrometer**]({{ site.baseurl }}/building-a-simple-spectrometer/). Introduces *GNU Radio*, basic DSP lessons, and steps for building a spectrometer in *GNU Radio*.

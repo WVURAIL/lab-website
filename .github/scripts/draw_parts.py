@@ -23,7 +23,7 @@ PARTS = [
     (1, FULL, True, 'Build a telescope', 'For classes, clubs and hobbyists', 'dspira-lessons'),
     (2, LEFT, False, 'Amplifier', 'For people who make\ntheir own', 'os_radio_astro_hw'),
     (2, RIGHT, False, 'Telescope software', 'For observers and\nprogrammers', 'gr-radio_astro'),
-    (3, LEFT, False, 'Pulsar search', 'For students and\nresearchers', 'gr-transient'),
+    (3, LEFT, False, 'Pulsar search', 'For students and\nresearchers', 'transient-search'),
     (3, RIGHT, False, 'LightWork memos', 'For telescope builders', 'lightwork'),
 ]
 # From row and x, to row and x, label, x of the label, side of the label that this x is on

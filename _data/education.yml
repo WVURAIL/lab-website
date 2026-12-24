@@ -77,11 +77,11 @@ materials:
   # The lesson count. Every lesson count on this site reads it from here,
   # including the %COUNT% above and in intro below.
   #
-  # It is kept in step with the lessons site by hand, because that site is a
-  # different repository and this one cannot count its posts.
+  # It is kept in step with the lessons site by hand, because the
+  # lessons are in other repositories and this one cannot count them.
   # .github/workflows/lesson-count.yml checks it against the live site every
   # Monday and fails if the two disagree. To update, change this line only.
-  lesson_count: 50
+  lesson_count: 48
   intro: >
     Teachers and lab contributors maintain %COUNT% public lessons covering the
     astronomy, hardware, signal processing, and labs. The discussion forum and
@@ -108,7 +108,7 @@ materials:
     - text: Browse all lessons
       url: "/dspira/all/"
     - text: Contribute a lesson
-      url: "/dspira/newpost/"
+      url: "/dspira/contribute/"
     # The forum is the lessons site's discussion area. It runs on GitHub
     # Discussions, with threads back to 2020.
     - text: Ask a question in the forum
@@ -139,7 +139,7 @@ phases:
 arc:
   - title: Build the telescope
     body: >
-      Each teacher built a horn antenna and low-noise amplifier from sheet metal and readily available parts. They tested their instruments in WVU's RF lab.
+      Each teacher built a horn antenna from insulation board and a metal can, and a low-noise amplifier. They tested their instruments in WVU's RF lab.
   - title: Learn the tools
     body: >
       GNU Radio, Python, and software-defined radio form the open-source toolkit. The lab uses these same tools to commission research instruments.

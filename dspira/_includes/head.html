@@ -22,20 +22,10 @@ lists: "$30 ... $54" turned everything between them into an equation.
 {%- comment %}Category pages set `category`, not `title`. Without the extra
 fallback every one of them shares the bare site title, which fails a reader
 navigating by window title (WCAG 2.4.2).{% endcomment -%}
-{%- comment %}Tag pages set `tag`, category pages set `category`, and neither sets
-`title`. Without both fallbacks every one of them would get the bare site title,
-which fails a reader navigating by window title (WCAG 2.4.2). The tag is
-hyphenated in the data ("School-Teachers"), so it is spaced here the same way
-the tag page spaces its own heading.{% endcomment -%}
-{%- assign tag_title = page.tag | replace: "-", " " -%}
-{%- assign page_title = page.title | default: page.category | default: tag_title | default: site.title | strip_html -%}
+{%- assign page_title = page.title | default: page.category | default: site.title | strip_html -%}
 {%- assign page_desc = page.meta_description | default: site.data.page_descriptions[page.path] | default: page.summary -%}
 {%- unless page_desc -%}
-   {%- if page.tag -%}
-      {%- capture page_desc -%}Browse DSPIRA radio astronomy lessons for {{ tag_title | downcase }}. Find activities on telescope construction, software, observing, and the radio sky.{%- endcapture -%}
-   {%- else -%}
-      {%- capture page_desc -%}{{ page_title }}: find DSPIRA radio astronomy resources from West Virginia University, with links to lessons, hardware guides, and community discussions.{%- endcapture -%}
-   {%- endif -%}
+   {%- capture page_desc -%}{{ page_title }}: find DSPIRA radio astronomy resources from West Virginia University, with links to lessons, hardware guides, and community discussions.{%- endcapture -%}
 {%- endunless -%}
 {%- assign title_text = page.meta_title | default: page_title -%}
 {%- assign full_title = title_text | append: ' · DSPIRA' -%}
@@ -50,14 +40,10 @@ the tag page spaces its own heading.{% endcomment -%}
 
    <meta name="description" content="{{ page_desc | strip_html | xml_escape }}" />
    {%- comment %}
-   One robots meta, never two. page.noindex is per page; site.noindex_all is
-   set only by a staging build's config override, so a review copy under
-   another path is never indexed. A project site cannot serve the host's
-   robots.txt, so this is the only way to do it. Either one wins outright;
-   otherwise a page may still ask for something other than "all" with
-   meta_robots.
+   One robots meta, never two. A page can set noindex, or ask for something
+   other than "all" with meta_robots.
    {% endcomment -%}
-   {%- if page.noindex or site.noindex_all %}
+   {%- if page.noindex %}
    <meta name="robots" content="noindex" />
    {%- else %}
    <meta name="robots" content="{{ page.meta_robots | default: 'all' }}" />

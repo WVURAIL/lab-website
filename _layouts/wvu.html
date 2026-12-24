@@ -17,12 +17,9 @@
 <meta name="description" content="{{ desc | escape }}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 {%- comment %}
-page.noindex is set per page (the CV). site.noindex_all is set only by the
-staging build's config override, so a review copy under /rail-preview/ is not
-indexed. A project site cannot serve the host's robots.txt, so this tag is the
-only way to do that.
+page.noindex is set per page (the CV).
 {% endcomment -%}
-{%- if page.noindex or site.noindex_all %}
+{%- if page.noindex %}
 <meta name="robots" content="noindex">
 {%- endif %}
 

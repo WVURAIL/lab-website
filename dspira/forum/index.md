@@ -2,14 +2,14 @@
 layout: page
 title: Help
 permalink: /forum/
+redirect_from: [/forum/antennas/, /forum/astronomy/, /forum/dsp/, /forum/electronics/, /forum/gnuradio/]
 lead: Email the lab, or ask in the forum on GitHub Discussions.
 meta_description: "Get help with DSPIRA. Email the lab, or ask questions and share radio astronomy projects in the forum on GitHub Discussions."
 ---
 {%- comment -%}
-The rooms come from _data/forum.yml. Nothing forum-like may be served from the
-University domain (SCM ruling), so neither this page nor the room pages carry a
-comment box any more: they send people to the Discussions categories on
-GitHub, which is where the conversations have always been kept. Links to
+The rooms come from _data/forum.yml. The university's web office allows no forum
+on its domain, so this page has no comment box: it sends people to the
+Discussions categories on GitHub, where the conversations are kept. Links to
 GitHub say so in their text and open in the same tab.
 {%- endcomment -%}
 {%- assign discussions = "https://github.com/" | append: site.data.forum.repo | append: "/discussions" %}

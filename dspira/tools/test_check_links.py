@@ -79,7 +79,7 @@ CANARIES = [
     ("nested brackets in the label", "_posts/2020-08-14-dsp-lab-radio-astronomy.md",
      "(optional)](#521-8-point", "**[optional]**](#999-8-point", True),
     ("cross-page fragment", "_posts/2020-08-14-dsp-lab-introduction.md",
-     "/dsplab-sdr/#24-fun-sdrgnu-radio-things", "/dsplab-sdr/#24-fun-nonsense", True),
+     "/dsp-lab-software-defined-radio/#24-fun-sdrgnu-radio-things", "/dsp-lab-software-defined-radio/#24-fun-nonsense", True),
     ("heading renamed, contents left behind", "_posts/2020-08-14-dsp-lab-software-defined-radio.md",
      "## 2.1. Introduction", "## 2.1. Introduction and Setup", True),
     ("anchor inside a code fence is an example, not a link",
@@ -192,6 +192,14 @@ def main():
                                             else "false positive"))
         print("  %-4s %-48s %s" % ("ok" if ok else "FAIL", name,
                                    "caught" if fired else "quiet"))
+
+    # a file that only the full build makes counts as missing once its folder is there
+    with tempfile.TemporaryDirectory() as site:
+        lab = "jupyterlite/lab/index.html"
+        before = C.not_made_yet(lab, site)
+        os.mkdir(os.path.join(site, "jupyterlite"))
+        if not before or C.not_made_yet(lab, site) or C.not_made_yet("images/a.png", site):
+            fails.append("not_made_yet is wrong about a folder of the full build")
 
     after = broken_count()
     if after != base:

@@ -1,5 +1,4 @@
 """Publish hardware documents from one revision of their source repository."""
-import argparse
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 from io import BytesIO
@@ -7,7 +6,6 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import re
-from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 from zipfile import BadZipFile, ZipFile
@@ -50,22 +48,6 @@ def document_names(manifest):
     return names
 
 
-def needs_update(manifest, revision, published_url, fetch=download):
-    validate_revision(revision)
-    names = document_names(manifest)
-    try:
-        published = json.loads(fetch(published_url))
-    except HTTPError as error:
-        if error.code == 404:
-            return True
-        raise
-    if not isinstance(published, dict):
-        return True
-    return (published.get('repository') != REPOSITORY
-            or published.get('revision') != revision
-            or set(published.get('files', {})) != set(names))
-
-
 def publish_hardware(site, manifest, revision=None, fetch=download):
     site = Path(site).resolve()
     root = (site / 'assets/hardware').resolve()
@@ -104,19 +86,3 @@ def publish_hardware(site, manifest, revision=None, fetch=download):
         record['files'][name] = hashlib.sha256(data).hexdigest()
     marker.write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
     return record
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--manifest', type=Path, default=MANIFEST)
-    parser.add_argument('--published-url', help='Compare the current revision with the published source record')
-    args = parser.parse_args()
-    manifest = json.loads(args.manifest.read_text())
-    revision = current_revision()
-    publish = not args.published_url or needs_update(manifest, revision, args.published_url)
-    print('revision=' + revision)
-    print('publish=' + str(publish).lower())
-
-
-if __name__ == '__main__':
-    main()
