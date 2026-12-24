@@ -7,9 +7,9 @@ lessons and the module names.
 
 This site shows the lesson count in several places, all fed by one value,
 materials.lesson_count. The lessons site counts its own posts, so its number
-changes whenever a lesson is published. The two are separate repositories, and
-Jekyll here cannot see the posts there, so the number is copied by hand and can
-go out of date without any error.
+changes whenever a lesson is published. The lessons are in other repositories,
+and Jekyll cannot see them when it builds the lab's pages, so the number is
+copied by hand and can go out of date without any error.
 
 It has gone out of date twice. Once the page said 47 while the lessons site
 said 48, and the page's own meta description said 44. A scheduled job catches
@@ -34,12 +34,12 @@ import sys
 import urllib.error
 import urllib.request
 
-# CUTOVER ITEM: change this in the same commit as any CNAME/domain move.
-# Otherwise the unreachable-site exit (exit 0 below) passes the check every
-# week without comparing anything. Listed in .github/CUTOVER.md.
+# If the address of the website ever changes, change it here too. Otherwise the
+# check passes every week without comparing anything, because a site that does
+# not answer is not a failure (exit 0 below).
 LESSONS = "https://rail.wvu.edu/dspira/"
 ALL_LESSONS = LESSONS + "all/"
-# The module names are read from /all/. /lesson-modules/ redirects there.
+# The module names are read from /all/.
 MODULE_INDEX = ALL_LESSONS
 EDUCATION_YML = "_data/education.yml"
 TIMEOUT = 30
@@ -87,10 +87,6 @@ def published_modules(html):
         html,
         re.S,
     )
-    if not names:
-        # The older index rendered module names as card headings instead.
-        names = re.findall(r'class="module"[^>]*>.*?<h3[^>]*>\s*<a[^>]*>(.*?)</a>',
-                           html, re.S)
     return [re.sub(r"\s+", " ", n).strip() for n in names]
 
 
@@ -128,33 +124,15 @@ def fetch(url):
         return r.read().decode("utf-8", "replace")
 
 
-def count_listed_lessons(first_page):
-    """Read either the current all-on-one-page list or the legacy pagination."""
-    # The current site lists lessons in cards, grouped by module. A lesson can
-    # belong to more than one module, so count distinct URLs, not cards.
+def count_listed_lessons(page):
+    """Count the lessons on /all/, which shows each one as a card."""
+    # A lesson could be in two topics, so count addresses, not cards.
     cards = re.findall(
         r'class="lesson-card"[^>]*>.*?<a[^>]*href="([^"]+)"',
-        first_page,
+        page,
         re.S,
     )
-    if cards:
-        return len(set(cards)), "the all-lessons page"
-
-    # The older site lists ten posts per page. Read the page count from the
-    # page instead of assuming five pages.
-    page_count = re.search(r"Page\s+1\s+of\s+(\d+)", first_page)
-    if not page_count:
-        return 0, "unrecognized all-lessons markup"
-
-    pages = int(page_count.group(1))
-    links = set(re.findall(r'href="([^"]+)"\s+class="post-link"', first_page))
-    for page in range(2, pages + 1):
-        html = fetch(f"{ALL_LESSONS}page{page}/")
-        page_links = re.findall(r'href="([^"]+)"\s+class="post-link"', html)
-        if not page_links:
-            return 0, f"page {page} of the legacy list had no lesson links"
-        links.update(page_links)
-    return len(links), f"all {pages} pages of the legacy lesson list"
+    return len(set(cards))
 
 
 def main():
@@ -164,21 +142,19 @@ def main():
         all_html = fetch(ALL_LESSONS)
         home_html = fetch(LESSONS)
         modules_html = fetch(MODULE_INDEX)
-        listed, source = count_listed_lessons(all_html)
+        listed = count_listed_lessons(all_html)
     except (urllib.error.URLError, urllib.error.HTTPError, OSError) as e:
         # Not a failure. See the note at the top.
         print(f"::warning::could not reach {LESSONS} ({e}). "
               f"Not checking the lesson count this time.")
         return 0
 
-    # The current home page states the count. The legacy home page does not, so
-    # its paginated list is the cross-check: every page in "Page 1 of N" must
-    # load and contain lesson links.
+    # The front page of the lessons states the count too.
     hero = re.search(r"(\d+)\s+free lessons", home_html)
 
     if not listed:
         sys.exit("::error::could not read a lesson count from the lessons site. "
-                 f"The reader reported: {source}. The site's markup has probably "
+                 "The site's markup has probably "
                  "changed and this script needs updating. The declared count has "
                  "not been shown to be wrong.")
 
@@ -210,7 +186,7 @@ def main():
     # site could not be reached.
     modules = declared_modules()
     print(f"::notice title=Lesson count::agreed: {declared}. "
-          f"_data/education.yml and {source} both say {declared} lessons, "
+          f"_data/education.yml and the all-lessons page both say {declared} lessons, "
           f"in the same {len(modules)} modules.")
     return 0
 

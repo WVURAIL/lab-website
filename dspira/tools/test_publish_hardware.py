@@ -8,7 +8,7 @@ from urllib.error import HTTPError
 from zipfile import ZipFile
 
 from check_links import published_hardware_exists
-from publish_hardware import document_names, needs_update, publish_hardware
+from publish_hardware import document_names, publish_hardware
 from version_downloads import version_downloads
 
 
@@ -91,21 +91,6 @@ class HardwarePublicationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'leaves the built site'):
             publish_hardware(self.site, self.manifest, self.revision, self.fetch)
         self.assertEqual(list(outside.iterdir()), [])
-
-    def test_schedule_skips_unchanged_sources_and_detects_new_documents(self):
-        record = publish_hardware(self.site, self.manifest, fetch=self.fetch)
-        fetch = lambda url: json.dumps(record).encode()
-        url = 'https://rail.wvu.edu/dspira/assets/hardware/source.json'
-        self.assertFalse(needs_update(self.manifest, self.revision, url, fetch))
-        self.assertTrue(needs_update(self.manifest, 'b' * 40, url, fetch))
-        self.assertTrue(needs_update({'files': ['new-guide.pdf']}, self.revision, url, fetch))
-
-    def test_first_publication_is_detected_but_server_errors_remain_errors(self):
-        url = 'https://rail.wvu.edu/dspira/assets/hardware/source.json'
-        def missing(url): raise HTTPError(url, 404, 'Missing', {}, None)
-        self.assertTrue(needs_update(self.manifest, self.revision, url, missing))
-        def unavailable(url): raise HTTPError(url, 503, 'Unavailable', {}, None)
-        with self.assertRaises(HTTPError): needs_update(self.manifest, self.revision, url, unavailable)
 
     def test_all_files_use_one_resolved_commit(self):
         calls = []

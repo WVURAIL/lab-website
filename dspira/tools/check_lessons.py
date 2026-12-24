@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Check the file name, topic, number and address of every lesson.
+"""Check the file name, topic and number of every lesson.
 
     python3 tools/check_lessons.py               # a fraction of a second
     python3 tools/check_lessons.py --self-test
 
 Jekyll reports none of these mistakes. It leaves out a lesson whose file name
 is wrong or whose date is in the future, and when two lessons have the same
-address, one replaces the other.
+address, one replaces the other. The address is the file name without the date.
+When a setting is there twice, only the last one counts.
 """
 import collections
 import datetime
@@ -30,6 +31,9 @@ def problems(lessons, topics, today):
             found = re.search(rf'^{key}:[ \t]*(.*?)[ \t]*$', parts[1], re.M)
             return found[1] if found else ''
 
+        keys = collections.Counter(re.findall(r'^(\w+):', parts[1], re.M))
+        for key in sorted(key for key, times in keys.items() if times > 1):
+            yield f'{name}: {key}: is there twice, and only the last one counts. Put everything in one line.'
         good = re.fullmatch(NAME, name)
         if not good:
             yield f'{name}: name the file YYYY-MM-DD-short-name.md, in lowercase with hyphens and no spaces.'
@@ -47,39 +51,39 @@ def problems(lessons, topics, today):
             yield f'{name}: order must be a whole number. It places the lesson within {topic[0]}.'
         else:
             numbers[topic[0], int(setting('order'))].append(name)
-        address = setting('permalink').strip('\'"').strip('/')
-        if address:
-            addresses[address.lower()].append(name)
-        else:
-            yield f'{name}: permalink is missing. It is the address of the lesson, such as /lessons/short-name/.'
+        if setting('permalink'):
+            yield f'{name}: remove the permalink line. The file name without the date is the address of the lesson.'
+        elif good:
+            addresses[name[11:-3]].append(name)
     for (topic, number), names in sorted(numbers.items()):
         if len(names) > 1:
             yield f'{" and ".join(names)} are both number {number} in {topic}. Change the order of the newer one; gaps are fine.'
     for address, names in sorted(addresses.items()):
         if len(names) > 1:
-            yield f'{" and ".join(names)} have the same permalink, /{address}/. Give the newer one its own.'
+            yield f'{" and ".join(names)} have the same address, /{address}/. Rename the newer one.'
 
 
 def self_test():
     topics, today = ['Observing', 'Astronomy'], datetime.date(2026, 12, 23)
 
-    def lesson(order=1, link='/lessons/a/', topic="['Observing']", more=''):
-        return f'---\ntitle: "A"\ncategories: {topic}\norder: {order}\npermalink: {link}\n{more}---\nText\n'
-    fine = {'2026-12-23-a.md': lesson(), '2020-01-01-b.md': lesson(8, '/b'),
-            '2020-01-01-c.md': lesson(8, '/c', 'Astronomy')}
+    def lesson(order=1, topic="['Observing']", more=''):
+        return f'---\ntitle: "A"\ncategories: {topic}\norder: {order}\n{more}---\nText\n'
+    fine = {'2026-12-23-a.md': lesson(), '2020-01-01-b.md': lesson(8),
+            '2020-01-01-c.md': lesson(8, 'Astronomy')}
     assert list(problems(fine, topics, today)) == []
     for name, text, expected in (
-            ('2020-01-01 b.md', lesson(2, '/b'), 'name the file'),
-            ('b.md', lesson(2, '/b'), 'name the file'),
-            ('2026-12-24-b.md', lesson(2, '/b'), 'in the future'),
-            ('2020-13-01-b.md', lesson(2, '/b'), 'not a date'),
-            ('2020-01-01-b.md', lesson(2, '/b', more='date: 2027-01-01 10:00\n'), 'in the future'),
-            ('2020-01-01-b.md', lesson(2, '/b', "['Observing', 'Astronomy']"), 'one of these topics'),
-            ('2020-01-01-b.md', lesson(2, '/b', "['Astronomie']"), 'one of these topics'),
-            ('2020-01-01-b.md', lesson('', '/b'), 'whole number'),
-            ('2020-01-01-b.md', lesson(1, '/b'), 'both number 1 in Observing'),
-            ('2020-01-01-b.md', lesson(2, '"/lessons/A"'), 'the same permalink'),
-            ('2020-01-01-b.md', lesson(2, ''), 'permalink is missing'),
+            ('2020-01-01 b.md', lesson(2), 'name the file'),
+            ('b.md', lesson(2), 'name the file'),
+            ('2026-12-24-b.md', lesson(2), 'in the future'),
+            ('2020-13-01-b.md', lesson(2), 'not a date'),
+            ('2020-01-01-b.md', lesson(2, more='date: 2027-01-01 10:00\n'), 'in the future'),
+            ('2020-01-01-b.md', lesson(2, "['Observing', 'Astronomy']"), 'one of these topics'),
+            ('2020-01-01-b.md', lesson(2, "['Astronomie']"), 'one of these topics'),
+            ('2020-01-01-b.md', lesson(''), 'whole number'),
+            ('2020-01-01-b.md', lesson(1), 'both number 1 in Observing'),
+            ('2020-01-01-a.md', lesson(2), 'the same address'),
+            ('2020-01-01-b.md', lesson(2, more='permalink: /b\n'), 'remove the permalink'),
+            ('2020-01-01-b.md', lesson(2, more='redirect_from: /b\nredirect_from: /c\n'), 'there twice'),
             ('2020-01-01-b.md', 'Text only\n', 'settings between')):
         found = list(problems({'2026-12-23-a.md': lesson(), name: text}, topics, today))
         assert len(found) == 1 and expected in found[0], (name, expected, found)

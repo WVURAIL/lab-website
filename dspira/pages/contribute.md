@@ -1,7 +1,8 @@
 ---
 layout: page
 title: Contribute a DSPIRA lesson
-permalink: /newpost/
+permalink: /contribute/
+redirect_from: /newpost/
 eyebrow: For contributors
 lead: Share an activity, worksheet, or improvement with the DSPIRA teaching community.
 meta_description: "Contribute a DSPIRA lesson or worksheet. Download a Word lesson template, submit your draft, and review a preview before classroom materials are published."
@@ -41,6 +42,11 @@ Teacher notes published here are public. Keep restricted answer keys in your sch
 A maintainer checks the files, credits, links, and page structure. An educator reviews the instructions and learning goals.
 The author reviews the preview before the lesson is published. Changes can return to draft whenever clarification is needed.
 The lesson receives a permanent address that can be used in handouts.
+
+## What is still missing
+
+We are looking for a few memos, recordings and measurements, and for answers to some questions. [See the list](https://github.com/WVURAIL/rail.wvu.github.io/issues).
+You can answer by email, so you don't need a GitHub account.
 
 ## Contribute through GitHub
 

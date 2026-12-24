@@ -12,12 +12,9 @@ description: >-
 email:       rail@wvu.edu
 author:      WVU Radio Astronomy Instrumentation Laboratory
 
-# Copied from the lab site's _config.yml (rail-site), including the comment.
-# The lab and the lessons share one address, so keep the two files in step.
-# There is no /contact/ page here; the footer is this block's only reader.
-# The lab's contact block. Rendered in the footer of every page and on
-# /contact/, from this one place so the two cannot disagree. WVU's Common
-# Elements rule wants physical address, mailing address, email, phone and fax
+# The lab's contact block, for the footer of every page. The lab's pages read the
+# same block from _config.yml at the top of this repository: change both. WVU's
+# Common Elements rule wants physical address, mailing address, email, phone and fax
 # on every page. Street and mailing address are the Lane Department's, as
 # published at lcsee.statler.wvu.edu (the AERB is 1220 Evansdale Drive per WVU
 # Facilities Planning; 1306 is the Engineering Sciences Building).
@@ -53,14 +50,15 @@ markdown: kramdown
 kramdown:
   input: GFM
   syntax_highlighter: rouge
-permalink: :title
+# The address of a lesson is its file name without the date.
+permalink: /:title/
 sass:
   style: compressed
 plugins:
   - jekyll-sitemap
-
-# Notebook pages use the normal site layout. The old GBT export redirects to
-# its notebook page and remains excluded from the sitemap.
+  - jekyll-redirect-from
+redirect_from:
+  json: false
 
 # The READMEs under lesson-examples/ have no front matter. The configured
 # plugins publish them as pages (optional-front-matter), at their directory's
@@ -74,10 +72,7 @@ titles_from_headings:
 
 exclude:
   - tools/
-  - docs/
-  - assets/README.md
   - assets/lessons/lectures/README.md
-  - images/program/README.md
   - assets/wvu-design-system/README.md
   - assets/wvu-design-system/LICENSE
   # Also in .gitignore. If one is committed, it must still stay out of _site,
@@ -85,8 +80,6 @@ exclude:
   - "*:Zone.Identifier"
   - Gemfile
   - Gemfile.lock
-  - Gemfile.ci
-  - Gemfile.ci.lock
   - README.md
   - CONTRIBUTING.md
   - vendor

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check links and assets within the assembled preview, without network access."""
+"""Check that every link inside a built website leads to a page or file of it. Needs no internet."""
 
 import argparse
 from collections import defaultdict
@@ -43,7 +43,7 @@ def check_site(site, base_url):
             target = urlsplit(urljoin(page_url, reference.strip()))
             if target.scheme not in ("http", "https") or target.netloc != base.netloc:
                 continue
-            # Other projects (including LightWork) remain at the host root.
+            # With --url .../dspira/, links to the lab's other pages are not in this folder.
             if target.path == base.path.rstrip("/"):
                 path = ""
             elif target.path.startswith(base.path):
@@ -69,7 +69,7 @@ def check_site(site, base_url):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--site", default="_site")
-    parser.add_argument("--url", default="https://rail.wvu.edu/rail-preview/")
+    parser.add_argument("--url", default="https://rail.wvu.edu/")
     args = parser.parse_args()
     try:
         pages, targets, broken = check_site(args.site, args.url)
@@ -79,7 +79,7 @@ def main():
         print(f"Missing {target}")
         for source in sorted(sources):
             print(f"  from {source}")
-    print(f"Checked {pages} HTML pages and {targets} preview targets; "
+    print(f"Checked {pages} HTML pages and {targets} addresses; "
           f"{len(broken)} missing targets.")
     return bool(broken)
 

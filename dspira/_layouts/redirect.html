@@ -1,0 +1,19 @@
+{%- comment -%}
+What a former address of a page shows. The jekyll-redirect-from plugin makes one
+for each address under `redirect_from:` at the top of a page.
+{%- endcomment -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="utf-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1" />
+   <title>Redirecting &middot; {{ site.title }}</title>
+   <link rel="canonical" href="{{ page.redirect.to }}" />
+   <meta name="robots" content="noindex" />
+   <script>location.replace({{ page.redirect.to | replace: site.url, '' | jsonify }} + location.search + location.hash)</script>
+   <noscript><meta http-equiv="refresh" content="0; url={{ page.redirect.to | replace: site.url, '' }}" /></noscript>
+</head>
+<body>
+   <p>This page has moved to <a href="{{ page.redirect.to | replace: site.url, '' }}">{{ page.redirect.to }}</a>.</p>
+</body>
+</html>

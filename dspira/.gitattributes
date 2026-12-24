@@ -1,5 +1,0 @@
-*.pdf binary
-*.pptx binary
-
-# Frozen historical downloads are verified byte for byte.
-tools/compatibility/**/*.payload binary

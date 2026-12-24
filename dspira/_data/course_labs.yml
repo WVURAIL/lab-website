@@ -1,8 +1,8 @@
 # The seven labs of the course, in the order of /course/
-- /dsplab-intro/
-- /dsplab-sdr/
-- /dsplab-fourier1/
-- /dsplab-filters/
-- /dsplab-fourier2/
-- /BuildingHornTelescope_Overview
-- /Observations/
+- /dsp-lab-introduction/
+- /dsp-lab-software-defined-radio/
+- /dsp-lab-fourier-series/
+- /dsp-lab-digital-filters/
+- /dsp-lab-radio-astronomy/
+- /building-a-horn-telescope/
+- /observing-and-mapping-the-sky/

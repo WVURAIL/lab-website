@@ -59,13 +59,10 @@ jobs:
           where-we-work/index.html \
           who-we-work-with/index.html \
           contact/index.html \
-          projects/index.html \
           tools/index.html \
           tools/lst/index.html \
           tools/coord/index.html \
           education/index.html \
-          ret-dspira/index.html \
-          apps/index.html \
           education/dspira-2017/index.html \
           education/dspira-2018/index.html \
           education/dspira-2019/index.html
@@ -207,11 +204,11 @@ jobs:
         bundle exec jekyll build --trace --baseurl /lightwork
         python3 scripts/publish_assets.py --site _site
         python3 scripts/check_site.py --site _site --baseurl /lightwork
-    - name: Include memo targets at /lightwork/ before the site size check
+    - name: Publish the memos at /lightwork/
       run: |
         set -euo pipefail
         python3 -m unittest discover -s .github/scripts -p test_include_lightwork.py -v
-        python3 .github/scripts/include_lightwork.py .dependencies/lightwork/_site .dependencies/lightwork/docs/file-map.json _site/lightwork
+        python3 .github/scripts/include_lightwork.py .dependencies/lightwork/_site _site/lightwork
         test -s _site/lightwork/index.html
     - name: Publish the lessons at /dspira/
       run: |
@@ -226,12 +223,12 @@ jobs:
         site_bytes=$(du -sb _site | cut -f1)
         echo "Published site size: $site_bytes bytes (limit: 1000000000 bytes)"
         if [ "$site_bytes" -ge 1000000000 ]; then
-          echo "::error::Published site is $site_bytes bytes; keep compatibility copies below the 1000000000-byte limit."
+          echo "::error::Published site is $site_bytes bytes, and GitHub allows 1000000000. The list below shows which folders are the largest."
           du -sb _site/* | sort -nr | head -n 10
           exit 1
         fi
     - name: Check internal links in the assembled site
-      run: python3 .github/site-tools/scripts/check_links.py --site _site --url https://rail.wvu.edu/
+      run: python3 .github/site-tools/scripts/check_internal_links.py --site _site --url https://rail.wvu.edu/
     - name: Check production settings
       run: |
         test -s _site/index.html

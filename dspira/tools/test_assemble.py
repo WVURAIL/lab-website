@@ -30,6 +30,13 @@ class Assemble(unittest.TestCase):
                                          'images/horn.tmp': 'ignored'})
         self.assertEqual(set(assemble.part_files(part)), {'_posts/2020-01-01-horn.md'})
 
+    def test_style_comes_from_the_top_of_the_repository(self):
+        top = self.checkout('site', {'assets/wvu-design-system/site.min.css': 'body{}', 'assets/js/tools.js': 'x',
+                                     'favicon-wvu.ico': 'icon', 'favicon.ico': 'icon', 'dspira/index.html': 'page'})
+        self.assertEqual(set(assemble.style_files(top)), {'assets/wvu-design-system/site.min.css', 'favicon-wvu.ico'})
+        self.assertTrue({'favicon-wvu.ico', 'assets/wvu-design-system/site.min.css',
+                         'assets/wvu-design-system/navigation.min.js'} <= set(assemble.style_files()))
+
     def test_new_files_count_before_they_are_committed(self):
         part = self.checkout('lessons', {'_posts/2020-01-01-horn.md': 'horn', '_posts/2020-01-02-can.md': 'can'})
         subprocess.run(['git', '-C', str(part), 'add', '.'], check=True)

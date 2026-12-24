@@ -6,7 +6,7 @@ The teaching material is on the `new-site` branch of each of the three DSPIRA re
 | Section | Where to edit it | What is there |
 | --- | --- | --- |
 | [For teachers](https://rail.wvu.edu/dspira/teach/) | [cra](https://github.com/WVURAIL/cra/tree/new-site) | Classroom activities, worksheets, teacher notes, and templates |
-| [Course](https://rail.wvu.edu/dspira/course/) | [dspira](https://github.com/WVURAIL/dspira/tree/new-site) | The seven labs, the lectures and slides, notebooks and analysis scripts, and the program's history |
+| [Course](https://rail.wvu.edu/dspira/course/) | [dspira](https://github.com/WVURAIL/dspira/tree/new-site) | The seven labs, the lectures and slides, notebooks and analysis scripts |
 | [Build a telescope](https://rail.wvu.edu/dspira/start/) | [dspira-lessons](https://github.com/WVURAIL/dspira-lessons/tree/new-site) | How to build, set up, and use a horn telescope |
 
 The page [All lessons](https://rail.wvu.edu/dspira/all/) lists the lessons of all three.
@@ -51,19 +51,19 @@ If you fork one of them on GitHub, clear **Copy the `main` branch only**, becaus
 Without internet, add `--offline` to use the other branches from the last run.
 If the preview looks wrong, delete `_dspira` and start again.
 
-Edit the original files, not the copies in `_dspira`. The preview leaves out the hardware documents, the notebook pages and the old download addresses.
+Edit the original files, not the copies in `_dspira`. The preview leaves out the hardware documents and the notebook pages.
 [The tools guide](tools/README.md) shows how to add those and how to run the checks.
 
 ## What is in this folder
 
 | Path | What it is |
 | --- | --- |
-| `index.html`, `pages/`, `categories/`, `tags/`, `forum/`, `all/` | The front page, the help pages, and the topic pages |
-| `_data/` | The menu, the topics, the course's seven labs (change `course_labs.yml` if a lab's address changes), the search words, and the lists of notebooks, hardware documents and old addresses |
+| `index.html`, `pages/`, `categories/`, `forum/`, `all/` | The front page, the help pages, and the topic pages |
+| `_data/` | The menu, the topics, the course's seven labs (change `course_labs.yml` if a lab's address changes), the search words, and the lists of notebooks and hardware documents |
 | `_layouts/`, `_includes/`, `css/`, `assets/js/` | Page templates, styles and scripts |
-| `assets/wvu-design-system/` | WVU's stylesheet. Publication removes the rules that no page uses |
 | `images/` | Logos and the pictures on the front and topic pages |
 | `tools/` | Scripts that put the site together, add the downloads and check the result |
-| `docs/` | Records: [which repository holds what](docs/REPOSITORY_MAP.md), [what was retired](docs/ARCHIVE_RETIREMENT.md), and [where older files went](docs/CONTENT_CONSOLIDATION.md) |
 
-The site is under the MIT [license](LICENSE), unlike the rest of this repository. [LICENSE.txt](LICENSE.txt) lists the parts that others wrote.
+WVU's stylesheet is in [assets/wvu-design-system](../assets/wvu-design-system/README.md) at the top of this repository, because the lab's pages use it too. `assemble.py` copies it.
+
+The site is under the MIT [license](LICENSE), unlike the rest of this repository.

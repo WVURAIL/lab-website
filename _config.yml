@@ -30,8 +30,7 @@ description: >
 
 baseurl: ""                     # subpath of the site, e.g. /blog (empty for a root domain)
 # Canonical production origin, aligned with the CNAME file. Absolute page URLs
-# are derived from this value. See .github/CUTOVER.md for domain ownership and
-# compatibility requirements before changing the production address.
+# are derived from this value. See .github/OLD-WEBSITES.md before you change it.
 url: "https://rail.wvu.edu"      # base hostname & protocol, no trailing slash
 
 # Content & build
@@ -41,6 +40,9 @@ include: ['_pages']
 plugins:                        # `plugins:` is the modern key (old `gems:` is deprecated)
   - jekyll-feed
   - jekyll-sitemap
+  - jekyll-redirect-from        # `redirect_from:` at the top of a page lists its earlier addresses
+redirect_from:
+  json: false
 
 exclude:
   - assets/wvu-design-system/README.md
@@ -52,8 +54,6 @@ exclude:
   - "*:Zone.Identifier"
   - Gemfile
   - Gemfile.lock
-  - Gemfile.ci          # written by CI only
-  - Gemfile.ci.lock
   - README.md
   - MAINTAINING.md
   - vendor
@@ -61,7 +61,7 @@ exclude:
   # Add internal working notes to this list. Markdown without front matter is
   # copied verbatim to the site root, so a working note is otherwise public at
   # /<name>.md with no warning. Give it a leading underscore, which Jekyll
-  # ignores, and also list it here. No working notes exist at present.
+  # ignores, and also list it here.
 
 # A page whose front matter is not valid YAML stops the build (quote any value that holds a colon).
 strict_front_matter: true

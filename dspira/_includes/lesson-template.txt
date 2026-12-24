@@ -15,7 +15,6 @@ preparation: "Describe prerequisites and setup."
 # tested_setup: "Software versions and receiver used."
 # tested_date: "YYYY-MM-DD"
 # optional: true
-permalink: /lessons/your-lesson/
 ---
 
 ## Learning objectives

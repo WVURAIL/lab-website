@@ -1,5 +1,4 @@
-"""Regression checks for the compact university copy."""
-import json
+"""Tests of include_lightwork.py."""
 import tempfile
 import unittest
 from pathlib import Path
@@ -15,35 +14,22 @@ class MemoAssembly(unittest.TestCase):
         self.src = root / 'full'
         self.src.mkdir()
         self.dst = root / 'lab'
-        self.manifest = root / 'manifest.json'
-        self.manifest.write_text(json.dumps({
-            'files': {'old.txt': 'new.txt', 'extra.txt': 'new.txt'},
-            'published_files': ['old.txt', 'extra.txt'],
-        }))
-        for name in ('old.txt', 'extra.txt', 'new.txt'):
-            (self.src / name).write_bytes(b'Original bytes')
+        (self.src / 'old.txt').write_bytes(b'Original bytes')
         (self.src / 'index.html').write_text('<a href="/lightwork/old.txt?x=1#p1">Download</a>')
 
     def build(self):
-        assemble(self.src, self.manifest, self.dst)
+        assemble(self.src, self.dst)
 
-    def test_retains_referenced_name_and_does_not_touch_standalone_files(self):
+    def test_copies_each_file_and_keeps_an_existing_folder(self):
         self.build()
-        self.assertTrue((self.src / 'extra.txt').exists())
-        self.assertFalse((self.dst / 'extra.txt').exists())
-        for name in ('old.txt', 'new.txt'):
-            self.assertEqual((self.dst / name).read_bytes(), b'Original bytes')
+        self.assertEqual((self.dst / 'old.txt').read_bytes(), b'Original bytes')
+        self.assertTrue((self.dst / 'index.html').is_file())
         with self.assertRaises(FileExistsError):
             self.build()
 
     def test_fails_on_unknown_download(self):
         (self.src / 'index.html').write_text('<a href="missing.pdf">Missing</a>')
         with self.assertRaisesRegex(ValueError, 'missing.pdf'):
-            self.build()
-
-    def test_rejects_divergent_alias(self):
-        (self.src / 'old.txt').write_bytes(b'different')
-        with self.assertRaisesRegex(ValueError, 'Inconsistent memo alias'):
             self.build()
 
     def test_rejects_escaped_paths_and_leaves_other_hosts_alone(self):
