@@ -70,6 +70,9 @@ every day.
 3. Make `new-site` the default branch of `dspira`, `cra`, `dspira-lessons`, `lightwork`,
    `gr-radio_astro`, `os_radio_astro_hw` and `gr-transient`. Do not archive these
    repositories: that would also freeze `new-site`.
+4. On the `new-site` branch of `lightwork`, remove the sentence about the original LightWork
+   site from `index.html`, because its link will lead back to the same page. From then on
+   a new memo goes only to `new-site`; say so in its README.md and CONTRIBUTING.md.
 
 **May 22, 2029 (planned): finish with the domain.** If the registration is renewed
 past this date, the redirects can keep running and this step moves with it.
@@ -83,9 +86,8 @@ past this date, the redirects can keep running and this step moves with it.
    `wvurail-org-archive`, and archive it.
 4. Rename this repository to `wvurail.github.io`, GitHub's standard name for an
    organization's site. Keep `rail.wvu.edu` as its custom domain.
-5. Update this repository's name in the workflows and Markdown files here, in the
-   `dspira` folder, and on the `new-site` branches of `lightwork`, `dspira`, `cra` and
-   `dspira-lessons`. GitHub does not forward the name in a workflow's `uses:` line, so the checks
+5. Update this repository's name here and on the `new-site` branches of the seven older
+   repositories. `git grep -l rail.wvu.github.io` lists the files. GitHub does not forward the name in a workflow's `uses:` line, so the checks
    of the three lesson branches fail until their `check.yml` has the new one.
    In `dspira`, also change `wvurail.github.io` to the old repository's new name
    in the six image links of `_data/historical_lab_images.json`.

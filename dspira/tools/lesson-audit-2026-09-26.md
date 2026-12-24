@@ -132,7 +132,7 @@ External exceptions and checks requiring equipment are stated explicitly.
 ## Follow-up and limitations
 
 1. **Receiver and calibration verification:** Test an actual receiver from installation through saved observations. Record OS, driver, application revision, receiver, amplifier, and calibration reference. Two-horn, lightning, audio-device, Raspberry Pi, and boot-image operation remain unverified.
-2. **Historical observation file:** [lesson issue 37](https://github.com/WVURAIL/dspira/issues/37). The 2017 GBT notebook's 16 code cells pass syntax checks, but its observation file is missing. Its original rendered results remain readable.
+2. **Historical observation file:** see [about the drift scan](https://github.com/WVURAIL/dspira/blob/new-site/lesson-examples/gbt-drift/README.md). The 2017 GBT notebook's 16 code cells pass syntax checks, but its observation file is missing. Its original rendered results remain readable.
 
 All four GNU Radio wiki destinations rendered in a browser after initially returning security-verification pages.
 PhysicsOpenLab's homepage and Milky Way article rendered in a browser despite HTTP 403 responses to scripts. Its 34-page project PDF was retrieved through the web document reader.

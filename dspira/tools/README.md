@@ -119,10 +119,10 @@ GitHub Pages generates lowercase IDs with punctuation removed and `-1`/`-2` suff
 
 ```bash
 python3 tools/test_check_links.py                          # fixtures + canaries
-python3 tools/check_links.py --offline --fail-on anchors    # what CI runs
+python3 tools/check_links.py --offline --fail-on all        # what CI runs
 ```
 
-`--fail-on anchors` exits non-zero only for anchors. CI uses it to tolerate missing external PDFs. Broken table-of-contents links still fail the build immediately.
+`--fail-on all` also fails when a linked page, image or PDF is missing. `--fail-on anchors` fails only for heading anchors.
 
 When writing or regenerating a table of contents, make its anchors **lowercase**. Some editor plugins produce anchors such as `#11-Installation-Guide`, which match nothing here. Most of the thirty failures came from these anchors.
 

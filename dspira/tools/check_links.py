@@ -440,11 +440,9 @@ def main():
     ap.add_argument("--baseurl", default="/dspira")
     ap.add_argument("--fail-on", choices=("all", "anchors", "none"),
                     default="all",
-                    help="what makes the exit code non-zero. 'anchors' is for "
-                         "CI: it gates the one class of breakage that is "
-                         "entirely inside this repository's control, without "
-                         "failing every build over a PDF somebody still owes "
-                         "us. Default 'all'.")
+                    help="what makes the exit code non-zero. 'anchors' fails "
+                         "only for heading anchors. Default 'all', which CI "
+                         "uses.")
     args = ap.parse_args()
 
     if not os.path.isdir("_posts"):
