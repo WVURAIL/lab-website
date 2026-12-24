@@ -40,7 +40,7 @@ Merge the lesson branch first, run the failed check of the other one again, and 
 ### See how a page used to look
 
 Open the page, choose **Source on GitHub** at the bottom, then **History**.
-For a lesson page before December 23, 2026, open the [history of the old repository](https://github.com/WVURAIL/dspira/commits/3bd6d342fbb2482df2087af53796071afe6f0561), pick a date, and choose **Browse files**.
+For a lesson page before December 24, 2026, open the [history of the old repository](https://github.com/WVURAIL/dspira/commits/3bd6d342fbb2482df2087af53796071afe6f0561), pick a date, and choose **Browse files**.
 [ARCHIVE_RETIREMENT.md](dspira/docs/ARCHIVE_RETIREMENT.md) lists the histories of the other retired repositories.
 
 ## Someone reports a mistake on an old page

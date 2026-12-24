@@ -1,5 +1,5 @@
 ---
-layout: catpag
+layout: category
 category: Software setup
 lead: Ubuntu, GNU Radio and gr-rail, on a laptop, a flash drive or a Raspberry Pi.
 meta_description: "Set up a computer for DSPIRA radio astronomy. Install Ubuntu, GNU Radio, receiver drivers, and telescope software using the lesson sequence."

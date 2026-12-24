@@ -35,8 +35,7 @@ On the same day, four repositories moved into the older ones, each to a branch c
 - `transient-search` in `gr-transient`
 - `lightwork-memos` in `lightwork`
 
-Each has the full history of the repository's `main`, and all tags moved too.
-The four repositories were then deleted, so links to them, and to the earlier names
+All tags moved too. The four repositories were then deleted, so links to them, and to the earlier names
 `dspira-software` and `radio-research-software`, no longer work.
 
 `dspira-site` held all the lessons of the new site. On December 23, 2026 it was split into the
@@ -49,7 +48,7 @@ The complete history of each retired repository is kept in the repository that t
 over its files, with every branch and pull request. The texts of the pull requests are there
 too, except for `gr-dspira`, `keysight-vna-control` and `lightwork-software`. Ordinary clones
 do not download any of this. Open a link to browse it; the first page shows how to get all of it.
-The lesson branches leave out replaced versions of large files; the history of `dspira-site` has them.
+The history of `dspira-site` also has replaced versions of large files, which the lesson branches left out.
 
 | Retired repository | Its history |
 | --- | --- |
@@ -64,5 +63,25 @@ The lesson branches leave out replaced versions of large files; the history of `
 | `keysight-vna-control` | [in `rf-bench-scripts`](https://github.com/WVURAIL/rf-bench-scripts/tree/fb257cddec526951e236a2b29be4a7e194f2a902) |
 
 These are the refs named `refs/archive/<repository>/2026-12-23`. Do not delete them.
+
+## The steps behind each `new-site` branch
+
+On December 24, 2026, the work on each `new-site` branch became one commit on top of the repository's
+original history. Its message says what is new, what moved and what is somewhere else. The steps until then are kept:
+
+| Repository | Its steps |
+| --- | --- |
+| `dspira` | [ccca5f6](https://github.com/WVURAIL/dspira/commits/ccca5f6c2d90c32f870cd9bef33971e3e5d47843) |
+| `cra` | [7c16a8d](https://github.com/WVURAIL/cra/commits/7c16a8de3b4de4936e6048db104194f5aad00729) |
+| `dspira-lessons` | [d750480](https://github.com/WVURAIL/dspira-lessons/commits/d7504801196802ff6fb48f6dad92c2ec8ff2cfd1) |
+| `gr-radio_astro` | [cdc4507](https://github.com/WVURAIL/gr-radio_astro/commits/cdc4507b3fcb458ff2dacb53b22a3a7a00d68e80) |
+| `os_radio_astro_hw` | [86c5ebd](https://github.com/WVURAIL/os_radio_astro_hw/commits/86c5ebd0f9deb01d4ac3f853398a4891449190b9) |
+| `gr-transient` | [3f70883](https://github.com/WVURAIL/gr-transient/commits/3f70883f68469ef07550b9f86f0100b85c12e10f) |
+| `lightwork` | [9e68310](https://github.com/WVURAIL/lightwork/commits/9e68310f8c947433067992045e5d8c4ac76bcd75) |
+
+These are the refs named `refs/archive/new-site/2026-12-24`. Do not delete them either: pages of this website link to some of their commits.
+
+## The older repositories
+
 The older repositories themselves, `dspira`, `dspira-lessons`, `cra`, `gr-radio_astro`,
 `gr-transient`, `lightwork`, and `os_radio_astro_hw`, are still in use and keep their own histories.
