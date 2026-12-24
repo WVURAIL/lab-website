@@ -4,11 +4,12 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from urllib.error import HTTPError
+from unittest import mock
+from urllib.error import HTTPError, URLError
 from zipfile import ZipFile
 
 from check_links import published_hardware_exists
-from publish_hardware import document_names, publish_hardware
+from publish_hardware import document_names, download, publish_hardware
 from version_downloads import version_downloads
 
 
@@ -72,6 +73,26 @@ class HardwarePublicationTests(unittest.TestCase):
         with self.assertRaises(HTTPError):
             publish_hardware(self.site, self.manifest, self.revision, missing)
         self.assertEqual({p: p.read_bytes() for p in self.site.rglob('*') if p.is_file()}, before)
+
+    def ask(self, *answers):
+        """Download with these answers from the server. Returns the result, the requests and the waits."""
+        with mock.patch('publish_hardware.urlopen', side_effect=answers) as requests, \
+                mock.patch('publish_hardware.time.sleep') as sleep, mock.patch('builtins.print'):
+            try:
+                result = download('https://raw.githubusercontent.com/guide.pdf')
+            except OSError as error:
+                result = error
+        return result, requests.call_count, [call.args[0] for call in sleep.call_args_list]
+
+    def test_a_busy_server_is_asked_again(self):
+        def refusal(code):
+            return HTTPError('https://raw.githubusercontent.com/guide.pdf', code, 'No', {}, None)
+        self.assertEqual(self.ask(refusal(503), URLError('no answer'), BytesIO(self.pdf)), (self.pdf, 3, [5, 10]))
+        self.assertEqual(self.ask(refusal(429), BytesIO(self.pdf)), (self.pdf, 2, [5]))
+        error, requests, waits = self.ask(*[refusal(503)] * 4)
+        self.assertEqual((error.code, requests, waits), (503, 4, [5, 10, 20]))
+        error, requests, waits = self.ask(refusal(404))
+        self.assertEqual((error.code, requests, waits), (404, 1, []))
 
     def test_paths_and_revisions_are_validated(self):
         for name in ('../escape.pdf', '/escape.pdf', r'..\escape.pdf', 'a//b.pdf', 'a/../b.pdf', 'guide.exe'):

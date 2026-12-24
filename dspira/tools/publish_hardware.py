@@ -1,11 +1,14 @@
 """Publish hardware documents from one revision of their source repository."""
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
+from http.client import HTTPException
 from io import BytesIO
 import json
 import os
 from pathlib import Path, PurePosixPath
 import re
+import time
+from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 from zipfile import BadZipFile, ZipFile
@@ -16,11 +19,21 @@ MANIFEST = Path(__file__).resolve().parents[1] / '_data/hardware_publication.jso
 
 
 def download(url):
+    """Return a file. If the server is busy or doesn't answer, ask again after 5, 10 and 20 seconds."""
     headers = {'User-Agent': 'WVU-DSPIRA-publication'}
     if urlsplit(url).netloc == 'api.github.com' and os.environ.get('GITHUB_TOKEN'):
         headers['Authorization'] = 'Bearer ' + os.environ['GITHUB_TOKEN']
-    with urlopen(Request(url, headers=headers), timeout=30) as response:
-        data = response.read(50_000_001)
+    for wait in (5, 10, 20, None):
+        try:
+            with urlopen(Request(url, headers=headers), timeout=30) as response:
+                data = response.read(50_000_001)
+            break
+        except (OSError, HTTPException) as error:
+            refused = isinstance(error, HTTPError) and error.code < 500 and error.code != 429
+            if refused or wait is None:
+                raise
+            print(f'{url}: {error}. Trying again in {wait} seconds.')
+            time.sleep(wait)
     if len(data) > 50_000_000:
         raise ValueError('Hardware document exceeds 50 MB: ' + url)
     return data
