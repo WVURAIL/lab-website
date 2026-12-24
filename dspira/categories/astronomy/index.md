@@ -22,23 +22,23 @@ Each topic provides roughly one to two weeks of lessons for a high school or col
 ### 1. Tools for observational astronomy
 <img alt="Celestial sphere centered on Earth, gridded by right ascension hours and declination degrees, with the celestial equator in red and ecliptic in green" src="{{ '/images/astronomy/equatorial-coordinate-system.png' | relative_url }}" align="left" width="120px"/> - Beginners first learn basic tools for exploring their local sky. They study “electromagnetic radiation”, where “radio” fits, and what observations reveal.
 
-[Go to the basic tools activities]({{ site.baseurl }}/ObserveTools){: .btn .btn-wvu-blue}
+[Go to the basic tools activities]({{ site.baseurl }}/observation-planning-tools/){: .btn .btn-wvu-blue}
 
 ### 2. Measuring the Earth's speed around the Sun
 <img alt="Earth orbiting the Sun, with arrows showing the direction of motion" src="{{ '/images/astronomy/earth-orbit.png' | relative_url }}" align="left" width="150px"/> - Use gravity to predict Earth's speed around the Sun. Then use the Doppler effect to measure radial motion. A horn telescope can test the prediction using the center of the Milky Way as a reference.
 
-[Go to the Earth around the Sun activities]({{ site.baseurl }}/EarthAroundSun){: .btn .btn-wvu-blue}
+[Go to the Earth around the Sun activities]({{ site.baseurl }}/measuring-earths-orbital-speed/){: .btn .btn-wvu-blue}
  
 ### 3. The Milky Way Galaxy 
 <img alt="Artist's view of the Milky Way face-on, showing its central bar and labeled spiral arms" src="{{ '/images/astronomy/milky-way.png' | relative_url }}" align="left" width="150px"/> - The radio horn telescope is best at detecting neutral hydrogen in the Milky Way Galaxy.  These lessons introduce the Milky Way's basic features. Models help students understand our galaxy's rotation.
 
-[Go to Milky Way activities]({{ site.baseurl }}/Astro_MWG){: .btn .btn-wvu-blue}
+[Go to Milky Way activities]({{ site.baseurl }}/milky-way-galaxy/){: .btn .btn-wvu-blue}
  
 ### 4. Determining a velocity curve of the Milky Way Galaxy
 <img alt="Neutral hydrogen velocity plotted against galactic longitude from the Leiden/Dwingeloo and IAR HI surveys, the map the horn data builds toward" src="{{ '/images/astronomy/neutral-hydrogen-map.png' | relative_url }}" align="left" width="170px"/>
 - This final DSPIRA project puts the completed horn telescope to work. Students use it to investigate the Milky Way's rotation.  A rudimentary map of the Milky Way can begin to be constructed from the data from the scope.  This can then lead to discussions for the necessity of Dark Matter to account for the velocities being observed.  
 
-[Go to velocity curve activities]({{ site.baseurl }}/Astronomy_VelocityCurve_Overview){: .btn .btn-wvu-blue}
+[Go to velocity curve activities]({{ site.baseurl }}/milky-way-velocity-curve/){: .btn .btn-wvu-blue}
  
 
 ### 5. Interferometry with horn telescopes
@@ -46,7 +46,7 @@ Each topic provides roughly one to two weeks of lessons for a high school or col
 The horn telescopes presented in the DSPIRA program can be used for interferometry. Simple two-slit diffraction concepts help explain the additive spectrometer's spectra. This connection can be useful in teaching. However, using the horns to do multiplicative interferometry is more complex. This section introduces interferometry theory and methods for interpreting spectra. It also suggests investigations with a two-horn interferometer.
 A link to a LightWork memo that describes the theory and operation of a simple additive interferometer is included.
 
-[Go to interferometry lessons]({{ site.baseurl }}/Interferometry){: .btn .btn-wvu-blue}
+[Go to interferometry lessons]({{ site.baseurl }}/interferometry/){: .btn .btn-wvu-blue}
 
 
 

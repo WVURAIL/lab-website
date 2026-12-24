@@ -7,10 +7,6 @@ _site/
 # Ruby / Bundler
 vendor/
 .bundle/
-# Written by .github/workflows/build.yml, and by hand for a local build against
-# the same gems Pages runs. Never committed: a stale copy would shadow CI's.
-Gemfile.ci
-Gemfile.ci.lock
 
 # OS / editor cruft
 .DS_Store
@@ -27,7 +23,5 @@ node_modules/
 
 # The lesson site, put together by dspira/tools/assemble.py
 /_dspira/
-
-/_retired/
 
 /_lessons/

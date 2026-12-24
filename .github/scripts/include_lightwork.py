@@ -1,11 +1,5 @@
-"""Assemble the lab's /lightwork/ publication from the validated memo build.
-
-The dedicated wvurail.org site keeps the complete set of original names.
-On the university host copy each current file, plus the older names that
-the HTML or PDFs actually reference. Leave the original build unchanged.
-"""
+"""Copy the built LightWork memos to /lightwork/, after checking that each link in their pages and PDFs has a target."""
 import argparse
-import json
 import shutil
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, unquote
@@ -46,47 +40,35 @@ def links(file, name):
                     yield tag[attribute]
 
 
-def assemble(build, manifest, target):
+def assemble(build, target):
     if target.exists():
         raise FileExistsError(target)
-    names = json.loads(manifest.read_text(encoding='utf-8'))
-    older = {n: names['files'][n] for n in names['published_files']}
-    copies = {}
+    files = {}
     for file in sorted(build.rglob('*')):
         if file.is_symlink():
             raise ValueError('Unexpected symbolic link in memo build')
         if file.is_file():
-            copies[relative(file, build)] = file
-    for old, canonical in older.items():
-        if old == canonical or copies[old].read_bytes() != copies[canonical].read_bytes():
-            raise ValueError('Inconsistent memo alias ' + old)
-    keep = set(copies) - set(older)
-    if 'index.html' not in keep:
+            files[relative(file, build)] = file
+    if 'index.html' not in files:
         raise FileNotFoundError('LightWork index missing')
-    required = set()
-    for name in sorted(keep):
-        for href in links(copies[name], name):
+    linked = set()
+    for name, file in files.items():
+        for href in links(file, name):
             dest = local_url(href, name)
             if dest is None:
                 continue
             if dest.endswith('/'):
                 dest += 'index.html'
-            if dest not in copies:
+            if dest not in files:
                 raise ValueError(f'{name} links to missing LightWork file {dest}')
-            required.add(dest)
-    keep.update(required)
-    for name in sorted(keep):
-        out = target / name
-        out.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(copies[name], out)
-    print('Required legacy filenames:', sorted(required & set(older)))
-    print(f'Published {len(keep)} files. Checked {len(required)} distinct targets.')
+            linked.add(dest)
+    shutil.copytree(build, target)
+    print(f'Published {len(files)} files. Checked {len(linked)} distinct targets.')
 
 
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('build', type=Path)
-    cli.add_argument('manifest', type=Path)
     cli.add_argument('target', type=Path)
     args = cli.parse_args()
-    assemble(args.build, args.manifest, args.target)
+    assemble(args.build, args.target)

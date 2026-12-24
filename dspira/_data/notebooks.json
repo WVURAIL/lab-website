@@ -5,7 +5,7 @@
     "url": "/iq/",
     "source": "lesson-examples/iq/iq-quadrature-sampling.ipynb",
     "summary": "Simulate mixing, filtering, and receiver imbalance.",
-    "lesson": "/dsplab-fourier2/",
+    "lesson": "/dsp-lab-radio-astronomy/",
     "lesson_title": "Radio astronomy lab",
     "requirements": "Use Python 3, Jupyter, NumPy, and Matplotlib.",
     "notes": [
@@ -33,7 +33,7 @@
     "url": "/notebooks/velocity-curve/",
     "source": "lesson-examples/velocity-curve/galactic_plane_sine_fit.ipynb",
     "summary": "Fit a sine curve to measured velocities and galactic longitudes.",
-    "lesson": "/Astronomy_VelocityCurve_Overview",
+    "lesson": "/milky-way-velocity-curve/",
     "lesson_title": "Milky Way velocity curve lesson",
     "requirements": "Use Python 3, Jupyter, NumPy, SciPy, and Matplotlib. Download the sample CSV alongside the notebook.",
     "data": "/lesson-examples/velocity-curve/quadrants_ii_iii_velocity_vs_longitude.csv",
@@ -48,7 +48,7 @@
     "url": "/notebooks/gbt-drift/",
     "source": "lesson-examples/gbt-drift/gbt_drift_scan.ipynb",
     "summary": "Read the 2017 observation and its ten preserved plots.",
-    "lesson": "/Observations/",
+    "lesson": "/observing-and-mapping-the-sky/",
     "lesson_title": "Observation and analysis lesson",
     "requirements": "To run the cells, use the original recording with Python, Jupyter, NumPy, Matplotlib and h5py. The download contains the saved plots and analysis code.",
     "notes": [
@@ -62,73 +62,17 @@
     "id": "pulsar-simulation",
     "title": "Pulsar simulation",
     "url": "/notebooks/pulsar-simulation/",
-    "repository": "WVURAIL/gr-transient",
-    "branch": "new-site",
-    "source": "examples/transients/pulsar-simulation.ipynb",
-    "summary": "Generate a pulse, disperse it, and explore a dispersion-measure search.",
+    "repository": "WVURAIL/transient-search",
+    "branch": "main",
+    "source": "notebooks/pulsar-simulation.ipynb",
+    "summary": "Simulate the pulses of a pulsar, spread them out as space does, and find them again.",
     "lesson": "/research-examples/",
     "lesson_title": "Pulsar search",
-    "requirements": "Use Python 3, Jupyter, NumPy, SciPy, and Matplotlib. Allow about 10 GB of memory.",
+    "requirements": "Use Python 3, Jupyter, NumPy, SciPy, and Matplotlib. Allow about 5 GB of memory.",
     "notes": [
-      "Andrew Dyck developed these research examples in 2019. Project setup and documentation were provided by Pranav Sanghavi.",
-      "The full simulation needs about 10 GB of memory. The author's text in it says 12 GB. Its scientific methods and results have not been independently validated."
+      "Andrew Dyck wrote this notebook in 2019. Pranav Sanghavi set up and documented the project.",
+      "This is research code. The search has not been validated."
     ],
-    "group": "Research examples"
-  },
-  {
-    "id": "pulsar-background-comparison",
-    "title": "Pulsar background comparison",
-    "url": "/notebooks/pulsar-background-comparison/",
-    "repository": "WVURAIL/gr-transient",
-    "branch": "new-site",
-    "source": "examples/transients/pulsar-background-comparison.ipynb",
-    "summary": "Compare an alternative background subtraction and correlation method.",
-    "lesson": "/research-examples/",
-    "lesson_title": "Pulsar search",
-    "requirements": "Use Python 3, Jupyter, NumPy, SciPy, and Matplotlib. Allow about 10 GB of memory.",
-    "notes": [
-      "Andrew Dyck developed these research examples in 2019. Project setup and documentation were provided by Pranav Sanghavi.",
-      "The full simulation needs about 10 GB of memory. The author's text in it says 12 GB. Its scientific methods and results have not been independently validated."
-    ],
-    "group": "Research examples"
-  },
-  {
-    "id": "pulsar-search-development",
-    "title": "Pulsar search development",
-    "url": "/notebooks/pulsar-search-development/",
-    "repository": "WVURAIL/gr-transient",
-    "branch": "new-site",
-    "source": "examples/transients/pulsar-search-development.ipynb",
-    "summary": "Read earlier peak-search and averaging experiments.",
-    "lesson": "/research-examples/",
-    "lesson_title": "Pulsar search",
-    "requirements": "Use Python 3, Jupyter, NumPy, SciPy, and Matplotlib. Allow about 10 GB of memory.",
-    "notes": [
-      "Andrew Dyck developed these research examples in 2019. Project setup and documentation were provided by Pranav Sanghavi.",
-      "The full simulation needs about 10 GB of memory. The author's text in it says 12 GB. Its scientific methods and results have not been independently validated."
-    ],
-    "group": "Research examples"
-  },
-  {
-    "id": "bench-development",
-    "title": "Bench data comparison",
-    "url": "/notebooks/bench-development/",
-    "repository": "WVURAIL/gr-transient",
-    "branch": "new-site",
-    "source": "examples/transients/bench/bench-development.ipynb",
-    "summary": "Inspect an older comparison of Python and GNU Radio recordings.",
-    "lesson": "/research-examples/",
-    "lesson_title": "Pulsar search",
-    "requirements": "Use Python 3, Jupyter, NumPy, SciPy, and Matplotlib. Review older APIs and local file paths before running.",
-    "notes": [
-      "Andrew Dyck developed these research examples in 2019. Project setup and documentation were provided by Pranav Sanghavi.",
-      "This bench notebook references unavailable local recordings and older SciPy APIs. It cannot currently run as supplied.",
-      "The preview includes the original saved results. These results have not been reproduced with the missing recordings."
-    ],
-    "plot_descriptions": [
-      "First 10,000 samples from the original Python recording, plotted by sample index.",
-      "Original GNU Radio recording shown in reverse sample order, plotted by sample index."
-    ],
-    "group": "Research examples"
+    "group": "Research example"
   }
 ]

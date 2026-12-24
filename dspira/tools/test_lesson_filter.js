@@ -180,22 +180,22 @@ test('other pages appear when they match, and all of them when nothing does', ()
 // is a search, then addresses that must be among the results. A page that is
 // not a lesson is written with its title.
 const SEARCHES = [
-  ['RTL-SDR', '/SDR', '/Spectrometer_sourceblock_settings'], ['rtl', '/SDR'], ['rtlsdr', '/SDR'],
-  ['airspy', '/SDR', '/Spectrometer_sourceblock_settings'], ['pluto', '/PlutoSDR_installation'], ['limesdr', '/Spectrometer_sourceblock_settings'],
-  ['GNURadio', '/GNURadio_Installation'], ['gnu radio', '/GNURadio_Installation'], ['What is Ubuntu?', '/Ubuntu_Installation'],
-  ['linux cheat sheet', '/CommandLine_and_Git/'], ['raspberry pi', '/RaspberryPi'], ['mac', '/RaspberryPi-OsInstall'],
-  ['chromebook', '/HowFastAreWeMoving', '/MakingWavesFourier', 'Wave explorer'], ['middle school', '/HowFastAreWeMoving', '/ObserveTools'],
-  ['high school', '/EarthAroundSun', '/Astro_MWG'], ['college', '/Astronomy_VelocityCurve_Overview'],
-  ['worksheets', '/HowFastAreWeMoving', 'Teacher downloads'], ['answer key', 'Teacher downloads'], ['powerpoint', 'Teacher downloads'],
-  ['kit', 'Telescope kits'], ['kits', 'Telescope kits'], ['cost', '/Horn_Construction_Information', '/LNA', 'Telescope kits'], ['price', '/LNA'],
-  ['dark matter', '/Astronomy_VelocityCurve_Overview', '/Astronomy_Lecture_Recordings/'], ['rotation curves', '/Astronomy_VelocityCurve_Overview'],
-  ['doppler', '/ObserveTools', '/EarthAroundSun'], ['doppler effect', '/ObserveTools', '/EarthAroundSun'], ['redshift', '/EarthAroundSun'],
-  ['light', '/ObserveTools'], ['21 cm', '/HornOperation_Intro', '/Observations/'], ['21cm', '/HornOperation_Intro'], ['hydrogen line', '/HornOperation_Intro'],
-  ['drift scan', '/Observations/', 'The DSPIRA course'], ['institute', 'The DSPIRA course'], ['notebooks', '/Observations/', 'Notebooks'], ['pulsar', 'Notebooks', 'Pulsar search'],
-  ['memo', 'LightWork memos'], ['soldering', '/DetailedLNAInstructions', '/assemblingcan', '/LNA'], ['cradle assembly', '/cradle-and-stand/'],
-  ['intro video', '/HornTelescope_IntroVideo'], ['stellarium', '/ObserveTools'], ['spreadsheets', '/EarthAroundSun', '/Astro_MWG'],
-  ['fourier transform', '/MakingWavesFourier'], ['interferometer', '/SettingUp2HornInterferometer', '/Interferometry'],
-  ['how do I build a telescope', '/BuildingHornTelescope_Overview'], ['calibrating', '/HornOperation_Calibration'],
+  ['RTL-SDR', '/sdr/', '/spectrometer-source-settings/'], ['rtl', '/sdr/'], ['rtlsdr', '/sdr/'],
+  ['airspy', '/sdr/', '/spectrometer-source-settings/'], ['pluto', '/installing-plutosdr/'], ['limesdr', '/spectrometer-source-settings/'],
+  ['GNURadio', '/installing-gnu-radio/'], ['gnu radio', '/installing-gnu-radio/'], ['What is Ubuntu?', '/installing-ubuntu/'],
+  ['linux cheat sheet', '/command-line-and-git/'], ['raspberry pi', '/raspberry-pi-overview/'], ['mac', '/raspberry-pi-overview/'],
+  ['chromebook', '/how-fast-are-we-moving/', '/making-waves-with-fourier-series/', 'Wave explorer'], ['middle school', '/how-fast-are-we-moving/', '/observation-planning-tools/'],
+  ['high school', '/measuring-earths-orbital-speed/', '/milky-way-galaxy/'], ['college', '/milky-way-velocity-curve/'],
+  ['worksheets', '/how-fast-are-we-moving/', 'Teacher downloads'], ['answer key', 'Teacher downloads'], ['powerpoint', 'Teacher downloads'],
+  ['kit', 'Telescope kits'], ['kits', 'Telescope kits'], ['cost', '/horn-construction-guide/', '/lna/', 'Telescope kits'], ['price', '/lna/'],
+  ['dark matter', '/milky-way-velocity-curve/', '/astronomy-lecture-recordings/'], ['rotation curves', '/milky-way-velocity-curve/'],
+  ['doppler', '/observation-planning-tools/', '/measuring-earths-orbital-speed/'], ['doppler effect', '/observation-planning-tools/', '/measuring-earths-orbital-speed/'], ['redshift', '/measuring-earths-orbital-speed/'],
+  ['light', '/observation-planning-tools/'], ['21 cm', '/what-a-horn-telescope-measures/', '/observing-and-mapping-the-sky/'], ['21cm', '/what-a-horn-telescope-measures/'], ['hydrogen line', '/what-a-horn-telescope-measures/'],
+  ['drift scan', '/observing-and-mapping-the-sky/', 'The DSPIRA course'], ['institute', 'The DSPIRA course'], ['notebooks', '/observing-and-mapping-the-sky/', 'Notebooks'], ['pulsar', 'Notebooks', 'Pulsar search'],
+  ['memo', 'LightWork memos'], ['soldering', '/lna-construction/', '/assembling-the-feed-can/', '/lna/'], ['cradle assembly', '/cradle-and-stand/'],
+  ['intro video', '/horn-telescope-introduction/'], ['stellarium', '/observation-planning-tools/'], ['spreadsheets', '/measuring-earths-orbital-speed/', '/milky-way-galaxy/'],
+  ['fourier transform', '/making-waves-with-fourier-series/'], ['interferometer', '/setting-up-a-two-horn-interferometer/', '/interferometry/'],
+  ['how do I build a telescope', '/building-a-horn-telescope/'], ['calibrating', '/calibrating-the-horn-telescope/'],
 ];
 const built = join(__dirname, '../_site/all/index.html');
 test('everyday searches find their lessons', { skip: !process.env.CI && !existsSync(built) && 'build the site first' }, () => {

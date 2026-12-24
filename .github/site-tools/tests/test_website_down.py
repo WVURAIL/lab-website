@@ -35,7 +35,7 @@ def serve(front_page):
 class WebsiteDownTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        lab = load("lab_links", ".github/scripts/check_links.py")
+        lab = load("lab_links", ".github/scripts/check_outside_links.py")
         lessons = load("lesson_links", "dspira/tools/check_links.py")
         cls.modules = (lab, lessons)
         cls.checkers = (lambda url: lab.check(url)[0].upper(), lambda url: lessons.check_url(url)[0])

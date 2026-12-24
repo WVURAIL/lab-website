@@ -11,6 +11,7 @@ or in a period unless they hold two full sentences. Names that keep their capita
 import glob
 import re
 import sys
+import tempfile
 
 NAMES = 'tools/heading_names.txt'
 SOURCES = ('_posts/*.md', 'categories/*/*.md', 'pages/*', '*/index.md', 'index.html')
@@ -37,15 +38,22 @@ def problems(text, names):
 
 def headings(path):
     """Yield the line number and text of each title and heading in a file."""
-    code = False
+    code = settings = False
     with open(path, encoding='utf-8') as handle:
         for number, line in enumerate(handle, 1):
+            if line.rstrip() == '---' and (number == 1 or settings):
+                settings = number == 1
+                continue
+            if settings:  # a line that starts with # is a comment here
+                found = re.match(r'title:\s*(.+)', line)
+                if found:
+                    yield number, found[1].strip().strip('"\'')
+                continue
             if re.match(r'\s*(```|~~~)', line):
                 code = not code
             if code:
                 continue
             found = re.match(r'#{1,6}\s+(.+)', line) if path.endswith('.md') else None
-            found = found or re.match(r'title:\s*(.+)', line)
             if found:
                 yield number, found[1].strip().strip('"\'')
             for text in re.findall(r'<h[1-6][^>]*>([^<{]+)</h', line):
@@ -61,6 +69,10 @@ def self_test():
     bad = ['Fourier Series', 'A sawtooth wave.', 'Some pointers:', 'Observe The Milky Way']
     assert not [text for text in good if list(problems(text, names))]
     assert not [text for text in bad if not list(problems(text, names))]
+    with tempfile.NamedTemporaryFile('w', suffix='.md', encoding='utf-8') as page:
+        page.write('---\ntitle: "A lesson"\n# A comment.\n---\n## A heading\n```\n# Code.\n```\n---\n### Another\n')
+        page.flush()
+        assert [text for _, text in headings(page.name)] == ['A lesson', 'A heading', 'Another']
     print('Heading rules work.')
 
 

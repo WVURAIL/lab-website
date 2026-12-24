@@ -1,6 +1,7 @@
 ---
 layout: category
 category: Digital signal processing
+redirect_from: /labs/
 lead: Sampling, Fourier transforms and filters, built up in GNU Radio from first principles.
 meta_description: "Learn digital signal processing with DSPIRA lectures and GNU Radio labs. Explore sampling, Fourier analysis, filters, and interferometry."
 ---
@@ -9,7 +10,7 @@ meta_description: "Learn digital signal processing with DSPIRA lectures and GNU 
 
 **A. Introduction to GNU Radio and some basic DSP**
 
-* These are the lessons that appear on the [Build a simple spectrometer]({{ site.baseurl }}/Simple_Spectrometer) page.
+* These are the lessons that appear on the [Build a simple spectrometer]({{ site.baseurl }}/building-a-simple-spectrometer/) page.
 
     - [Lesson 1 (view PDF)]({{ site.baseurl }}/assets/worksheets/simple-spectrometer/01-simple-waveform.pdf) - Introduction to GNU Radio basics.
     - [Lesson 2 (view PDF)]({{ site.baseurl }}/assets/worksheets/simple-spectrometer/02-multiple-sources.pdf) - Learning more GNU Radio tools building a multiple waveform source.

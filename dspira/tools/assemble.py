@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Put the lesson site together from its parts.
 
-This folder holds what the pages share: the look, the menus, the front pages
-and the checks. The teaching material is on the new-site branch of three
-repositories, which _data/parts.json lists. This script copies all of it into
-one folder, and Jekyll builds that folder.
+This folder holds what the pages share: the menus, the front pages and the
+checks. WVU's stylesheet and icon are at the top of this repository, because
+the lab's own pages use them too. The teaching material is on the new-site
+branch of three repositories, which _data/parts.json lists. This script copies
+all of it into one folder, and Jekyll builds that folder.
 
     python3 dspira/tools/assemble.py
     python3 dspira/tools/assemble.py --lessons ../dspira-lessons
@@ -26,6 +27,7 @@ FRAME = Path(__file__).resolve().parents[1]
 REPOSITORY = FRAME.parent
 RECORD = '.assembled.json'   # the files this script wrote, kept in the output folder
 SOURCES = '_data/sources.json'
+STYLE = 'assets/wvu-design-system/', 'favicon-wvu.ico'   # at the top of this repository, for the lab's pages and the lessons
 
 
 def git(*args, cwd=None, tries=1, advice=''):
@@ -46,6 +48,10 @@ def listed(folder):
 
 def frame_files(folder=FRAME):
     return {name: folder / name for name in listed(folder)}
+
+
+def style_files(folder=REPOSITORY):
+    return {name: folder / name for name in listed(folder) if name.startswith(STYLE)}
 
 
 def part_files(folder):
@@ -161,8 +167,9 @@ def main():
     parser.add_argument('--offline', action='store_true', help='use the branches from the last run')
     args = parser.parse_args()
 
-    groups = [('the shared files', frame_files())]
-    address = {'the shared files': f"https://github.com/{frame['repository']}/blob/{frame['branch']}/{frame['folder']}/"}
+    groups = [('the shared files', frame_files()), ('the style files', style_files())]
+    home = f"https://github.com/{frame['repository']}/blob/{frame['branch']}/"
+    address = {'the shared files': f"{home}{frame['folder']}/", 'the style files': home}
     for part in parts:
         own = getattr(args, part['name'].replace('-', '_'))
         folder = own_copy(own.resolve(), part) if own else download(part, REPOSITORY / '.dependencies/parts', args.offline)
@@ -172,7 +179,7 @@ def main():
         revision = git('rev-parse', '--short', 'HEAD', cwd=folder).strip()
         print(f"{name}: {len(groups[-1][1])} files from {'your folder ' + str(folder) if own else 'commit ' + revision}")
     files, owner = combine(groups)
-    print(f'Shared files: {len(groups[0][1])}')
+    print(f'Shared files: {len(groups[0][1]) + len(groups[1][1])}')
     copied, removed = write(args.out.resolve(), files, {path: address[owner[path]] + path for path in files})
     print(f'{args.out}: {len(files)} files, {copied} copied and {removed} removed this time.')
 

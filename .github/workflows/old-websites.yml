@@ -4,7 +4,7 @@
 # the person who last changed the schedule. The email names the site.
 # If they are all offline at once, check the wvurail.org domain first.
 #
-# Delete this file when the old sites retire. See .github/CUTOVER.md.
+# Delete this file when the old sites retire. See .github/OLD-WEBSITES.md.
 name: Old websites
 
 on:
@@ -45,9 +45,6 @@ jobs:
           - site: wvurail.org/lightwork
             repository: lightwork
             text: Lightwork Memo Series
-          - site: wvurail.org/gr-transient
-            repository: gr-transient
-            text: A Radio Transient Detector Pipeline using GNU Radio
     steps:
       - name: Open the front page
         env:

@@ -3,8 +3,8 @@
 Check that the links on this site still work.
 
     bundle exec jekyll build
-    python3 .github/scripts/check_links.py            # reads _site
-    python3 .github/scripts/check_links.py --offline  # looks in _site, fetches nothing
+    python3 .github/scripts/check_outside_links.py            # reads _site
+    python3 .github/scripts/check_outside_links.py --offline  # looks in _site, fetches nothing
 
 Run it against a full Jekyll build. Internal links are checked by looking for
 the file in _site, so a partial build reports its own missing pages as broken
@@ -22,9 +22,7 @@ every page until someone clicked it. The Reber Telescope link returned 404
 because the observatory's own URL contains a typo. The GRCon18 slides returned
 404 after a change of capitalisation.
 
-The lessons repository has its own, larger version of this script. The two
-sites are separate repositories with separate builds, so the script is copied
-instead of shared through a package.
+The lessons have their own, larger script, dspira/tools/check_links.py.
 
 RESULTS
 
@@ -41,9 +39,9 @@ internal link passes if its file is in _site.
 
 SIBLING SITES
 
-The lab build adds /dspira/ and /lightwork/ from other repositories after
-Jekyll runs. The weekly Links job builds only the lab, so it checks those
-paths (SIBLING_PREFIXES) on the deployed server. They are fetched over HTTP
+The Build workflow adds /dspira/ and /lightwork/ after Jekyll runs. The
+weekly Links job builds only the lab's own pages, so it checks those paths
+(SIBLING_PREFIXES) on the live website. They are fetched over HTTP
 from this site's url, read from _config.yml, so a domain change needs no edit
 here. With --offline they are listed as "sibling site, not checked" and never
 failed on.
@@ -84,8 +82,7 @@ BOT_CODES = {401, 403, 405, 406, 418, 429, 503, 999}
 SIBLING_PREFIXES = ("/dspira/", "/lightwork/")
 
 # The site's own url is read from this file, so a domain change needs no edit
-# here. check_lesson_count.py hard-codes its domain and is listed in
-# .github/CUTOVER.md for that reason.
+# here. check_lesson_count.py has the address in its text.
 CONFIG_YML = "_config.yml"
 
 

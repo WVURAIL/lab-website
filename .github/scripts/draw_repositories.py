@@ -15,13 +15,14 @@ from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch
 
 # Section, then: repository, linked from outside, old version (two lines), where the new
 # version came from (rows of the same section), new version (its name on the website, then
-# one or two lines)
+# one or two lines). A repository with one version has no sources: its box is drawn on the left
+# like a new version, and the words on the right have no box.
 ROWS = [
     ('GNU RADIO', [
-        ('gr-radio_astro', True, ('The shared library', 'Since 2017'), ('gr-radio_astro', 'gr-transient'),
-         ('Telescope software', "gr-rail: Glen's programs, DSPIRA's", 'and the pulsar search')),
-        ('gr-transient', False, ('The pulsar search', '2019'), ('gr-transient',),
-         ('Pulsar search', 'Notebooks with', 'simulated signals')),
+        ('gr-radio_astro', True, ('The shared library', 'Since 2017'), ('gr-radio_astro', 'transient-search'),
+         ('Telescope software', "gr-radio_astro: Glen's programs, DSPIRA's", 'and the pulsar search')),
+        ('transient-search', False, ('Pulsar search', 'Since 2019'), (),
+         ('One version, on the branch main', 'A notebook with simulated', 'signals, notes and results')),
     ]),
     ('DSPIRA', [
         ('dspira', True, ('The summer course', 'Since 2017'), ('dspira', 'dspira-lessons'),
@@ -86,7 +87,7 @@ box(NX, 78, W - PAD - NX, 88, BLUE)
 text((NX + W - PAD) / 2, 107, 'NEW: new-site', 15, 'white', True, 'center')
 text((NX + W - PAD) / 2, 139, 'Gets the improvements', 11.4, 'white', ha='center')
 box(PAD + 1, 183, 24, 20, '#FAFBFC', FRAME, r=5, lw=1.4)
-text(PAD + 38, 193, 'One repository, with both versions as branches', 11)
+text(PAD + 38, 193, 'One repository', 11)
 arrow(PAD, 221, PAD + 27, 221)
 text(PAD + 38, 221, 'Where the new content came from', 11)
 dot(PAD + 13, 249)
@@ -97,7 +98,7 @@ for section, rows in ROWS:
     text(PAD, y + 25, section, 12.2, MID, True)
     y += HEAD
     middle = {}
-    for i, (name, linked, old, _, new) in enumerate(rows):
+    for i, (name, linked, old, sources, new) in enumerate(rows):
         own = '.github.io' in name   # the two lab websites are repositories of their own
         row = y + i * (ROW + GAP)
         if not own:
@@ -105,14 +106,18 @@ for section, rows in ROWS:
             text(OX + 2, row + 25, name, 13.4, MID, True)
         top = row + 48 if not own else row + 24
         middle[name] = top + 47
-        box(OX, top, OW, 94, GREY, z=3)
-        text(OX + 18, top + 32, old[0], 13, INK, True)
+        box(OX, top, OW, 94, GREY if sources else 'white', 'none' if sources else BLUE, lw=2, z=3)
+        text(OX + 18, top + 32, old[0], 13 if sources else 15, INK if sources else BLUE, True)
         text(OX + 18, top + 64, old[1], 11)
         if linked:
             dot(OX + OW - 12, row + 25) if not own else dot(OX + OW - 18, top + 20)
-        box(NX, row + 16, NW, ROW - 32, 'white', BLUE, lw=2, z=3)
+        if not sources:
+            text(NX + 20, row + 44, new[0], 11.4, INK, True)
+        else:
+            box(NX, row + 16, NW, ROW - 32, 'white', BLUE, lw=2, z=3)
         shift = 13 if len(new) == 2 else 0
-        text(NX + 20, row + 44 + shift, new[0], 15, BLUE, True)
+        if sources:
+            text(NX + 20, row + 44 + shift, new[0], 15, BLUE, True)
         for n, line in enumerate(new[1:]):
             text(NX + 20, row + 78 + 26 * n + shift, line, 11)
     order = [row[0] for row in rows]

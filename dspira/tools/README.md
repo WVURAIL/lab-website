@@ -1,314 +1,134 @@
 # Tools
 
-Run these commands in `_dspira`, the folder that [`assemble.py`](assemble.py) writes. [Preview the site](../README.md#preview-the-site) shows how to make it.
-A script or page that you change must be changed in its original place, not in `_dspira`.
+These scripts put the lesson site together, add its downloads, and check the result.
+The [DSPIRA site workflow](../../.github/workflows/dspira.yml) runs all the checks on every pull request, so you need them on your own computer only to find or repair a mistake.
+
+Run the commands in `_dspira`, the folder that [`assemble.py`](assemble.py) writes. [Preview the site](../README.md#preview-the-site) shows how to make it.
+Change a script or page in its original place, not in `_dspira`.
 
 Some commands need Python packages. Make a place for them once, and activate it in each new terminal:
 
 ```sh
 python3 -m venv ~/dspira-tools
 . ~/dspira-tools/bin/activate
+python3 -m pip install -r tools/check-requirements.txt -r tools/notebook-requirements.txt
 ```
 
 On Ubuntu, run `sudo apt install python3-venv` first.
 
-## Notebook publication
-
-`_data/notebooks.json` lists every published teaching and research notebook.
-Pages use the `notebook` layout, then `publish_assets.py` adds their rendered content and downloads after Jekyll builds.
-Install the renderer before running publication:
+## Build the whole site
 
 ```sh
-python3 -m pip install -r tools/notebook-requirements.txt
 bundle exec jekyll build
 python3 tools/publish_assets.py --site _site
-python3 tools/test_publish_notebooks.py
-python3 tools/check_notebook_pages.py --site _site
 ```
 
-Teaching sources live in `lesson-examples/`. Edit their `.ipynb` files, retaining plot descriptions in output metadata under `dspira_alt`.
-Research sources stay on the `new-site` branch of `WVURAIL/gr-transient`; each build reads all four from one resolved commit.
-The site is rebuilt every day, so a research update appears within a day.
-Notebook publication never executes code. It shows saved outputs when available and labels examples without saved outputs.
-It extracts static plots from older Matplotlib widgets and removes executable notebook HTML.
-The built-page check verifies displayed code, matching downloads, plot descriptions, and section links.
-Generated downloads, plot images, and source checksums live under `_site/assets/notebooks/`.
-Use `--notebook-revision <full-commit-sha>` to reproduce a specific research snapshot.
+The second command adds the hardware documents and the notebook pages. Run it again after each build.
+It takes both from the newest commit on GitHub. To use another commit, add `--hardware-revision` or `--notebook-revision` with its full SHA.
 
-The I/Q source was recovered from its published HTML, with its 13 original plots.
-The GBT notebook includes ten restored plots from its 2017 export. Its missing HDF5 data still prevents rerunning the observation.
-Both original webpage addresses remain available. Notebook pages use the site's normal layout and the download is the complete source notebook.
+## The checks
 
-## Assembly instructions
+| Check | What it finds | When it fails |
+| --- | --- | --- |
+| `check_lessons.py` | A lesson with a wrong file name or topic, with a number or address that is taken, or with a setting that is there twice | Correct the top of the lesson, or its file name |
+| `check_headings.py` | A title or heading that is not in sentence case, or ends in a period or colon | Correct it. Add a real name to `dspira/tools/heading_names.txt` |
+| `check_math.py` | A displayed equation that would appear inside the line | Put a blank line above the opening `$$` and below the closing one |
+| `check_links.py --offline --fail-on all` | A link to a page, heading, image or PDF that is not there | Correct the link. See [Links](#links) |
+| `check_videos.py --site _site` | A video without a title or link, or one that is on a page twice | Use the shared [video include](../CONTRIBUTING.md#videos-and-printable-materials) |
+| `check_teaching_documents.py --site _site --style` | A Word or PowerPoint file without its PDF, or one that does not follow the template | Correct the document or its list. See [the rules](../CONTRIBUTING.md#worksheets-guides-and-slides) |
+| `check_notebook_pages.py --site _site` | A notebook page that differs from its notebook | Run `publish_assets.py` again |
+| `export_assembly_guides.py --check` | A construction page that differs from its Word guide | Export it again. See [Construction guides](#construction-guides) |
+| `check_layout.py --site _site` | A page that scrolls sideways on some screen | See [Layout and contrast](#layout-and-contrast) |
+| `check_contrast.py --site _site` | Text that is hard to read on its background | Use another color on that page |
+| `check_forum.rb _site` | A forum page without its links | Correct `_data/forum.yml`. Run this one with `ruby` |
 
-The horn, cradle, and stand webpages include text and original illustrations exported from their teaching Word documents.
-They are on the `new-site` branch of dspira-lessons. Edit the `.docx` guides in `assets/lessons/horn-construction/` and export their matching PDFs.
-Then run this from the top of this repository, naming your copy of that branch:
+Run each Python check with `python3 tools/` in front of its name. The checks with `--site` read the built site.
+The files `test_*.py` and `test_*.js` test the scripts themselves. Run `python3 tools/NAME.py` or `node --test tools/NAME.js` after you change a script.
+
+## Links
+
+```sh
+python3 tools/check_links.py              # all links, a few minutes
+python3 tools/check_links.py --offline    # only links within the site
+```
+
+The report is in `link-report.md`. It has three groups:
+
+- **Broken:** the page or video is gone. Replace the link.
+- **Needs a human:** the script cannot tell. Google Drive and Mediasite answer "OK" for deleted files, and some websites refuse scripts. Open these links yourself.
+- **OK:** nothing to do.
+
+A link to a heading uses its text in lowercase, with hyphens for spaces and without punctuation: `#16-exercises` for "1.6. Exercises".
+
+## Layout and contrast
+
+Both checks open the pages in a browser. Install it once. They need the internet for the fonts:
+
+```sh
+python3 -m pip install playwright
+python3 -m playwright install chromium
+```
+
+`check_layout.py` tests every page at eight widths, and the front page at every 10 pixels from 320 to 1440. `--fine` does that for every page.
+The report names the widest element and the width where it is worst. Often it is one long word, a wide equation in a line of text, or a new entry in the menu.
+`settling:` means that a page was too wide for a moment while it loaded. That is not a failure.
+
+`check_contrast.py` uses the WCAG AA limits: 4.5 to 1, or 3 to 1 for large text. Teachers show these pages on projectors, where weak contrast is hard to read.
+It does not test text on pictures.
+
+## Notebooks
+
+`_data/notebooks.json` lists the notebooks that are pages of the site.
+
+- Each teaching notebook is in `lesson-examples/` in the repository of its lesson: `dspira`, `cra` or `dspira-lessons`. Change the `.ipynb` file there. Its small page is in `pages/` in the same repository.
+- The pulsar notebook is on the branch `main` of [transient-search](https://github.com/WVURAIL/transient-search). Its small page is in `dspira/pages/` here.
+
+The script shows the outputs that are saved in the notebook. It never runs the code.
+Describe each plot for people who cannot see it, in the metadata of its output, under `dspira_alt`. Without this, the page has only a general description.
+
+## Run the velocity curve notebook in the browser
+
+[This lesson](https://rail.wvu.edu/dspira/notebooks/velocity-curve/) has a button **Run in browser**. It opens the notebook in JupyterLite, which needs no installation.
+The first run gets Python packages from cdn.jsdelivr.net, pypi.org and files.pythonhosted.org. A school network may have to allow these addresses.
+
+To build it, use a new Python 3.12 environment on 64-bit Linux:
+
+```sh
+bundle exec jekyll build --config _config.yml,tools/velocity-lab.yml
+python3 tools/publish_assets.py --site _site
+python -m pip install --only-binary=:all: --require-hashes -r tools/velocity-lab-requirements.txt
+python tools/build_velocity_lab.py --site _site
+```
+
+After an update of its packages, test it in a new browser profile:
+
+1. Open the lesson, choose **Run in browser**, and run all cells. The amplitude is about −74.077 km/s.
+2. In the CSV file, change 32.3 to 30.3 in the row for 160°. Save it and run all cells again. The amplitude is now about −74.376 km/s.
+3. Reload the page. Your change is still there.
+
+The packages in the browser are not the ones in the requirements file, so the build alone does not test them.
+Update the licenses in `velocity-lab-notices/` if they changed.
+
+## Construction guides
+
+The pages for the horn, cradle and stand get their text and pictures from Word files in `assets/lessons/horn-construction/`, in `dspira-lessons`.
+After you change a Word file, export its PDF. Then run this at the top of this repository, with the name of your copy of that branch:
 
 ```sh
 python3 dspira/tools/export_assembly_guides.py --root ../dspira-lessons
-python3 dspira/tools/export_assembly_guides.py --root ../dspira-lessons --check
 ```
 
-Commit the documents, `_includes/assembly/`, and `images/horn-construction/assembly/` together on that branch.
-The check on that branch rejects outdated exports.
-The exporter preserves measurements, tables, step order, image descriptions, and image bytes.
-It changes paper-page references to webpage directions. Update its image names when adding or removing illustrations.
-Review the resulting webpages and PDFs before publishing.
+Commit the documents, `_includes/assembly/` and `images/horn-construction/assembly/` together. Look at the pages before you publish them.
+If you add or remove a picture, also change the list of picture names in the script.
+The can lesson explains the same steps in more detail. Change it too when a size changes.
 
-The can lesson adds detailed demonstrations to the printable horn and can guide.
-Keep those explanations consistent when changing the guide's probe or can dimensions.
+## Hardware documents
 
-## Hardware document publication
+The amplifier documents come from the `new-site` branch of [os_radio_astro_hw](https://github.com/WVURAIL/os_radio_astro_hw/tree/new-site). Change them there.
+To add one, put its path in `dspira/_data/hardware_publication.json`. Its address is then `/assets/hardware/` and that path.
+To show a Word file and its PDF in the teaching catalog, also add them to `dspira/_data/hardware_documents.json`.
+If a document is missing or damaged, the build stops and the last good website stays online.
 
-`publish_assets.py` also publishes the hardware documents listed in `_data/hardware_publication.json`.
-Each build copies their original bytes from one commit of the `new-site` branch of `WVURAIL/os_radio_astro_hw`.
-Files appear under `_site/assets/hardware/`; `source.json` records the source commit and each file's SHA256 checksum.
-PDF and Word links receive content versions, so revised documents get fresh browser URLs.
-Missing files or invalid document formats fail the build, leaving the last successful website online.
+## The sky-mapping scripts
 
-Edit amplifier guides there. Add new publication paths to `dspira/_data/hardware_publication.json`.
-Use `/assets/hardware/<source-path>` with Jekyll's `relative_url` filter when linking a published document.
-Register PDF and Word pairs in `dspira/_data/hardware_documents.json` to include them in the teacher catalog.
-
-The site is rebuilt every day, so a hardware change appears within a day.
-Run the Publish Pages workflow by hand to publish it sooner.
-
-For a local build:
-
-```sh
-bundle exec jekyll build
-python3 tools/test_publish_hardware.py
-python3 tools/publish_assets.py --site _site
-```
-
-Add `--hardware-revision <full-commit-sha>` to reproduce a particular hardware revision.
-Serve the completed `_site` directory under `/dspira/` to preview its generated downloads.
-Rerun the publication step after rebuilding Jekyll.
-
-## Example scripts
-
-CI runs the tests of [sky-mapping](https://github.com/WVURAIL/dspira/blob/new-site/lesson-examples/sky-mapping/README.md#tests) and [signal-sources](https://github.com/WVURAIL/dspira/blob/new-site/lesson-examples/signal-sources/README.md#trace-the-sample-numbers) on Ubuntu 24.04.
-Their guides list the commands.
-
-## check_links.py
-
-Finds broken links in the lessons.
-
-```bash
-python3 tools/check_links.py              # everything, a few minutes
-python3 tools/check_links.py --offline    # skip the internet, about a second
-```
-
-It uses only the Python 3 standard
-library. Results go to `link-report.md`, which is gitignored.
-
-Full URLs pointing to this site's `/dspira/` pages are checked locally instead of fetched. The script defines its own host name. Change it there if the site's address ever changes.
-
-The offline half checks links between lesson pages, heading anchors, and
-whether referenced images and PDFs exist. Most real breakage shows up there, so
-run it before any push that touches links.
-
-### Heading anchors
-
-Lab tables of contents use page anchors. Renaming a section can break those links even when the page loads and its build succeeds. Thirty
-of them were dead this way.
-
-The checker resolves anchors such as `[1.6. Exercises](#16-exercises)` and `{{ site.baseurl }}/dsplab-sdr/#21-introduction`.
-GitHub Pages generates lowercase IDs with punctuation removed and `-1`/`-2` suffixes for duplicates. These rules come from kramdown-parser-gfm. `test_check_links.py` verifies them against output from the actual gems.
-
-```bash
-python3 tools/test_check_links.py                          # fixtures + canaries
-python3 tools/check_links.py --offline --fail-on all        # what CI runs
-```
-
-`--fail-on all` also fails when a linked page, image or PDF is missing. `--fail-on anchors` fails only for heading anchors.
-
-When writing or regenerating a table of contents, make its anchors **lowercase**. Some editor plugins produce anchors such as `#11-Installation-Guide`, which match nothing here. Most of the thirty failures came from these anchors.
-
-Findings are split three ways:
-
-- **Broken**: confirmed dead, worth fixing. This includes deleted YouTube videos and playlists, which are looked up by ID.
-- **Needs a human**: could not be settled automatically. Google Drive, Google Docs, and Mediasite may return "200 OK" for deleted or private content. Other sites reject automated requests.
-  These are listed separately.
-- **OK**: responded normally.
-
-Hosts that always land in the middle bucket:
-
-- `physicsopenlab.org` answers every automated request with 403 regardless of
-  user agent. The pages are fine in a browser.
-- `home.ifa.hawaii.edu` serves an expired certificate, so the check cannot
-  verify it. Readers get a browser warning, and the `/labs/` page notes this
-  next to the link.
-- `indico.phys.vt.edu` and `wiki.analog.com` refuse HEAD, with 400 and 500
-  respectively. The checker retries HEAD errors with GET, so these links pass. They are listed here as examples of hosts that reject HEAD requests.
-
-A link in the middle bucket is not evidence of a problem. If internet access fails entirely, the checker reports it and switches to offline mode instead of marking every external link broken.
-
-## check_layout.py
-
-Finds pages that scroll sideways.
-
-```bash
-bundle exec jekyll build                    # it reads _site
-python3 tools/check_layout.py               # about 15 seconds
-python3 tools/check_layout.py --fine        # every page at every width, slower
-python3 tools/check_layout.py --self-test   # break a page, check this notices
-```
-
-It needs a browser, the only dependency in `tools/` outside the standard
-library:
-
-```bash
-pip install playwright && playwright install chromium
-```
-
-Internet access is required for fonts from use.typekit.net. Design System CSS
-is served locally. Both this check and `check_contrast.py` need the fonts loaded
-to measure the rendered page correctly.
-
-Horizontal overflow shows no error on a desktop. On a phone, scrolling down
-moves the whole page sideways, and readers rarely report it.
-
-Two cases were found by this check:
-
-- A lesson title containing `spectrometer_w_cal.grc`. Headings can reach 3.1rem. One unbreakable 25-character word can exceed a 320px phone's width.
-  The page overflowed by 54px, and had since 2020.
-- A sixth entry in an earlier version of the menu. It overflowed by up to 38px, only between **721 and 756px**, just above the mobile-menu breakpoint. Run this check after you change `dspira/_data/nav.yml`.
-
-The second case is why the sweep is continuous. A check that tests only 375,
-768 and 1280px would miss a bug between 721 and 756px.
-
-Every page is checked at eight common widths. The front page also tests the shared header and footer every 10px from 320 to
-1440. `--fine` does that to every page.
-
-Loading each page once and resizing is eight times faster than reloading. `--self-test` verifies this shortcut using clean and deliberately broken pages. The clean page must pass, and the broken page must fail. CI runs it before the
-real check, the same way `test_check_links.py` runs before the link check.
-
-**What counts as overflow.** Some elements scroll their own content, such as equations, wide tables, and code blocks. They can be wider than their containers without moving the page, so the checker does not flag them. It looks for unclipped boxes extending beyond the page's right edge, and reports the deepest offending element, its worst viewport width, and the overflow distance.
-
-An earlier version flagged any element wider than its own box. It blamed two correctly scrolling equations and missed the actual cause. `--self-test` includes scrolling content beside a genuine 40px overflow and checks that the report names the real problem.
-
-**Pages keep changing after they load.** MathJax paints a rough preview and
-replaces it with the real equations a few hundred milliseconds later. Measuring during that interval made results depend on CDN response time, and the same commit passed and failed. Once loading finished, the page fit every tested width.
-
-The checker watches apparent overflow for up to two seconds to see whether it resolves. Resolved overflow is reported as `settling:` without failing the build, since visitors on slow connections may still see it.
-Only overflow that remains after the page has finished loading fails the build.
-
-A stable measurement alone is not enough, because preview content can stay
-still briefly before the equations replace it. `--self-test` covers this case.
-
-**Pages that navigate themselves.** Both browser checks measure every page on one
-shared browser page, which is much faster than a reload per width. Automatic navigation breaks that approach. Examples include meta-refresh redirects and page loads whose navigation continues after a timeout. The next `goto` fails with "interrupted by another navigation", and the browser page stays unusable, so later checks fail too.
-One such failure once caused thirty-nine failures in CI, each blamed on a
-page that was fine.
-
-The checker has two guards. It detects meta-refresh stubs from their files and reports them as skipped, since they have no layout to measure. After any failed load the page is parked at `about:blank`, or
-replaced if it will not park. Forcing every first load to fail verified retry recovery on all 79 pages. `--self-test` includes a redirect stub before other pages, reproducing the original failure.
-
-To accept an overflow on one page, add the page to `ALLOW` at the top of the
-script, with the reason. There are none now.
-
-It only looks for horizontal overflow. It cannot assess appearance or detect overlapping text, poor contrast, or distorted images.
-
-## check_lessons.py
-
-Checks the file name, topic, number and address of every lesson. Jekyll reports none of these mistakes: the lesson just does not appear, or it replaces another one.
-
-```bash
-python3 tools/check_lessons.py               # a fraction of a second
-python3 tools/check_lessons.py --self-test   # check the rules themselves
-```
-
-## check_headings.py
-
-Checks that titles and headings use sentence case and have no closing period or colon.
-
-```bash
-python3 tools/check_headings.py               # a fraction of a second
-python3 tools/check_headings.py --self-test   # check the rules themselves
-```
-
-If it flags a real name, add the name to `dspira/tools/heading_names.txt`.
-
-## check_math.py
-
-Checks that displayed equations render as displayed equations.
-
-```bash
-python3 tools/check_math.py               # about a tenth of a second
-python3 tools/check_math.py --self-test   # break it on purpose
-```
-
-Standard library only, like the link checker.
-
-kramdown treats
-
-```markdown
-$$
-f(x) = |x|
-$$
-```
-
-as a displayed equation only when the opening `$$` starts a block, which needs a
-blank line above it. Without a blank line after the introduction, kramdown treats those three lines as part of the paragraph. The equation renders **inline** at body size instead of centered on its own line.
-
-There is no warning: the build passes and MathJax renders the equation. Inline math does not wrap and can cause overflow. At 320px, `/dsplab-fourier1/` overflowed by 211px. Its triangle-wave definition immediately followed "The triangular wave is defined as:".
-Three equations had this problem. Only one caused overflow, so layout checks alone missed the other two.
-
-It also flags a fence with prose immediately *below* it. A paragraph after a
-closing fence parses correctly, but every affected equation had this spacing
-pattern, so the checker flags it too.
-
-The checker ignores `$$` inside code fences. It also ignores deliberate inline math such as `$$x(t)$$`. Only
-a `$$` alone on its line is a fence. Both cases are in `--self-test` to keep
-false alarms out.
-
-## check_contrast.py
-
-Checks that every piece of text meets WCAG AA contrast.
-
-```bash
-bundle exec jekyll build
-python3 tools/check_contrast.py               # about 13 seconds
-python3 tools/check_contrast.py --self-test   # break it on purpose
-```
-
-It uses the same browser as `check_layout.py`, so in CI it adds no install.
-
-Contrast cannot be read off the stylesheet. It depends on the colours actually displayed together, and ancestor backgrounds and translucent layers can change the result of a text-colour rule. The check measures
-the rendered result at 390px and 1280px. WCAG 2.1 AA requires 4.5:1 for body text and 3:1 for large text (24px, or 18.66px bold).
-
-Teachers project these lessons in classrooms. Marginal contrast on a laptop can become unreadable on a projector.
-
-**Only elements with their own text are measured.** An earlier version measured every element with a text-node child, including containers inheriting colours used only by their descendants. It reported 81 of 82 pages
-broken, all wrongly. `--self-test` covers that mistake.
-
-The first correct run found five failing colour pairs in two exported Jupyter notebooks, all from the default Pygments palette. Notebook pages use the site's shared typography and accessible code colours in `css/lessons.scss`.
-
-The site colours come from the Design System. New failures are more likely to involve utility classes on unsuitable backgrounds, such as `text-wvu-gold` on white. Fix these in the page, not in `css/lessons.scss`.
-
-It does not cover text over images, focus indicators, or anything needing a
-pointer or keyboard.
-
-## Older I/Q asset addresses
-
-The old `images/iq/` figures and `css/iq-notebook.css` remain available for existing links.
-The current `/iq/` page is generated from `lesson-examples/iq/iq-quadrature-sampling.ipynb` through notebook publication.
-Update that source instead of editing a separate HTML export.
-
-## Preserve moved download addresses
-
-`publish_assets.py` rebuilds old file addresses from `_data/legacy_assets.json` after Jekyll runs.
-It copies local lesson assets and verifies pinned downloads from active repositories.
-It rejects missing sources, conflicting destinations, unsafe paths, and checksum mismatches.
-Run `python3 tools/test_publish_assets.py`, then `python3 tools/publish_assets.py --site _site`.
-See [the asset guide](../assets/README.md) before moving an existing download.
-
-## Embedded lesson videos
-
-`check_videos.py --site _site` checks the built YouTube players, accessible titles, YouTube links, timestamps, and video anchors.
-It also catches duplicate players and unintended autoplay.
-Lesson authors use `_includes/youtube.html`; embeds work without the site's JavaScript.
-The descriptive caption links to the original video or playlist.
-The player uses YouTube's privacy-enhanced domain and loads lazily.
+The workflow also tests the scripts in `lesson-examples/sky-mapping/`. Their [guide](https://github.com/WVURAIL/dspira/blob/new-site/lesson-examples/sky-mapping/README.md#tests) has the commands.

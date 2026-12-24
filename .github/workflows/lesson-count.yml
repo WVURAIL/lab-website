@@ -2,9 +2,9 @@
 #
 # The lesson count is written once, as materials.lesson_count in
 # _data/education.yml, and every mention on the site renders from it. It
-# describes a different repository (rail.wvu.edu/dspira), which counts its own
-# posts, so the number changes whenever a lesson is published there. Nothing
-# links the two, so the copy here can go out of date without any error.
+# describes rail.wvu.edu/dspira, which counts its own lessons, so the number
+# changes whenever a lesson is published there. Nothing links the two, so the
+# copy here can go out of date without any error.
 #
 # The job does not fail when the lessons site is unreachable (see the note in
 # the script). It fails only when the two sites disagree.

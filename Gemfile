@@ -8,6 +8,7 @@ gem "kramdown-parser-gfm", "~> 1.1"
 group :jekyll_plugins do
   gem "jekyll-feed", "~> 0.18"
   gem "jekyll-sitemap", "~> 1.4"
+  gem "jekyll-redirect-from", "~> 0.16"
 end
 
 # Windows and JRuby need a timezone database.

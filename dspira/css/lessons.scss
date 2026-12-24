@@ -47,8 +47,8 @@
    text still wraps between words; a link gets `anywhere` because a 580px URL
    has no natural break at all and would push the whole page sideways.
    Underlines need nothing here: the DS reboot underlines every link. */
-/* A lesson title can be a filename with no spaces in it (spectrometer_w_cal.grc,
-   gr_radio_astro_Installation_Ubuntu20), and the Design System sets a page-head
+/* A lesson title can be a filename with no spaces in it (spectrometer_w_cal.grc),
+   and the Design System sets a page-head
    h1 large enough that one such token is wider than a 320px phone. Without this
    rule the whole page slides sideways; four lesson pages overflowed by up to
    172px. break-word only
@@ -207,7 +207,7 @@ h1, h2, h3, h4, h5, h6 { overflow-wrap: break-word; }
 
 /* 06. Form controls in content --------------------------------------------- */
 
-/* The contributor guide (/newpost/) has a raw <textarea cols="80"> and an
+/* The contributor guide (/contribute/) has a raw <textarea cols="80"> and an
    <input> with no .form-control on them. A textarea keeps its `cols` width
    and will not shrink on its own, which pushed that page 294px off the side
    of a phone. */

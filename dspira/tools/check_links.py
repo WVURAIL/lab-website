@@ -29,7 +29,7 @@ Anchors are checked in both directions:
   - in-page   [1.6. Exercises](#16-exercises)  - the tables of contents at the
               head of the labs are made of these, and they break without
               warning when a heading is renamed or a section renumbered
-  - cross-page {{ site.baseurl }}/dsplab-sdr/#21-introduction
+  - cross-page {{ site.baseurl }}/dsp-lab-software-defined-radio/#21-introduction
 
 `tools/test_check_links.py` pins the anchor rules against output from the real
 kramdown gems and breaks things on purpose to check that this checker notices.
@@ -59,17 +59,15 @@ UNVERIFIABLE = (
 def source_files():
     # Everything Jekyll publishes as a page. A directory missing from this list
     # is not reported as a gap by anything (it goes unchecked), so a new
-    # top-level directory of pages needs a line here. forum/ and the
-    # categories/*/index.html redirect stubs were invisible until 2026.
+    # top-level directory of pages needs a line here.
     #
     # Root documentation and tools/ are excluded from the site build.
     # The combined-site checker covers generated lesson-example README pages.
     out = []
     for pat in ("_posts/*.md", "_posts/*.markdown", "pages/*.md",
                 "pages/*.html", "*.md", "index.html",
-                "categories/*.html", "categories/*/index.md",
-                "categories/*/index.html", "forum/*.md",
-                "tags/*.md", "all/index.html",
+                "categories/*/index.md", "forum/*.md",
+                "all/index.html",
                 "_includes/*.html", "_layouts/*.html"):
         out += glob.glob(pat)
     # glob joins with the host's separator, so on Windows these come back
@@ -422,8 +420,8 @@ def ask(url):
 
 
 # Files the site build publishes or generates: the hardware guides (publish_hardware.py), the notebooks
-# (publish_notebooks.py) and the JupyterLite workspace (build_velocity_lab.py). They are found in a built
-# site when one is here; without one they cannot be checked, which is not the same as missing.
+# (publish_notebooks.py) and the JupyterLite workspace (build_velocity_lab.py). They can be checked once
+# the built site has their folder; without it they are not made yet, which is not the same as missing.
 PUBLISHED_PREFIXES = ("assets/hardware/", "assets/notebooks/", "jupyterlite/")
 
 
@@ -431,6 +429,10 @@ def published_hardware_exists(path, built_site="_site"):
     return (path.startswith(PUBLISHED_PREFIXES)
             and ".." not in path.split("/")
             and os.path.isfile(os.path.join(built_site, path)))
+
+
+def not_made_yet(path, built_site="_site"):
+    return any(path.startswith(p) and not os.path.isdir(os.path.join(built_site, p)) for p in PUBLISHED_PREFIXES)
 
 
 def main():
@@ -530,7 +532,7 @@ def main():
                 # the .scss is in the repo.
                 scss_twin = path.endswith(".css") and os.path.exists(path[:-4] + ".scss")
                 if not os.path.exists(path) and not scss_twin and not published_hardware_exists(path):
-                    if path.startswith(PUBLISHED_PREFIXES) and not os.path.isdir("_site"):
+                    if not_made_yet(path):
                         unbuilt.append((u, f, line, "published by the site build; build the site to check it"))
                     else:
                         assets.append((u, f, line, "file not found"))
