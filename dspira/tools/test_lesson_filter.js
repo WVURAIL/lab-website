@@ -191,7 +191,7 @@ const SEARCHES = [
   ['dark matter', '/Astronomy_VelocityCurve_Overview', '/Astronomy_Lecture_Recordings/'], ['rotation curves', '/Astronomy_VelocityCurve_Overview'],
   ['doppler', '/ObserveTools', '/EarthAroundSun'], ['doppler effect', '/ObserveTools', '/EarthAroundSun'], ['redshift', '/EarthAroundSun'],
   ['light', '/ObserveTools'], ['21 cm', '/HornOperation_Intro', '/Observations/'], ['21cm', '/HornOperation_Intro'], ['hydrogen line', '/HornOperation_Intro'],
-  ['drift scan', '/Observations/', 'The DSPIRA summer course'], ['institute', 'The DSPIRA summer course'], ['notebooks', '/Observations/', 'Notebooks'], ['pulsar', 'Notebooks'],
+  ['drift scan', '/Observations/', 'The DSPIRA course'], ['institute', 'The DSPIRA course'], ['notebooks', '/Observations/', 'Notebooks'], ['pulsar', 'Notebooks', 'Pulsar search'],
   ['memo', 'LightWork memos'], ['soldering', '/DetailedLNAInstructions', '/assemblingcan', '/LNA'], ['cradle assembly', '/cradle-and-stand/'],
   ['intro video', '/HornTelescope_IntroVideo'], ['stellarium', '/ObserveTools'], ['spreadsheets', '/EarthAroundSun', '/Astro_MWG'],
   ['fourier transform', '/MakingWavesFourier'], ['interferometer', '/SettingUp2HornInterferometer', '/Interferometry'],
@@ -216,4 +216,24 @@ test('everyday searches find their lessons', { skip: !process.env.CI && !existsS
     if (lessons.length === f.cards.filter(c => !c.hidden).length) missing.push(`"${words}" finds every lesson`);
   }
   assert.deepEqual(missing, []);
+});
+
+test('a link to a closed list opens the list that it names', () => {
+  const lists = { 'earth-motion': { tagName: 'DETAILS', open: false }, 'fourier-series': { tagName: 'DETAILS', open: false },
+    answers: { tagName: 'H2' } };
+  const events = {};
+  const window = { location: { href: 'https://example.test/dspira/', hash: '#earth-motion' },
+    addEventListener(type, fn) { events[type] = fn; } };
+  const document = { querySelector: () => null, querySelectorAll: () => [], getElementById: name => lists[name] || null };
+  vm.runInNewContext(readFileSync(join(__dirname, '../assets/js/lessons.js'), 'utf8'), { window, document, URL, setTimeout, clearTimeout });
+  assert.ok(lists['earth-motion'].open);
+  assert.ok(!lists['fourier-series'].open);
+  window.location.hash = '#fourier-series';
+  events.hashchange();
+  assert.ok(lists['fourier-series'].open);
+  window.location.hash = '#answers';
+  events.hashchange();
+  assert.equal(lists.answers.open, undefined);
+  window.location.hash = '#not-there';
+  events.hashchange();
 });

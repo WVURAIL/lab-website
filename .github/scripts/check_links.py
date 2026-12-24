@@ -31,8 +31,9 @@ RESULTS
   BROKEN     Confirmed dead. Fails the run.
   CHECK      Could not be settled. Google Drive, Docs, YouTube and Mediasite
              return 200 for deleted or private items, and some hosts refuse
-             scripts. Sibling-site paths go here with --offline. Reported,
-             never failed on.
+             scripts. A website whose front page fails too is down as a
+             whole, which says nothing about one link. Sibling-site paths go
+             here with --offline. Reported, never failed on.
   OK         Answered normally.
 
 External links and sibling-site paths are sorted into these three. An
@@ -52,6 +53,7 @@ A status code alone cannot tell a working page from a soft 404.
 
 import argparse
 import collections
+import functools
 import os
 import re
 import sys
@@ -60,6 +62,8 @@ import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
+# Links to these have to work, even if the whole website is down.
+OUR_SITES = {"rail.wvu.edu", "wvurail.org", "www.wvurail.org"}
 TIMEOUT = 25
 WORKERS = 8
 UA = ("Mozilla/5.0 (compatible; wvurail-link-check/1.0; "
@@ -117,7 +121,35 @@ def site_url(path=CONFIG_YML):
     return m.group(1).rstrip("/")
 
 
+def website_is_down(url):
+    """True if the front page of this website fails too. One link then proves nothing: the whole site is down."""
+    parts = urllib.parse.urlsplit(url)
+    if parts.hostname in OUR_SITES:       # our own sites have to work, so their links always count
+        return False
+    return front_page_fails(f"{parts.scheme}://{parts.netloc}/")
+
+
+@functools.lru_cache(maxsize=None)
+def front_page_fails(front_page):
+    try:
+        request = urllib.request.Request(front_page, headers={"User-Agent": UA})
+        urllib.request.urlopen(request, timeout=TIMEOUT).close()
+    except urllib.error.HTTPError as e:
+        return e.code in (404, 410) or 500 <= e.code < 600
+    except Exception:                                 # noqa: BLE001
+        return True
+    return False
+
+
 def check(url):
+    """Return ("ok", "check" or "broken", detail)."""
+    verdict, detail = ask(url)
+    if verdict == "broken" and website_is_down(url):
+        return ("check", f"{detail}, the whole website is down")
+    return (verdict, detail)
+
+
+def ask(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA}, method="HEAD")
     try:
         with urllib.request.urlopen(req, timeout=TIMEOUT) as r:

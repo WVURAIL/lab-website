@@ -14,27 +14,28 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch
 
 # Section, then: repository, linked from outside, old version (two lines), where the new
-# version came from (rows of the same section), new version (two or three lines)
+# version came from (rows of the same section), new version (its name on the website, then
+# one or two lines)
 ROWS = [
     ('GNU RADIO', [
         ('gr-radio_astro', True, ('The shared library', 'Since 2017'), ('gr-radio_astro', 'gr-transient'),
-         ('gr-rail', "Glen's programs, DSPIRA's", 'and the pulsar search')),
+         ('Telescope software', "gr-rail: Glen's programs, DSPIRA's", 'and the pulsar search')),
         ('gr-transient', False, ('The pulsar search', '2019'), ('gr-transient',),
-         ('Pulsar notebooks', 'Finding pulsars and', 'fast radio bursts')),
+         ('Pulsar search', 'Notebooks with', 'simulated signals')),
     ]),
     ('DSPIRA', [
         ('dspira', True, ('The summer course', 'Since 2017'), ('dspira', 'dspira-lessons'),
-         ('The course', 'Seven labs, lectures', 'and slides')),
+         ('Course', 'Seven labs, lectures', 'and slides')),
         ('dspira-lessons', True, ('Everything combined', 'Since 2020'), ('dspira-lessons',),
-         ('Telescope lessons', 'Build, set up and use', 'a horn telescope')),
+         ('Build a telescope', 'Lessons to build, set up', 'and use a horn telescope')),
         ('cra', True, ('The classroom', 'Since 2018'), ('dspira-lessons', 'cra'),
-         ('The classroom', 'Activities, worksheets', 'and teacher notes')),
+         ('For teachers', 'Activities, worksheets', 'and teacher notes')),
         ('os_radio_astro_hw', True, ('The amplifier', '2017'), ('os_radio_astro_hw',),
-         ('The amplifier', 'Its designs, with', 'guides to the parts')),
+         ('Amplifier', 'Its design files', 'and parts guide')),
     ]),
     ('LIGHTWORK', [
         ('lightwork', True, ("Glen's memos", 'wvurail.org/lightwork'), ('lightwork',),
-         ("Glen's memos", 'rail.wvu.edu/lightwork')),
+         ('LightWork memos', 'rail.wvu.edu/lightwork')),
     ]),
     ('THE LAB, IN TWO SEPARATE REPOSITORIES', [
         ('wvurail.github.io', True, ('wvurail.github.io', 'wvurail.org'), ('wvurail.github.io',),

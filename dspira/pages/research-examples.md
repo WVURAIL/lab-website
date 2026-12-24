@@ -1,17 +1,20 @@
 ---
 layout: page
-title: Radio transient simulation notebooks and data
+title: Pulsar search
 permalink: /research-examples/
-eyebrow: Research examples
-lead: Explore pulsar simulations, reference samples, and transient-detection designs.
-meta_description: "Download radio transient research notebooks, binary reference data, and detection diagrams. Read compatibility notes and limitations before using the examples."
+lead: For students and researchers who want to see how a search for pulsars works. The signals are simulated, so you need no telescope.
+meta_description: "See how a search for pulsars works, in notebooks from 2019 with simulated signals. Read the notes and limitations, and download the reference data and diagrams."
 ---
 
-These exploratory examples support advanced work on pulsars and radio transients.
-Andrew Dyck developed them in 2019, with project setup and documentation by Pranav Sanghavi.
+A pulsar sends out regular radio pulses. On the way to us, dispersion delays the lower frequencies, and the search has to undo that delay.
+This is research code from 2019, and the search has not been validated. Andrew Dyck developed it, with project setup and documentation by Pranav Sanghavi.
+
+You can read the notebooks here. To run one of the three pulsar notebooks, you need about 10 GB of memory.
+New to signal processing? Take the [course]({{ '/course/' | relative_url }}) first.
+
 The notebooks are in [gr-transient](https://github.com/WVURAIL/gr-transient/tree/new-site), with the project's notes and records. The GNU Radio flowgraphs are in [gr-rail](https://github.com/WVURAIL/gr-radio_astro/tree/new-site/examples/transient).
 
-[Original notebooks, pulse-detection code and observing records](https://github.com/WVURAIL/gr-transient/tree/new-site/reference/experiments) include a guide to the source revisions. Start with the classroom examples below for current instructions.
+[Original notebooks, pulse-detection code and observing records](https://github.com/WVURAIL/gr-transient/tree/new-site/reference/experiments) include a guide to the source revisions.
 
 ## Read a notebook
 
@@ -27,7 +30,6 @@ The [notebook catalog]({{ '/notebooks/' | relative_url }}) also includes the cla
 Use Python 3, Jupyter, NumPy, SciPy, and Matplotlib.
 Generated outputs use a local folder. The three pulsar notebooks have no saved outputs.
 The bench comparison retains its original results but requires unavailable recordings.
-Full simulations can require substantial memory. Their algorithms and scientific results have not been validated by this move.
 
 ## Reference datasets
 
@@ -49,4 +51,4 @@ Read the [format and provenance notes](https://github.com/WVURAIL/gr-transient/t
 
 The flowgraph uses blocks from gr-rail and reads the pulse and noise samples. [Install gr-rail]({{ '/install-software/' | relative_url }}), then open the flowgraph in the `examples/transient` folder of your copy, where the samples are.
 The diagram shows the 2019 version. The [flowgraph guide](https://github.com/WVURAIL/gr-radio_astro/tree/new-site/examples/transient) lists the other flowgraphs and the changes.
-For classroom telescope work, start with the [DSPIRA software guide]({{ '/software/' | relative_url }}).
+For classroom telescope work, start with the [telescope software]({{ '/software/' | relative_url }}).

@@ -19,4 +19,4 @@ Discuss sampling, aliasing, Fourier transforms, filters, windows, and spectromet
    <a class="btn btn-wvu-blue" href="{{ url }}">Open the {{ room.category }} discussions on GitHub</a>
 </p>
 
-[Back to the DSPIRA forum]({{ '/forum/' | relative_url }})
+[Back to Help]({{ '/forum/' | relative_url }})

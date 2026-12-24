@@ -19,4 +19,4 @@ Discuss GNU Radio installation, lesson flowgraphs, and gr-rail's blocks and prog
    <a class="btn btn-wvu-blue" href="{{ url }}">Open the {{ room.category }} discussions on GitHub</a>
 </p>
 
-[Back to the DSPIRA forum]({{ '/forum/' | relative_url }})
+[Back to Help]({{ '/forum/' | relative_url }})

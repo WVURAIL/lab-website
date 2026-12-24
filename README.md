@@ -9,7 +9,7 @@ The source of <https://rail.wvu.edu>: the lab's own pages, and the parts that th
 | Take over the lab's websites | [MAINTAINING.md](MAINTAINING.md) |
 | Add a person, a publication or a photo | [How the site is organized](#how-the-site-is-organized) |
 | Change a DSPIRA lesson, or the menus around the lessons | [dspira/README.md](dspira/README.md) |
-| Find out what the lab's other repositories are for | [REPOSITORIES.md](.github/REPOSITORIES.md) |
+| Find out what each repository is for and how they fit together | [REPOSITORIES.md](.github/REPOSITORIES.md) |
 
 The site is built with [Jekyll](https://jekyllrb.com/) and hosted on GitHub Pages.
 The build removes styles that no page uses, and makes the redirects and downloads that keep old addresses working.
@@ -264,9 +264,3 @@ control that cannot work. The font stylesheet also uses an inline load handler;
   not jump as photographs load. The cohort pages take them from front matter
   (`cover_w`, `cover_h` and so on). Nothing renders wider than ~1600 px; keep
   uploads at or below that.
-
-## Build and publication
-
-Use Ruby 3.4 and the committed `Gemfile.lock` for local previews and CI.
-Run `bundle install`, then `bundle exec jekyll serve`.
-Pull requests run the full website checks. Publishing from `main` deploys the same validated artifact.

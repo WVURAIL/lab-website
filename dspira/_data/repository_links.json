@@ -46,8 +46,8 @@
   },
   {
     "old": "https://github.com/WVURAIL/cra",
-    "new": "https://rail.wvu.edu/dspira/",
-    "behavior": "Earlier classroom materials now have a teaching guide"
+    "new": "https://github.com/WVURAIL/cra/tree/new-site",
+    "behavior": "Updated files, on another branch; the original files stay on the main branch"
   },
   {
     "old": "https://github.com/WVURAIL/gr-radio_astro/blob/main/examples/DSPIRA/interferometer_simpleSpectrometer_Lime_adding.grc",

@@ -1,10 +1,9 @@
 ---
 layout: page
-title: DSPIRA forum
+title: Help
 permalink: /forum/
-lead: >-
-  The forum uses GitHub Discussions. Anyone can read the threads, and anyone with a free GitHub account can post.
-meta_description: "DSPIRA forum: ask questions and share radio astronomy projects on GitHub Discussions. Find the community room and related DSPIRA lessons."
+lead: Email the lab, or ask in the forum on GitHub Discussions.
+meta_description: "Get help with DSPIRA. Email the lab, or ask questions and share radio astronomy projects in the forum on GitHub Discussions."
 ---
 {%- comment -%}
 The rooms come from _data/forum.yml. Nothing forum-like may be served from the
@@ -15,8 +14,11 @@ GitHub say so in their text and open in the same tab.
 {%- endcomment -%}
 {%- assign discussions = "https://github.com/" | append: site.data.forum.repo | append: "/discussions" %}
 
-Pick the room closest to your question, or browse everything from the button at
-the end. You can also browse the [earlier conversations](#earlier-conversations).
+Email [rail@wvu.edu](mailto:rail@wvu.edu) if you do not use GitHub. Name your lesson, your equipment and your software versions.
+Anyone can read the forum. To post, you need a free GitHub account.
+
+Pick the room closest to your question, or browse everything from the button below
+the rooms. You can also browse the [earlier conversations](#earlier-conversations).
 
 ## The rooms
 
@@ -36,7 +38,7 @@ the end. You can also browse the [earlier conversations](#earlier-conversations)
 {%- endfor %}
 </ul>
 
-<p class="mb-0">
+<p class="mb-5">
    <a class="btn btn-wvu-blue" href="{{ discussions }}">Open the DSPIRA forum on GitHub</a>
 </p>
 

@@ -58,7 +58,7 @@ A new lesson goes to one of three places:
 and follow the [contributor guide](https://github.com/WVURAIL/rail.wvu.github.io/blob/main/dspira/CONTRIBUTING.md).
 This Markdown template includes the metadata and headings needed for a website lesson.
 
-Replace the template prompts. Choose one existing module and an unused order value. Ask a maintainer if either choice is unclear.
+Replace the template prompts. Choose one existing topic and an unused order value. Ask a maintainer if either choice is unclear.
 Add activity-specific equipment and preparation to the template. Include timing and tested setup details only when confirmed.
 Save the file as `YYYY-MM-DD-short-name.md` in `_posts/`. Choose a stable lesson address before publication.
 Keep worksheets and editable originals together in `assets/worksheets/<lesson-slug>/`.
