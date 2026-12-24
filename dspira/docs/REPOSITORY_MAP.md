@@ -9,8 +9,8 @@ The `main` branches of the seven older repositories stay for people who still us
 `gr-radio_astro` on `new-site` (gr-rail) replaces dspira-software and lightwork-software. `gr-transient` on `new-site` replaces radio-research-software, which was later called transient-search.
 gr-rail, dspira-hardware, transient-search and lightwork-memos were repositories of their own until December 23, 2026. Links to those addresses no longer work.
 The lesson site was one repository, dspira-site, until the same day. Each of its files went to one of the three lesson branches or to the `dspira` folder.
-The branches keep the history of their own files. The complete history of dspira-site is in dspira: see [ARCHIVE_RETIREMENT.md](ARCHIVE_RETIREMENT.md).
-Pages and data files here link to old commits in gr-radio_astro, gr-transient and os_radio_astro_hw. Keep all branches there and the `archive/` and `pinned-` tags, which hold most of those commits.
+Each `new-site` branch is the original history of its repository and one commit with the new version. [ARCHIVE_RETIREMENT.md](ARCHIVE_RETIREMENT.md) has the steps behind that commit, and the complete history of dspira-site.
+Pages and data files here link to old commits in gr-radio_astro, gr-transient and os_radio_astro_hw. Keep all branches there, the `archive/` and `pinned-` tags, and the refs under `refs/archive/`. They hold most of those commits.
 Two of them in gr-radio_astro, 9de98c9 and cdbda4f, are held only by its pull requests 51 to 53.
 GitHub reads the settings for Dependabot, scheduled checks and manual runs from the default branch, `main`, which we keep as it is. Update the actions and packages of those branches by hand. The three lesson branches have none: their checks run from rail.wvu.github.io, which Dependabot updates.
 GNU Radio blocks and telescope programs have one maintained home in gr-rail.
