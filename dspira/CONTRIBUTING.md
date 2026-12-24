@@ -55,6 +55,13 @@ system images need a separate download location, linked from the lesson page.
 The checks build the whole site with your change. After the merge, the page is online within a day.
 [Preview the site](README.md#preview-the-site) on your own computer when reviewing changes.
 
+## Add a worksheet to an activity
+
+1. In [cra](https://github.com/WVURAIL/cra/tree/new-site), put the Word file and its PDF in `assets/worksheets/<activity>/`, next to the ones already there.
+2. On the activity's page in `_posts/`, add a link to the PDF.
+3. Add both files to the activity's list in `_data/teaching_documents/classroom.json`. The downloads for teachers come from this list.
+4. Open a pull request into `new-site`. Its check names a file or a list entry that is missing.
+
 ## Videos and printable materials
 
 Embed lesson videos with the shared include. Give each video a descriptive title and its original YouTube URL.

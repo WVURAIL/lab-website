@@ -42,6 +42,12 @@ Open the page, choose **Source on GitHub** at the bottom, then **History**.
 For a lesson page before December 23, 2026, open the [history of the old repository](https://github.com/WVURAIL/dspira/commits/3bd6d342fbb2482df2087af53796071afe6f0561), pick a date, and choose **Browse files**.
 [ARCHIVE_RETIREMENT.md](dspira/docs/ARCHIVE_RETIREMENT.md) lists the histories of the other retired repositories.
 
+## Someone reports a mistake on an old page
+
+1. Find the same page on rail.wvu.edu. [old-addresses.csv](.github/old-addresses.csv) gives the new address for each old one. If the mistake is there too, correct it on `new-site`.
+2. Change the old page only if it stops people from working: a link that does not open, a missing download, or a step that fails. Edit it on `main`, and keep its address and its file names.
+3. Reply with the address of the new page.
+
 ## When a check fails
 
 | Workflow | Runs | What a failure means |
@@ -49,7 +55,7 @@ For a lesson page before December 23, 2026, open the [history of the old reposit
 | Publish Pages | Daily, and after every change here | The site did not update. Open the run; the failed step names the file |
 | Build, DSPIRA site | On pull requests | The change would break a page. Fix it before merging |
 | Check, on a lesson branch | On pull requests and every change there | The change breaks a rule for lesson pages. It can still go online with the next daily run, so fix it or revert it |
-| Links | Sundays | A link stopped working. Replace it, or run the workflow again later if the other website is only down for a while |
+| Links | Sundays | A link stopped working. Replace it. If a whole website is down, the report lists its links and the run does not fail |
 | Lesson count and modules | Mondays | Someone added or removed a lesson. Update `materials.lesson_count` in `_data/education.yml` |
 | Old websites | Daily | One of the wvurail.org sites is offline. The message shows the command that publishes it again |
 

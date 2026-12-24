@@ -51,10 +51,11 @@ These have the new version on `new-site`:
 | You have | Put it in |
 | --- | --- |
 | A classroom activity or a worksheet | [`cra`](https://github.com/WVURAIL/cra/tree/new-site) |
-| A lesson on building or using a telescope | [`dspira-lessons`](https://github.com/WVURAIL/dspira-lessons/tree/new-site) |
-| A signal processing lab, a lecture, or an analysis script for a lesson | [`dspira`](https://github.com/WVURAIL/dspira/tree/new-site) |
+| A lesson, plan or drawing for building or using a telescope | [`dspira-lessons`](https://github.com/WVURAIL/dspira-lessons/tree/new-site) |
+| A signal processing lab or a lecture | [`dspira`](https://github.com/WVURAIL/dspira/tree/new-site) |
+| A script or notebook that belongs to a lesson | The repository of that lesson |
 | A GNU Radio block, flowgraph or program | [`gr-radio_astro`](https://github.com/WVURAIL/gr-radio_astro/tree/new-site). The package there is called gr-rail |
-| A board, horn or other design | [`os_radio_astro_hw`](https://github.com/WVURAIL/os_radio_astro_hw/tree/new-site) |
+| A design for an amplifier or another circuit board | [`os_radio_astro_hw`](https://github.com/WVURAIL/os_radio_astro_hw/tree/new-site) |
 | A notebook for finding pulsars or fast radio bursts | [`gr-transient`](https://github.com/WVURAIL/gr-transient/tree/new-site) |
 | A LightWork memo | [`lightwork`](https://github.com/WVURAIL/lightwork/tree/new-site), and its `main` until July 2028 |
 
