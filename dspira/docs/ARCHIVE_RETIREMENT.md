@@ -39,6 +39,10 @@ Each has the full history of the repository's `main`, and all tags moved too.
 The four repositories were then deleted, so links to them, and to the earlier names
 `dspira-software` and `radio-research-software`, no longer work.
 
+`dspira-site` held all the lessons of the new site. On December 23, 2026 it was split into the
+`new-site` branches of `dspira`, `cra` and `dspira-lessons`, and then deleted. What the lesson
+pages share is in the folder `dspira` of this repository.
+
 ## Complete histories
 
 The complete history of each retired repository is kept in the repository that took
