@@ -70,6 +70,8 @@ For a lesson page before December 23, 2026, open the [history of the old reposit
 
 Dependabot opens pull requests when a package or a GitHub action has a new version. Small updates merge by themselves; larger ones wait for you.
 It cannot update the `new-site` branches of `lightwork`, `gr-radio_astro`, `os_radio_astro_hw` and `gr-transient`. Check those once a year.
+It cannot update the npm package in `.github/site-tools` either, because GitHub refuses its changes there.
+A failed run called `npm_and_yarn in /.github/site-tools` means that a new version is out. Install it with `npm install --prefix .github/site-tools --save-dev --save-exact purgecss@latest` and open a pull request.
 To update a Ruby package of the lessons yourself, run `bundle update NAME` in the `dspira` folder, not in `_dspira`.
 
 ## Take over from someone
@@ -77,6 +79,7 @@ To update a Ruby package of the lessons yourself, run `bundle update NAME` in th
 1. **Make the emails reach you.** GitHub sends the failures of a scheduled workflow to the person who last changed its schedule.
    Change the minute in the `cron:` line of [pages.yml](.github/workflows/pages.yml), [links.yml](.github/workflows/links.yml), [lesson-count.yml](.github/workflows/lesson-count.yml) and [old-websites.yml](.github/workflows/old-websites.yml), and commit from your own account.
    Then turn on email for failed workflows in your GitHub notification settings.
+   To hear about new lessons, corrections and questions, open `rail.wvu.github.io`, `dspira`, `cra`, `dspira-lessons`, `gr-radio_astro` and `lightwork` on GitHub and choose **Watch**, then **All Activity**.
 2. **Check who owns the organization.** Its [People page](https://github.com/orgs/WVURAIL/people) lists the owners. Keep at least two who work at the university.
 3. **Find out who can get into each account** in the table below, and make sure that two people can. If you don't know who holds one, ask Kevin Bandura.
 
@@ -87,9 +90,11 @@ To update a Ruby package of the lessons yourself, run `bundle update NAME` in th
 | rail@wvu.edu | The only email address on the websites |
 | YouTube, DSPIRA channel | The lesson videos |
 | Google Drive | The USB and Raspberry Pi images, and other files that lessons link to |
-| Adobe Fonts | The fonts on every page (web project `yys7vri`) |
+| WVU Mediasite | 24 recorded lectures that the course links to |
 | PyPI, project `rfisher` | New versions of RFIsher |
 | Zenodo | Archives each GitHub release of the lab's repositories and gives it a DOI |
+
+The fonts come from the Adobe Fonts project of the WVU Design System (`yys7vri`), so the lab needs no account for them. If they stop loading, copy the current address from the [Design System](https://designsystem.wvu.edu/).
 
 ## Dates and routine
 

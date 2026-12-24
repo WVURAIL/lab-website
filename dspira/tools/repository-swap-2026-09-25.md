@@ -1,5 +1,9 @@
 # DSPIRA repository move, September 25, 2026
 
+This record describes the arrangement of September 2026, which has changed since.
+The discussions are now at [WVURAIL/dspira-lessons](https://github.com/WVURAIL/dspira-lessons/discussions), numbers 1 to 9, and the links in the table below no longer open.
+[REPOSITORIES.md](../../.github/REPOSITORIES.md) says what each repository holds today.
+
 The active project keeps the `WVURAIL/dspira` name and the original lesson repository's 30 stars.
 Its main branch preserves both projects' Git histories.
 The current website files and lesson addresses remain the same.

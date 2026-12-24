@@ -24,7 +24,7 @@ You may wish to read the following intro to the Ubuntu environment. [**What is U
 
 **Get the software**
 
-* [**Installation on a bootable flash drive**]({{ site.baseurl }}/Install_Ubuntu_spectrometer_onFlashdrive). This is DSPIRA's preferred way to obtain the software needed for the horn telescope.  A 32 GB flash drive lets users run the software on Windows-based computers without dedicating a PC to it. The bootable flash drive holds all required software: Ubuntu, *GNU Radio*, and the spectrometer program under its older name, *spectrometer_w_cal.grc*.
+* [**Installation on a bootable flash drive**]({{ site.baseurl }}/Install_Ubuntu_spectrometer_onFlashdrive). This needs no installation on the computer itself.  A 32 GB flash drive lets users run the software on Windows-based computers without dedicating a PC to it. The bootable flash drive holds all required software: Ubuntu, *GNU Radio*, and the spectrometer program under its older name, *spectrometer_w_cal.grc*.
 
 * [**Installation of Ubuntu and SDR software on a Windows-based computer**]({{ site.baseurl }}/BuildingHorn_SoftwareInfo). Covers installing Ubuntu, *GNU Radio*, and *gr-rail*, with *calibrated-spectrometer.grc*.  **Apple computers:** DSPIRA has not successfully run GNU Radio on Apple computers. We therefore provide no Apple support material here.
 
