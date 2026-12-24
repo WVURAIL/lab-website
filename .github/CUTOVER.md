@@ -29,18 +29,10 @@ see [Retiring wvurail.org](#retiring-wvurailorg).
 
 ## Current publishing ownership
 
-| Repository | Role |
-| --- | --- |
-| `rail.wvu.github.io` | Lab site. Its Build workflow also builds DSPIRA into `/dspira/` and LightWork into `/lightwork/`. Its `dspira` folder has what the lesson pages share |
-| `dspira`, branch `new-site` | The DSPIRA course: labs, lectures, lesson notebooks, observation-processing scripts, and retained historical files |
-| `cra`, branch `new-site` | DSPIRA classroom activities, worksheets, teacher notes, and templates |
-| `dspira-lessons`, branch `new-site` | DSPIRA lessons on building, setting up, and using a horn telescope |
-| `gr-radio_astro`, branch `new-site` | gr-rail, the lab's GNU Radio package: its blocks, DSPIRA's telescope programs, Glen Langston's observing programs and the flowgraphs of `gr-transient`. It replaced `dspira-software` and `lightwork-software` in December 2026 |
-| `os_radio_astro_hw`, branch `new-site` | Maintained amplifier designs and assembly references imported by DSPIRA |
-| `gr-transient`, branch `new-site` | Notebooks, notes and records for finding pulsars and fast radio bursts; notebooks imported by DSPIRA. Called `radio-research-software` until December 2026 |
-| `lightwork`, branch `new-site` | Current LightWork memos, built at `/lightwork/` |
+This repository publishes everything at rail.wvu.edu. Its Build workflow also builds DSPIRA into `/dspira/` and LightWork into `/lightwork/`, from the `new-site` branches of the older repositories.
+[REPOSITORIES.md](REPOSITORIES.md) says what each repository holds.
 
-The `main` branches of these seven older repositories hold the original files. In
+The `main` branches of the older repositories hold the original files. In
 `dspira`, `cra`, `dspira-lessons`, `gr-transient` and `lightwork` they are also the
 original sites on wvurail.org.
 

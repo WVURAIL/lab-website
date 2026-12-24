@@ -59,7 +59,7 @@
   preparation: "Start with the introductory lab before the later signal-processing exercises."
   next_module: Astronomy
   blurb: >-
-    Six labs build a GNU Radio spectrometer one block at a time. Topics include sampling, Fourier analysis, filters, and correlation. Correlation turns two horns into an interferometer.
+    Labs 1 to 5 of the course start with simple signals and end with a spectrometer in GNU Radio. They cover sampling, Fourier analysis and filters. Another lesson explains correlation, which turns two horns into an interferometer.
   alt: A spectrum with the 21 cm neutral hydrogen line standing above the noise.
 
 - category: Astronomy

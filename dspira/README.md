@@ -5,11 +5,13 @@ The teaching material is on the `new-site` branch of each of the three DSPIRA re
 
 | Section | Where to edit it | What is there |
 | --- | --- | --- |
-| Course | [dspira](https://github.com/WVURAIL/dspira/tree/new-site) | The seven labs, the lectures and slides, notebooks and analysis scripts, and the program's history |
-| For teachers | [cra](https://github.com/WVURAIL/cra/tree/new-site) | Classroom activities, worksheets, teacher notes, and templates |
-| Lessons | [dspira-lessons](https://github.com/WVURAIL/dspira-lessons/tree/new-site) | How to build, set up, and use a horn telescope |
+| [For teachers](https://rail.wvu.edu/dspira/teach/) | [cra](https://github.com/WVURAIL/cra/tree/new-site) | Classroom activities, worksheets, teacher notes, and templates |
+| [Course](https://rail.wvu.edu/dspira/course/) | [dspira](https://github.com/WVURAIL/dspira/tree/new-site) | The seven labs, the lectures and slides, notebooks and analysis scripts, and the program's history |
+| [Build a telescope](https://rail.wvu.edu/dspira/start/) | [dspira-lessons](https://github.com/WVURAIL/dspira-lessons/tree/new-site) | How to build, set up, and use a horn telescope |
 
-The `main` branch of each of those repositories is the original site at wvurail.org. It stays as it is until July 2028.
+The page [All lessons](https://rail.wvu.edu/dspira/all/) lists the lessons of all three.
+
+The `main` branch of each of those repositories is the original site at wvurail.org. It gets fixes only, until July 2028.
 
 To find the file behind a page, open the page and choose **Source on GitHub** at the bottom.
 To add or change a lesson, read [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -19,10 +21,8 @@ To add or change a lesson, read [CONTRIBUTING.md](CONTRIBUTING.md).
 [`tools/assemble.py`](tools/assemble.py) copies this folder and the three branches into one folder. Jekyll builds that folder.
 [`_data/parts.json`](_data/parts.json) lists the branches. Each file has one home: the script stops if two parts hold the same file.
 
-The lab's [Publish Pages](https://github.com/WVURAIL/rail.wvu.github.io/actions/workflows/pages.yml) workflow does this every day at 09:17 UTC and after every change in this repository.
-So a change on one of the three branches is online within a day. To publish it sooner, open that workflow and choose **Run workflow**.
-If that run fails, nothing is published and the last good site stays online.
-It does not repeat every check, so merge a lesson change only when its own check is green.
+A change on one of the three branches is online within a day.
+[Put a change online](../MAINTAINING.md#put-a-change-online) says how to publish it sooner, and what happens when that fails.
 
 ## Preview the site
 
@@ -59,7 +59,7 @@ Edit the original files, not the copies in `_dspira`. The preview leaves out the
 | Path | What it is |
 | --- | --- |
 | `index.html`, `pages/`, `categories/`, `tags/`, `forum/`, `all/` | The front page, the help pages, and the topic pages |
-| `_data/` | The menu, the topics, the search words, and the lists of notebooks, hardware documents and old addresses |
+| `_data/` | The menu, the topics, the course's seven labs (change `course_labs.yml` if a lab's address changes), the search words, and the lists of notebooks, hardware documents and old addresses |
 | `_layouts/`, `_includes/`, `css/`, `assets/js/` | Page templates, styles and scripts |
 | `assets/wvu-design-system/` | WVU's stylesheet. Publication removes the rules that no page uses |
 | `images/` | Logos and the pictures on the front and topic pages |

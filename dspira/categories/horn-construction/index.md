@@ -13,7 +13,7 @@ set. Bolt it to a base of your choosing. The wooden stand described here is stur
 These lessons take it from a flat sheet to a finished, mounted instrument. The
 electronics that go behind it are in the
 [Receiver electronics]({{ '/categories/receiver-electronics/' | relative_url }})
-module.
+topic.
 
 The [cradle and stand lesson]({{ '/cradle-and-stand/' | relative_url }}) includes materials, drawings, assembly steps, and a demonstration video.
 Each assembly lesson also links to printable PDF instructions.

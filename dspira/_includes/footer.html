@@ -74,7 +74,7 @@ accessibility statement is the lab's and covers this site too.
                <ul class="list-unstyled mb-0 lh-sm">
                   {%- for item in site.data.nav %}
                   {%- unless item.home %}
-                  <li class="mb-3"><a class="text-decoration-none" href="{{ item.url | relative_url }}">{{ item.footer | default: item.text | escape }}</a></li>
+                  <li class="mb-3"><a class="text-decoration-none" href="{{ item.url | relative_url }}">{{ item.text | escape }}</a></li>
                   {%- endunless %}
                   {%- endfor %}
                   <li class="mb-3"><a class="text-decoration-none" href="{{ '/where-dspira-is-used/' | relative_url }}">Where DSPIRA is used</a></li>
@@ -83,8 +83,14 @@ accessibility statement is the lab's and covers this site too.
             </div>
 
             <div class="col-md-8 col-xl-4 mb-4 mb-md-0">
-               <h2 class="h6 fw-bold text-wvu-gold mb-3">Elsewhere</h2>
+               <h2 class="h6 fw-bold text-wvu-gold mb-3">More</h2>
                <ul class="list-unstyled mb-0 lh-sm">
+                  <li class="mb-3"><a class="text-decoration-none" href="{{ '/repository-map/' | relative_url }}">Parts and repositories</a></li>
+                  <li class="mb-3"><a class="text-decoration-none" href="{{ '/software/' | relative_url }}">Telescope software</a></li>
+                  <li class="mb-3"><a class="text-decoration-none" href="{{ '/hardware/' | relative_url }}">Amplifier</a></li>
+                  <li class="mb-3"><a class="text-decoration-none" href="{{ site.lab_url }}/lightwork/">LightWork memos</a></li>
+                  <li class="mb-3"><a class="text-decoration-none" href="{{ '/research-examples/' | relative_url }}">Pulsar search</a></li>
+                  <li class="mb-3"><a class="text-decoration-none" href="{{ '/notebooks/' | relative_url }}">Notebooks</a></li>
                   <li class="mb-3"><a class="text-decoration-none" href="{{ '/about/' | relative_url }}">About DSPIRA</a></li>
                   <li class="mb-3"><a class="text-decoration-none" href="{{ site.lab_url }}/education/">The program</a></li>
                   <li class="mb-3"><a class="text-decoration-none" href="https://www.youtube.com/@dspira">DSPIRA on YouTube</a></li>

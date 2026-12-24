@@ -10,7 +10,7 @@ Once your horn and receiver work, these lessons introduce observing. Learn site 
 You can observe in daylight from locations with open sky. Local radio interference can affect your measurements.
 Protect your electronics from weather and follow the equipment instructions.
 
-The module ends with two extensions to single-horn observing. First, turn drift scans into a sky map and rotation curve. Then add a second horn to make an interferometer.
+The topic ends with two extensions to single-horn observing. First, turn drift scans into a sky map and rotation curve. Then add a second horn to make an interferometer.
 
 For two-horn observations, use the setup lesson and its companion technical memo:
 
@@ -20,7 +20,7 @@ For two-horn observations, use the setup lesson and its companion technical memo
   LightWork Memo 31.
 
 For what an interferometer is used for, see
-[Interferometry]({{ site.baseurl }}/Interferometry) in the Astronomy module.
+[Interferometry]({{ site.baseurl }}/Interferometry) in the Astronomy topic.
 
 ## Choose what you need
 

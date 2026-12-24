@@ -1,20 +1,12 @@
 # Repository organization and link maintenance
 
-## Active ownership
+[REPOSITORIES.md](../../.github/REPOSITORIES.md) says what each repository holds, who it is for, and where new files go.
+This page has notes for whoever maintains the links.
 
-| Repository | What its `new-site` branch holds |
-| --- | --- |
-| dspira | The summer course: seven labs, lectures, lesson notebooks, observation-processing scripts, and the program's history |
-| cra | Classroom activities, worksheets, teacher notes, and templates |
-| dspira-lessons | Lessons on building, setting up, and using a horn telescope |
-| gr-radio_astro | gr-rail: GNU Radio blocks and telescope programs: the classroom's in examples/dspira, Glen Langston's in examples/nsf, the 2019 pulsar search in examples/transient. The successor to the package on `main`; it replaces dspira-software and lightwork-software |
-| os_radio_astro_hw | Physical designs and fabrication files |
-| gr-transient | Pulsar and fast radio burst search, 2019: notebooks, notes and records; called radio-research-software until December 2026 |
-| lightwork | Numbered technical memos |
+## Where things moved
 
-The lab website, rail.wvu.edu, is rail.wvu.github.io. Its `dspira` folder has what the lesson pages share, and its build publishes the lessons.
-
-The `main` branches of the seven repositories above stay as they are for people who still use them, with fixes only.
+The `main` branches of the seven older repositories stay for people who still use them, and get fixes only.
+`gr-radio_astro` on `new-site` (gr-rail) replaces dspira-software and lightwork-software. `gr-transient` on `new-site` replaces radio-research-software, which was later called transient-search.
 gr-rail, dspira-hardware, transient-search and lightwork-memos were repositories of their own until December 23, 2026. Links to those addresses no longer work.
 The lesson site was one repository, dspira-site, until the same day. Each of its files went to one of the three lesson branches or to the `dspira` folder.
 The branches keep the history of their own files. The complete history of dspira-site is in dspira: see [ARCHIVE_RETIREMENT.md](ARCHIVE_RETIREMENT.md).

@@ -1,48 +1,48 @@
 ---
 layout: page
-title: Start with DSPIRA
+title: Build a telescope
 permalink: /start/
-meta_description: "Choose a DSPIRA activity or telescope project. Find classroom starting points, equipment requirements, construction guidance, and observing instructions."
-lead: Choose a route that fits your equipment and interests.
+meta_description: "Build a DSPIRA horn telescope step by step. Find the parts, the construction lessons, the software and the observing instructions."
+lead: For classes, clubs and hobbyists. Build a horn telescope, set it up, and observe hydrogen in the Milky Way.
 ---
 
-## Try an activity {#try}
+Already have a telescope? Go to [Use your telescope](#observe). Have only the horn? Start at step 3 below. No telescope yet? [Try an activity](#try) first.
 
-[How fast are we moving?]({{ '/HowFastAreWeMoving' | relative_url }}) explores orbital motion.
-Choose the basic, advanced, or physics worksheet. You need internet access and a calculator.
+Planning a class? See [For teachers]({{ '/teach/' | relative_url }}). Want to learn the subject? Take the [course]({{ '/course/' | relative_url }}).
 
-[Build a wave from harmonics]({{ '/fourier/' | relative_url }}) runs in a browser. Draw a waveform, change its frequency content and compare the result. Audio is optional.
-
-For a software activity, [the introductory GNU Radio lab]({{ '/dsplab-intro/' | relative_url }}) explores signals and sound.
-Install GNU Radio before starting. Later receiver labs require additional equipment.
-
-For a complete sequence, follow [the summer course]({{ '/course/' | relative_url }}). It has seven labs in order, with lectures and slides.
-
-Browse [more activities you can do without a telescope]({{ '/all/' | relative_url }}?no_telescope=1)
-or use the [teaching guide]({{ '/teach/' | relative_url }}) to prepare a class.
-
-## Build a telescope {#build}
+## Build it step by step {#build}
 
 A complete telescope needs an antenna, stand, amplifier, receiver, cables, and a suitable computer.
-Budget for several hundred dollars in parts. Prices vary; confirm current costs before ordering.
-The [starter kit]({{ '/kits/' | relative_url }}) supplies only the receiver and amplifier, subject to availability.
+The parts cost a few hundred dollars, without the computer. Check the current prices before you order.
 
 1. Review [the complete parts overview]({{ '/BuildingHornTelescope_Overview' | relative_url }}).
 2. Build the antenna using [Horn construction]({{ '/categories/horn-construction/' | relative_url }}).
-3. Choose the amplifier and receiver in [Receiver electronics]({{ '/categories/receiver-electronics/' | relative_url }}).
-4. Check [software compatibility]({{ '/software/' | relative_url }}) before preparing your computer.
+3. Choose the amplifier and receiver in [Receiver electronics]({{ '/categories/receiver-electronics/' | relative_url }}). Teachers and community groups can [ask for a starter kit]({{ '/kits/' | relative_url }}) with both. To make the amplifier yourself, see [Amplifier]({{ '/hardware/' | relative_url }}).
+4. Check your computer and install the [telescope software]({{ '/software/' | relative_url }}).
 5. Continue to [Observing]({{ '/categories/observing/' | relative_url }}) when the system is ready.
 
-Construction needs tools, workspace, and appropriate supervision. Review the instructions before scheduling class sessions.
-[Other horn designs]({{ '/Other_Horn_Designs' | relative_url }}) are optional alternatives, not additional required builds.
+You need tools and space to work. With a class, plan for supervision, and read the instructions before you schedule the sessions.
+
+### DSPIRA or LightWork?
+
+Building your first telescope? Follow the steps above. They cover one design, from the parts to the first observation.
+The [LightWork memos]({{ site.lab_url }}/lightwork/) are reports by Glen Langston and others on telescopes they built and tested. Read them for another design, such as the cone horn, or for measurements.
+Choose one design before you buy parts. DSPIRA also has [a smaller horn]({{ '/Other_Horn_Designs' | relative_url }}).
 
 ## Use your telescope {#observe}
 
 Start with [telescope setup]({{ '/Telescope_Setup' | relative_url }}), then [run the spectrometer]({{ '/HornOperation_runningSpectrometer' | relative_url }}).
 Follow [the calibration procedure]({{ '/HornOperation_Calibration' | relative_url }}) before collecting calibrated observations.
-The [Observing module]({{ '/categories/observing/' | relative_url }}) continues through saving and analyzing data.
+[Observing]({{ '/categories/observing/' | relative_url }}) continues through saving and analyzing data.
 
-[LightWork technical guides]({{ site.lab_url }}/lightwork/) provide additional construction and measurement references.
+## No telescope yet? {#try}
+
+- **With a browser:** [build a wave from harmonics]({{ '/fourier/' | relative_url }}).
+- **With a calculator and internet access:** [How fast are we moving?]({{ '/HowFastAreWeMoving' | relative_url }}) Choose the basic, advanced, or physics worksheet.
+- **With Python:** [fit a curve to seven measurements]({{ '/notebooks/velocity-curve/' | relative_url }}). It runs in your browser, with nothing to install.
+- **With GNU Radio:** [Lab 1 of the course]({{ '/dsplab-intro/' | relative_url }}).
+
+[More activities without a telescope]({{ '/all/' | relative_url }}?no_telescope=1)
 
 ## Get help
 

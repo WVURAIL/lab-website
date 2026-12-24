@@ -4,8 +4,8 @@
    System's own: its navigation script (loaded by the layout, after <main>)
    looks for .js-wvu-site-nav-toggle and .js-wvu-site-nav-items, toggles
    is-opened and aria-expanded, swaps "Open Menu" / "Close Menu", and closes
-   on Escape. This script filters lessons and makes overflowing content
-   keyboard-accessible. */
+   on Escape. This script filters lessons, opens the list that a link names,
+   and makes overflowing content keyboard-accessible. */
 (function () {
    "use strict";
 
@@ -123,6 +123,15 @@
       });
       restore();
    }
+
+   // A link such as /teaching-resources/#earth-motion opens that closed list.
+   var openLinkedList = function () {
+      var name = (window.location.hash || "").slice(1);
+      var target = name ? document.getElementById(name) : null;
+      if (target && target.tagName === "DETAILS") target.open = true;
+   };
+   openLinkedList();
+   window.addEventListener("hashchange", openLinkedList);
 
    /* --- Scrollable code blocks and tables --------------------------------
       A lesson's code samples are wider than the column on a narrow screen, so

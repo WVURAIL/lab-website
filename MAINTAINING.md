@@ -8,7 +8,7 @@ Ask Kevin Bandura, who leads the lab, to add you.
 | Address | Where to edit it |
 | --- | --- |
 | [rail.wvu.edu](https://rail.wvu.edu) | This repository. [README.md](README.md) says which file holds what |
-| [rail.wvu.edu/dspira](https://rail.wvu.edu/dspira/) | The `dspira` folder here, and the `new-site` branches of `dspira`, `cra` and `dspira-lessons`. See [dspira/README.md](dspira/README.md) |
+| [rail.wvu.edu/dspira](https://rail.wvu.edu/dspira/) | The `dspira` folder here, and the `new-site` branches of `dspira`, `cra` and `dspira-lessons`. See [dspira/README.md](dspira/README.md). The amplifier documents come from `os_radio_astro_hw` and the pulsar notebooks from `gr-transient`, also on `new-site` |
 | [rail.wvu.edu/lightwork](https://rail.wvu.edu/lightwork/) | The [`new-site` branch of `lightwork`](https://github.com/WVURAIL/lightwork/tree/new-site) |
 | [wvurail.org](https://wvurail.org) and its five smaller sites | The `main` branches of `wvurail.github.io`, `dspira`, `cra`, `dspira-lessons`, `lightwork` and `gr-transient` |
 
@@ -25,7 +25,8 @@ The `new-site` branches are part of this website. If one is deleted or renamed, 
 
 - **A change here:** open a pull request, wait for its checks, and merge it. The site is online a few minutes later.
 - **A change on a `new-site` branch:** it goes online with the next daily run, at 09:17 UTC. To publish it sooner, open [Publish Pages](https://github.com/WVURAIL/rail.wvu.github.io/actions/workflows/pages.yml) and choose **Run workflow**.
-- **To undo a change:** open its pull request, choose **Revert**, and merge the new pull request.
+- **To undo a change:** open its pull request, choose **Revert**, and merge the new pull request. If it had none, run `git revert COMMIT` in your copy of that branch and push.
+  After a change on a `new-site` branch, also choose **Run workflow** as above. Otherwise the mistake stays online until the next daily run.
 
 If the Publish Pages run fails, nothing is published and the last good site stays online.
 It does not repeat every check, so merge a lesson change only when its own check is green.
@@ -42,6 +43,20 @@ Open the page, choose **Source on GitHub** at the bottom, then **History**.
 For a lesson page before December 23, 2026, open the [history of the old repository](https://github.com/WVURAIL/dspira/commits/3bd6d342fbb2482df2087af53796071afe6f0561), pick a date, and choose **Browse files**.
 [ARCHIVE_RETIREMENT.md](dspira/docs/ARCHIVE_RETIREMENT.md) lists the histories of the other retired repositories.
 
+## Someone reports a mistake on an old page
+
+1. Find the same page on rail.wvu.edu. [old-addresses.csv](.github/old-addresses.csv) gives the new address for each old one. Where it says "likely", open both pages and compare them.
+   If the mistake is there too, correct it: a lesson or a memo on `new-site`, a page of the lab in this repository.
+2. Change the old page only if it stops people from working: a link that does not open, a missing download, or a step that fails.
+   The first part of the address names the repository: wvurail.org/cra/ is `cra`. The pages directly under wvurail.org are in `wvurail.github.io`. Edit the file on `main`.
+   Do not rename or remove anything there, because others link to it. Before you push, this command must print nothing:
+
+   ```sh
+   git diff --name-status --diff-filter=DR origin/main
+   ```
+
+3. Reply with the address of the new page.
+
 ## When a check fails
 
 | Workflow | Runs | What a failure means |
@@ -49,12 +64,12 @@ For a lesson page before December 23, 2026, open the [history of the old reposit
 | Publish Pages | Daily, and after every change here | The site did not update. Open the run; the failed step names the file |
 | Build, DSPIRA site | On pull requests | The change would break a page. Fix it before merging |
 | Check, on a lesson branch | On pull requests and every change there | The change breaks a rule for lesson pages. It can still go online with the next daily run, so fix it or revert it |
-| Links | Sundays | A link stopped working. Replace it, or run the workflow again later if the other website is only down for a while |
+| Links | Sundays | A link stopped working. Replace it. If a whole website is down, the report lists its links and the run does not fail |
 | Lesson count and modules | Mondays | Someone added or removed a lesson. Update `materials.lesson_count` in `_data/education.yml` |
 | Old websites | Daily | One of the wvurail.org sites is offline. The message shows the command that publishes it again |
 
 Dependabot opens pull requests when a package or a GitHub action has a new version. Small updates merge by themselves; larger ones wait for you.
-It cannot update the `new-site` branches of `lightwork`, `gr-radio_astro`, `os_radio_astro_hw` and `gr-transient`, nor the packages in `.github/site-tools` here. Check those once a year.
+It cannot update the `new-site` branches of `lightwork`, `gr-radio_astro`, `os_radio_astro_hw` and `gr-transient`. Check those once a year.
 To update a Ruby package of the lessons yourself, run `bundle update NAME` in the `dspira` folder, not in `_dspira`.
 
 ## Take over from someone

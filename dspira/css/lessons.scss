@@ -249,8 +249,8 @@ h1, h2, h3, h4, h5, h6 { overflow-wrap: break-word; }
 }
 .lesson-video { scroll-margin-top: 1rem; }
 
-/* Home page introduction. Phones show the title, the photograph, then the
-   text. Wide screens put the photograph beside both. */
+/* Home page introduction. Phones show the title, the choices, then the
+   photograph. Wide screens put the photograph beside both. */
 .home-intro { display: grid; gap: 1.5rem; }
 .home-intro__photo { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
 @media (min-width: 992px) {

@@ -58,7 +58,7 @@ targets it for images, tables and figures in the markdown.
          <div class="col-24 col-lg-16">
             <nav class="no-print" aria-label="Breadcrumb">
                <ol class="breadcrumb small mb-4">
-                  <li class="breadcrumb-item"><a href="{{ '/all/' | relative_url }}">Lessons</a></li>
+                  <li class="breadcrumb-item"><a href="{{ '/all/' | relative_url }}">All lessons</a></li>
                   {%- if module %}
                   <li class="breadcrumb-item"><a href="{{ module_url }}">{{ module }}</a></li>
                   {%- if page.order %}
@@ -67,6 +67,13 @@ targets it for images, tables and figures in the markdown.
                   {%- endif %}
                </ol>
             </nav>
+
+            {%- comment %}The labs of the course are lessons of three topics. This line leads back to the course.{% endcomment %}
+            {%- for lab in site.data.course_labs %}
+            {%- if lab == page.url %}
+            <p class="no-print">Lab {{ forloop.index }} of {{ site.data.course_labs | size }} in <a href="{{ '/course/' | relative_url }}#seven-labs">the course</a>{% unless forloop.last %}. {{ page.before_next_lab | default: 'Next' }}: <a href="{{ site.data.course_labs[forloop.index] | relative_url }}">Lab {{ forloop.index | plus: 1 }}</a>{% endunless %}.</p>
+            {%- endif %}
+            {%- endfor %}
 
             {% include lesson-plan.html %}
             <article class="prose">
@@ -79,7 +86,7 @@ targets it for images, tables and figures in the markdown.
             the title together. "Next" alone sits in the right-hand column, so the
             two never swap sides between lessons.
             {%- endcomment -%}
-            <nav class="mt-5 no-print" aria-label="Lessons in this module">
+            <nav class="mt-5 no-print" aria-label="Lessons in this topic">
                <div class="row g-3">
                   {%- if prevpost %}
                   <div class="col-24 col-md-12">
@@ -110,7 +117,7 @@ targets it for images, tables and figures in the markdown.
             {%- if module_info.next_module -%}
             <p class="mt-4 no-print"><a class="btn btn-wvu-blue" href="{{ module_info.next_module | slugify | prepend: '/categories/' | append: '/' | relative_url }}">Continue to {{ module_info.next_module }}</a></p>
             {%- else -%}
-            <p class="mt-4 no-print"><a href="{{ '/start/' | relative_url }}">Choose your next activity</a></p>
+            <p class="mt-4 no-print"><a href="{{ '/' | relative_url }}">Choose your next activity</a></p>
             {%- endif -%}
             {%- endunless -%}
             <p class="d-flex flex-wrap justify-content-between align-items-baseline gap-3 mt-5 mb-0">
