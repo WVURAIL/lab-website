@@ -180,7 +180,7 @@ substituted from it, and `.github/workflows/lesson-count.yml` checks it against 
 lessons site every Monday. The roster figures on `/education/` (teachers, states,
 places, returning) are computed from `cohorts:`, never typed.
 
-The home page shows only the lesson count from this file.
+The home page shows `materials.intro` from this file, with the lesson count filled in.
 
 ### Change the navigation
 
@@ -252,8 +252,8 @@ served at a public URL with no warning.
   `relative_url`, for example `href="{{ '/people/' | relative_url }}"` and
   `src="{{ pi.photo | relative_url }}"`. The whole site can then be served under
   a subpath such as `/rail-preview/` for staging by setting `baseurl`, while
-  production keeps `baseurl: ""`. Sibling GitHub Pages projects on the same host
-  (`/dspira/` and `/lightwork/`) stay root-absolute. Link current content at its
+  production keeps `baseurl: ""`. Links to `/dspira/` and `/lightwork/`,
+  which the Build workflow adds to this site, stay root-absolute. Link current content at its
 current address, not through an old alias.
 - **JavaScript.** Site interactions use local vanilla JavaScript and attach
   with `addEventListener`. Controls that need JavaScript ship hidden or disabled
