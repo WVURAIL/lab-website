@@ -8,6 +8,6 @@ lead: Written for high school teachers, and usable well beyond them.
 ---
 
 Teachers, students, and independent learners share the same lessons.
-[Choose a starting point]({{ '/start/' | relative_url }}) based on your equipment and interests.
+[Choose where to start]({{ '/' | relative_url }}).
 
 [Browse all lessons]({{ '/all/' | relative_url }}) or [plan a class]({{ '/teach/' | relative_url }}).

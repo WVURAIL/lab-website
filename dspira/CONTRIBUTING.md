@@ -27,7 +27,7 @@ Other material has its own place:
 - [lightwork](https://github.com/WVURAIL/lightwork/tree/new-site): numbered technical memos.
 
 These are on `new-site` branches too. Choose `new-site` as the base of a pull request; GitHub suggests `main`.
-`main` is the old version there. It stays as it is for people who still use it.
+`main` is the old version there, for people who still use it, and gets fixes only. `lightwork` is the exception: its `main` also gets each new memo until July 2028.
 
 Link to the original application or hardware download instead of copying it.
 Keep editable lesson originals with the lesson's other assets. Large datasets and
@@ -37,7 +37,7 @@ system images need a separate download location, linked from the lesson page.
 
 1. Start from the [website lesson template](https://rail.wvu.edu/dspira/assets/templates/lesson-template.txt). Replace every prompt.
 2. Save it under `_posts/` as `YYYY-MM-DD-short-name.md`, with today's date, on the `new-site` branch of the repository you chose above. A lesson with a later date stays hidden until that day.
-3. Set `title`, `summary`, `categories`, `order`, and a permanent `permalink`. Each lesson needs its own permalink. For an activity with worksheets, also set `needs` and `handouts`: the [page for teachers](https://rail.wvu.edu/dspira/teach/) shows them.
+3. Set `title`, `summary`, `categories`, `order`, and a permanent `permalink`. Each lesson needs its own permalink. For an activity with worksheets, also set `needs` and `handouts`, and `level` and `answers` if you know them: the [page for teachers](https://rail.wvu.edu/dspira/teach/) shows them.
 4. Choose exactly one category from [`_data/modules.yml`](_data/modules.yml). `order` places the lesson within it: a larger number comes later, and gaps are fine. A topic can have lessons in more than one repository; the check says if a number is taken.
 5. Put worksheets under `assets/worksheets/<lesson-slug>/`, with PDFs beside their editable originals.
    Put guides under `assets/lessons/<lesson-slug>/` and illustrations under `images/<topic>/`.
