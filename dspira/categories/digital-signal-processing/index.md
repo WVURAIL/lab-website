@@ -1,5 +1,5 @@
 ---
-layout: catpag
+layout: category
 category: Digital signal processing
 lead: Sampling, Fourier transforms and filters, built up in GNU Radio from first principles.
 meta_description: "Learn digital signal processing with DSPIRA lectures and GNU Radio labs. Explore sampling, Fourier analysis, filters, and interferometry."

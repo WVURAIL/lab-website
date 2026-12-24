@@ -1,5 +1,5 @@
 ---
-layout: catpag
+layout: category
 category: Community labs
 lead: Work contributed by the classrooms and clubs that have taken this hardware and run with it.
 meta_description: "Explore projects from schools, clubs, and student groups using DSPIRA hardware. Read about motorized mounts, cosmic rays, and telescope tests."

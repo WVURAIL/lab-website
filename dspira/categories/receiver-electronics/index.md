@@ -1,5 +1,5 @@
 ---
-layout: catpag
+layout: category
 category: Receiver electronics
 lead: "Everything between the antenna and the laptop: the amplifier, the SDR, and the settings that match them."
 meta_description: "Prepare the electronics for a DSPIRA horn telescope. Compare amplifiers and receivers, assemble the LNA, and connect the signal path."

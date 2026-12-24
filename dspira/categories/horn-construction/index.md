@@ -1,5 +1,5 @@
 ---
-layout: catpag
+layout: category
 category: Horn construction
 lead: The antenna itself, built from insulation board, lumber, and a can from the paint aisle.
 meta_description: "Build a DSPIRA horn antenna and stand. Follow the construction sequence, assemble the can antenna, and explore alternative telescope designs."

@@ -107,9 +107,10 @@ The DSPIRA history page at `/dspira/history/` provides individual resources and
 historical context. These retained files live in the active repositories and do
 not require the deleted recovery releases. Keep original author credits,
 licenses, and historical bytes intact. Some DSPIRA pages link to old commits in
-`gr-radio_astro`, `gr-transient` and `os_radio_astro_hw`. Keep the branches there and
-the `archive/` and `pinned-<commit>` tags, which hold most of those commits. Two in
-`gr-radio_astro`, 9de98c9 and cdbda4f, are held only by its pull requests 51 to 53.
+`gr-radio_astro`, `gr-transient` and `os_radio_astro_hw`. Keep the branches there,
+the `archive/` and `pinned-<commit>` tags, and the refs under `refs/archive/`. They hold
+most of those commits. Two in `gr-radio_astro`, 9de98c9 and cdbda4f, are held only by its
+pull requests 51 to 53.
 
 `gr-rail`, `dspira-hardware`, `transient-search` and `lightwork-memos` were
 repositories of their own until December 23, 2026. Links to those addresses, and to

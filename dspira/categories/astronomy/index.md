@@ -1,5 +1,5 @@
 ---
-layout: catpag
+layout: category
 category: Astronomy
 lead: "The science the telescope is for: coordinates, the Milky Way, and measuring its rotation."
 meta_description: "Explore DSPIRA astronomy activities about the Milky Way, celestial coordinates, and orbital motion. Connect classroom models to telescope data."

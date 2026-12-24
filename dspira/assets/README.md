@@ -11,7 +11,10 @@ Keep printable worksheets beside their editable originals. Link labels on the we
 The lesson web pages live in `_posts` because Jekyll requires that directory.
 Their `permalink` fields preserve public addresses independently of source filenames.
 
-`lessons` holds instructional guides and background handouts:
+`lessons` holds instructional guides and background handouts, and `worksheets` the student exercises.
+Many topics have a folder of the same name in both, and some also in `images`. Look for the folder of your topic before you make a new one.
+
+Some of the folders in `lessons`:
 
 | Folder | Contents |
 | --- | --- |
@@ -19,6 +22,8 @@ Their `permalink` fields preserve public addresses independently of source filen
 | `horn-construction` | Horn, can, cradle, stand, and mini-horn construction instructions |
 | `simple-spectrometer` | Spectrometer construction guide |
 | `velocity-curve` | Unit outline and astronomy background handouts |
+| `earth-motion`, `earth-orbit`, `milky-way`, `observation-planning` | Teacher notes of these activities |
+| `software-setup`, `telescope-research` | Handouts for setting up and using a telescope |
 
 `lessons/lectures` groups lecture slides by subject:
 
@@ -38,7 +43,7 @@ Keep construction packets, slide decks, worksheets, and teacher planning sheets 
 
 ## Worksheets
 
-`worksheets` contains student exercises and their companion answers:
+`worksheets` contains student exercises and their companion answers. Some of its folders:
 
 | Folder | Contents |
 | --- | --- |
@@ -46,6 +51,7 @@ Keep construction packets, slide decks, worksheets, and teacher planning sheets 
 | `fourier-series` | Paired PDF and Word Fourier activity with graphs, masks and pulse sounds |
 | `electromagnetic-spectrum` | Paired PDF and Word activity and answer key; original JPEGs retained |
 | `velocity-curve` | Observation sheets, introductory exercises, and companion answers |
+| `earth-motion`, `earth-orbit`, `milky-way`, `observation-planning` | Worksheets of these activities |
 
 A complete worksheet belongs here even when its original format is an image.
 An illustration used within a page belongs in `images/` instead.

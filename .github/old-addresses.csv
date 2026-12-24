@@ -1958,7 +1958,7 @@ https://wvurail.org/gr-transient/gr_testbenches/Simulated%20pulse_to_Spectromete
 https://wvurail.org/gr-transient/gr_testbenches/Simulated%20pulse_to_Spectrometer_to_sink_flowgraph.png,https://github.com/WVURAIL/gr-transient/blob/new-site/docs/images/transients/bench/simulated-pulse-to-spectrometer-to-sink-flowgraph.png,certain
 https://wvurail.org/gr-transient/gr_testbenches/bench%20testing%20trial%20and%20error.ipynb,https://github.com/WVURAIL/gr-transient/blob/new-site/examples/transients/bench/bench-development.ipynb,certain
 https://wvurail.org/gr-transient/gr_testbenches/bench_testing.grc,https://github.com/WVURAIL/gr-radio_astro/blob/new-site/examples/transient/spectrometer-bench.grc,certain
-https://wvurail.org/gr-transient/gr_testbenches/top_block.py,https://github.com/WVURAIL/gr-radio_astro/blob/new-site/examples/transient/legacy_bench.py,likely
+https://wvurail.org/gr-transient/gr_testbenches/top_block.py,https://github.com/WVURAIL/gr-radio_astro/blob/new-site/examples/transient/single_dm_search.py,likely
 https://wvurail.org/gr-transient/jupyter/,https://github.com/WVURAIL/gr-transient/blob/new-site/docs/transients/simulation-notes.md,certain
 https://wvurail.org/gr-transient/jupyter/Analogue%20chain%20simulator.ipynb,https://github.com/WVURAIL/gr-transient/blob/new-site/docs/transients/early-notebooks-2019/analogue-chain-simulator.ipynb,certain
 https://wvurail.org/gr-transient/jupyter/Pulsar%20Detection%20Algorithm.ipynb,https://github.com/WVURAIL/gr-transient/blob/new-site/docs/transients/early-notebooks-2019/pulsar-detection-algorithm.ipynb,certain
