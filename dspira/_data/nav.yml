@@ -1,0 +1,17 @@
+- text: Start here
+  url: /start/
+- text: Course
+  url: /course/
+- text: Lessons
+  footer: All lessons
+  url: /all/
+- text: For teachers
+  url: /teach/
+- text: Telescope kits
+  url: /kits/
+- text: Help
+  footer: Ask on GitHub Discussions
+  url: /forum/
+- text: WVU RAIL
+  url: /
+  home: true

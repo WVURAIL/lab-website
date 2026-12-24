@@ -1,0 +1,49 @@
+# Names that keep their capitals in titles and headings, one per line.
+Andromeda
+C major
+Cassiopeia
+Cygnus
+Doppler
+Earth
+Einstein
+Fourier
+GNU Radio
+GNU Radio Companion
+Galaxy
+Galileo
+Gaussian
+Git
+Glen Langston
+Green Bank Telescope
+Hubble
+Jansky
+Jupiter
+Kepler
+Linux
+Loren Anderson
+Mars
+Maxwell
+Mercury
+Milky Way
+Neptune
+Newton
+Nyquist
+October
+Orion
+Planck
+Pluto
+Polaris
+Python
+Raspberry Pi
+Sagittarius
+Saturn
+Spectrum tab
+Stellarium
+Sun
+System Temp/Gain tab
+Taurus
+Ubuntu
+Uranus
+Venus
+West Virginia
+Windows

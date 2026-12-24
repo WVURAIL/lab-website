@@ -3,6 +3,7 @@ name: Build
   push:
     branches-ignore:
     - main
+    - dependabot/**   # its pull requests run this already
   pull_request: null
   workflow_dispatch: null
   workflow_call:
@@ -130,13 +131,10 @@ jobs:
           exit 1
         fi
         echo "No %COUNT% left in the output."
-    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      with:
-        repository: WVURAIL/dspira-site
-        ref: main
-        path: .dependencies/dspira
-        lfs: true
-        persist-credentials: false
+    - name: Put the lesson site together
+      # The dspira folder and the newest commits of the three lesson branches,
+      # so the daily Pages run publishes new lessons. See dspira/README.md.
+      run: python3 dspira/tools/assemble.py --out .dependencies/dspira
     - name: Install locked lesson dependencies
       uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1
       with:
@@ -154,15 +152,13 @@ jobs:
         JEKYLL_ENV: production
     - name: Publish and check lesson downloads
       run: |
-        if [ -f .dependencies/dspira/tools/notebook-requirements.txt ]; then
-          python3 -m pip install --quiet -r .dependencies/dspira/tools/notebook-requirements.txt
-        fi
+        python3 -m pip install --quiet -r .dependencies/dspira/tools/notebook-requirements.txt
         python3 .dependencies/dspira/tools/test_publish_assets.py
         python3 .dependencies/dspira/tools/publish_assets.py --site _lessons
         python3 .dependencies/dspira/tools/check_notebook_pages.py --site _lessons
-        if [ -f .dependencies/dspira/tools/check_forum.rb ]; then
-          ruby .dependencies/dspira/tools/check_forum.rb _lessons
-        fi
+        ruby .dependencies/dspira/tools/check_forum.rb _lessons
+    - name: Trim unused styles from the lessons
+      run: node .github/site-tools/scripts/trim_styles.mjs _lessons assets/wvu-design-system/site.min.css
     # The later steps use the system Python and its packages, so this one stays off PATH.
     - name: Set up Python for the browser notebook
       id: notebook-python
@@ -187,7 +183,7 @@ jobs:
         # The latest commit, so the daily Pages run publishes new memos.
         # The main branch is the original site at wvurail.org/lightwork.
         repository: WVURAIL/lightwork
-        ref: lightwork-memos
+        ref: new-site
         path: .dependencies/lightwork
         persist-credentials: false
     - name: Install locked memo dependencies
@@ -214,7 +210,6 @@ jobs:
     - name: Include memo targets at /lightwork/ before the site size check
       run: |
         set -euo pipefail
-        python3 -m pip install pypdf==7.4.2
         python3 -m unittest discover -s .github/scripts -p test_include_lightwork.py -v
         python3 .github/scripts/include_lightwork.py .dependencies/lightwork/_site .dependencies/lightwork/docs/file-map.json _site/lightwork
         test -s _site/lightwork/index.html
@@ -223,7 +218,7 @@ jobs:
         set -euo pipefail
         mkdir -p _site/dspira
         cp -a _lessons/. _site/dspira/
-        for page in index.html all/index.html start/index.html teach/index.html \
+        for page in index.html all/index.html start/index.html course/index.html teach/index.html \
           kits/index.html software/index.html hardware/index.html dsp-examples/index.html \
           jupyterlite/lab/index.html; do
           test -s "_site/dspira/$page" || { echo "::error::_site/dspira/$page is missing or empty"; exit 1; }

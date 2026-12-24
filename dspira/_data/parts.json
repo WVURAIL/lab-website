@@ -1,0 +1,8 @@
+{
+  "frame": {"repository": "WVURAIL/rail.wvu.github.io", "branch": "main", "folder": "dspira"},
+  "parts": [
+    {"name": "course", "repository": "WVURAIL/dspira", "branch": "new-site"},
+    {"name": "classroom", "repository": "WVURAIL/cra", "branch": "new-site"},
+    {"name": "lessons", "repository": "WVURAIL/dspira-lessons", "branch": "new-site"}
+  ]
+}

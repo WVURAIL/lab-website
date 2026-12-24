@@ -1,0 +1,300 @@
+# Checks of the DSPIRA lesson site, rail.wvu.edu/dspira.
+#
+# The site is the dspira folder here plus the new-site branches of dspira, cra and
+# dspira-lessons. The first steps put them together in _dspira, and every later
+# step runs there. dspira/README.md explains the parts.
+#
+# The three branches call this workflow too, from their own check.yml. `part` says
+# which one it is, and that branch is checked with everyone else's latest work. The Build workflow publishes the site; this one only checks it.
+name: DSPIRA site
+'on':
+  push:
+    branches-ignore:
+    - main
+    - dependabot/**   # its pull requests run this already
+    paths:
+    - dspira/**
+    - .github/site-tools/**
+    - .github/workflows/dspira.yml
+  pull_request:
+    paths:
+    - dspira/**
+    - .github/site-tools/**
+    - .github/workflows/dspira.yml
+  workflow_dispatch: null
+  workflow_call:
+    inputs:
+      part:
+        description: "Which branch calls this workflow: course (dspira), classroom (cra) or lessons (dspira-lessons)"
+        type: string
+        required: true
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: _dspira
+jobs:
+  jekyll:
+    name: Validate lessons
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        repository: ${{ inputs.part && 'WVURAIL/rail.wvu.github.io' || github.repository }}
+        ref: ${{ inputs.part && 'main' || '' }}
+        persist-credentials: false
+    - name: Check out the lesson branch that called this workflow
+      if: ${{ inputs.part }}
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        path: .dependencies/part
+        persist-credentials: false
+    - name: Put the lesson site together
+      working-directory: .
+      env:
+        PART: ${{ inputs.part }}
+      run: |
+        python3 dspira/tools/test_assemble.py
+        python3 dspira/tools/assemble.py ${PART:+"--$PART" .dependencies/part}
+    # First the quick checks of what people write, before a mistake can stop the build.
+    - name: Every lesson has a topic, a number and an address of its own
+      run: |
+        python3 tools/check_lessons.py --self-test
+        python3 tools/check_lessons.py
+    - name: Links between lessons and heading anchors resolve
+      run: python3 tools/check_links.py --offline --fail-on all
+    - name: Set up Ruby
+      uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1
+      with:
+        ruby-version: '3.4'
+        bundler-cache: true
+      env:
+        BUNDLE_GEMFILE: ${{ github.workspace }}/_dspira/Gemfile
+    - name: Build
+      run: |
+        python3 tools/export_assembly_guides.py --check
+        python3 tools/test_export_assembly_guides.py
+        python3 -m pip install --quiet -r tools/check-requirements.txt -r tools/notebook-requirements.txt
+        set -o pipefail
+        bundle exec jekyll build --trace --config _config.yml,tools/velocity-lab.yml 2>&1 | tee /tmp/build.log
+        if grep -A 4 'Conflict: ' /tmp/build.log; then
+          echo "::error::Two files have the same address. The lines above name them. Give the newer one its own permalink."
+          exit 1
+        fi
+        python3 tools/test_publish_assets.py
+        python3 tools/test_publish_hardware.py
+        python3 tools/test_publish_notebooks.py
+        python3 tools/publish_assets.py --site _site
+        python3 tools/check_notebook_pages.py --site _site
+        python3 tools/check_teaching_documents.py --site _site --style
+      env:
+        BUNDLE_GEMFILE: ${{ github.workspace }}/_dspira/Gemfile
+        JEKYLL_ENV: production
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: '26'
+    - name: Trim unused Design System styles
+      run: |
+        npm ci --prefix ../.github/site-tools
+        npm test --prefix ../.github/site-tools
+        node ../.github/site-tools/scripts/trim_styles.mjs _site assets/wvu-design-system/site.min.css
+    - name: Embedded videos and watch links
+      run: python3 tools/check_videos.py --site _site
+    - name: Every lesson and index page built
+      run: |
+        set -euo pipefail
+        missing=0
+        for page in index.html all/index.html lesson-modules/index.html \
+                    about/index.html kits/index.html user-levels/index.html \
+                    course/index.html 404.html iq/index.html
+        do
+          [ -s "_site/$page" ] || { echo "::error::_site/$page missing or empty"; missing=1; }
+        done
+        # Every lesson in _posts must be on the page that lists them all.
+        want=$(ls _posts | wc -l)
+        cards=$(grep -o 'class="lesson-card"' _site/all/index.html | wc -l)
+        echo "lessons in _posts: $want, on the site: $cards"
+        [ "$want" -ge 40 ] || { echo "::error::only $want lessons found. Was _posts truncated?"; missing=1; }
+        [ "$cards" -eq "$want" ] || { echo "::error::$want lessons in _posts but $cards on the site"; missing=1; }
+        exit $missing
+    - name: The data-driven lists actually rendered
+      run: |
+        set -euo pipefail
+        fail=0
+        check() {  # name, file, pattern, minimum
+          n=$(grep -o "$3" "_site/$2" | wc -l || true)
+          echo "$1: $n"
+          if [ "$n" -lt "$4" ]; then
+            echo "::error::$1 rendered $n (expected >= $4); data or a Liquid filter is broken"
+            fail=1
+          fi
+        }
+        # The module grid comes from _data/modules.yml matched against post
+        # categories. A category renamed in only one place still builds but
+        # drops a module without any error.
+        #
+        # The expected count is read from _data/modules.yml so it cannot drift
+        # from the data it checks.
+        modules=$(grep -c '^- category:' _data/modules.yml)
+        echo "modules declared in _data/modules.yml: $modules"
+
+        check "modules on the front page" index.html     'class="module"'          "$modules"
+        # /all/ is the lesson index and /lesson-modules/ redirects to it, so
+        # the module headings are here.
+        check "module sections in /all/"  all/index.html  'class="module-toc__head"' "$modules"
+        check "lesson cards in /all/"     all/index.html  'class="lesson-card"'     40
+        # The Design System's navigation script drives the list that carries
+        # this class. grep -o counts substrings, so 1 means "the nav is there".
+        check "nav links"                 index.html      'js-wvu-site-nav-items'   1
+
+        # Every module the front page shows must also be a page you can open.
+        for slug in $(grep '^- category:' _data/modules.yml \
+                      | sed 's/^- category: *//' \
+                      | tr 'A-Z' 'a-z' | tr ' ' '-'); do
+          [ -s "_site/categories/$slug/index.html" ] \
+            || { echo "::error::module '$slug' has no page at /categories/$slug/: the name in _data/modules.yml and the lessons' categories: have diverged"; fail=1; }
+        done
+
+        exit $fail
+    - name: Check external forum links and earlier threads
+      run: ruby tools/check_forum.rb _site
+    - name: Verify the Fourier activity
+      run: node --test tools/test_fourier.js
+    - name: WVU common elements on every page
+      run: |
+        set -euo pipefail
+        fail=0
+        checked=0
+        while IFS= read -r f; do
+          if grep -q '<title>Redirecting' "$f"; then continue; fi
+          checked=$((checked + 1))
+          for want in "favicon-wvu.ico" \
+                      "(304) 293-9686" "Fax" "Skip to main content"
+          do
+            grep -qF -- "$want" "$f" \
+              || { echo "::error::$f lacks \"$want\""; fail=1; }
+          done
+          n=$(grep -o '<h1' "$f" | wc -l || true)
+          [ "$n" -eq 1 ] \
+            || { echo "::error::$f has $n <h1> headings, expected exactly 1"; fail=1; }
+        done < <(find _site -name '*.html' | sort)
+        echo "pages checked: $checked"
+        # Fail if almost nothing was checked.
+        [ "$checked" -ge 60 ] \
+          || { echo "::error::only $checked pages checked. Did _site build?"; fail=1; }
+        # The old GBT address is a redirect and stays out of the sitemap.
+        if [ ! -s _site/sitemap.xml ] || grep -q 'gbt_rendered_2017\.html' _site/sitemap.xml; then
+          echo "::error::_site/sitemap.xml is missing, or still lists gbt_rendered_2017.html; the notebook must retain sitemap: false in its front matter"
+          fail=1
+        fi
+        exit $fail
+    - name: No unrendered Liquid escaped into the output
+      run: |
+        set -euo pipefail
+        if grep -rn '{%\|{{' _site --include='*.html'; then
+          echo "::error::Found unrendered Liquid tags in the built site"
+          exit 1
+        fi
+        echo "No unrendered Liquid."
+    - name: Lesson search and history
+      run: node --test tools/test_lesson_filter.js
+    - name: Software downloads
+      run: node --test tools/test_file_downloads.js
+    - name: Titles and headings follow one style
+      run: |
+        python3 tools/check_headings.py --self-test
+        python3 tools/check_headings.py
+    - name: The link checker itself still works
+      run: python3 tools/test_check_links.py
+    - name: The maths check itself still works
+      run: python3 tools/check_math.py --self-test
+    - name: Displayed equations are actually displayed
+      run: python3 tools/check_math.py
+    - name: Install a browser for the rendered checks
+      run: |
+        python3 -m pip install --quiet playwright
+        python3 -m playwright install --with-deps chromium
+    - name: The layout check itself still works
+      run: python3 tools/check_layout.py --self-test
+    - name: No page scrolls sideways
+      run: python3 tools/check_layout.py --site _site
+    - name: The contrast check itself still works
+      run: python3 tools/check_contrast.py --self-test
+    - name: Every piece of text meets WCAG AA
+      run: python3 tools/check_contrast.py --site _site
+    - name: Check production settings
+      run: |
+        test -s _site/index.html
+        test ! -e _site/CNAME
+        if grep -q 'name="robots" content="noindex"' _site/index.html; then exit 1; fi
+        grep -q 'href="/dspira/' _site/index.html
+    - name: Set up Python for the interactive velocity notebook
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: '3.12'
+    - name: Build and validate the browser workspace
+      env:
+        GITHUB_TOKEN: ''
+      run: |
+        set -euo pipefail
+        python -m venv "$RUNNER_TEMP/velocity-env"
+        source "$RUNNER_TEMP/velocity-env/bin/activate"
+        python -m pip install --quiet --only-binary=:all: --require-hashes -r tools/velocity-lab-requirements.txt
+        python -m pip check
+        python tools/build_velocity_lab.py --site _site
+    - name: Every page and file that a lesson links to is on the site
+      # The Build workflow repeats this before it publishes, so a dead link here
+      # would stop the whole website from updating.
+      run: |
+        python3 -m pip install --quiet -r ../.github/site-tools/requirements-checks.txt
+        python3 ../.github/site-tools/scripts/check_links.py --site _site --url https://rail.wvu.edu/dspira/
+    - name: Upload the built site
+      if: always()
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: site
+        path: _dspira/_site
+        retention-days: 7
+    timeout-minutes: 30
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+  examples:
+    name: Test the example scripts
+    # They are in dspira.
+    if: ${{ !inputs.part || inputs.part == 'course' }}
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        repository: ${{ inputs.part && 'WVURAIL/rail.wvu.github.io' || github.repository }}
+        ref: ${{ inputs.part && 'main' || '' }}
+        persist-credentials: false
+    - name: Check out the lesson branch that called this workflow
+      if: ${{ inputs.part }}
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        path: .dependencies/part
+        persist-credentials: false
+    - name: Put the lesson site together
+      working-directory: .
+      env:
+        PART: ${{ inputs.part }}
+      run: |
+        python3 dspira/tools/assemble.py ${PART:+"--$PART" .dependencies/part}
+    - name: Install GNU Radio and the Python packages
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends gnuradio python3-numpy python3-h5py python3-matplotlib python3-ephem
+    - name: Sky mapping scripts
+      run: |
+        for script in lesson-examples/sky-mapping/*.py; do
+          /usr/bin/python3 "$script" --help > /dev/null
+        done
+        /usr/bin/python3 lesson-examples/sky-mapping/tests/test_parse_pointing.py
+        /usr/bin/python3 lesson-examples/sky-mapping/tests/test_pipeline.py
+    - name: Signal source exercises
+      run: /usr/bin/python3 -m unittest discover -v -s lesson-examples/signal-sources -p 'qa_*.py'
+    timeout-minutes: 15
+    env:
+      PYTHONNOUSERSITE: "1"
+      MPLBACKEND: Agg
