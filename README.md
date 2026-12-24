@@ -1,11 +1,20 @@
 # WVU Radio Astronomy Instrumentation Lab website
 
-Source for <https://rail.wvu.edu>. Built with [Jekyll](https://jekyllrb.com/) and hosted on
-GitHub Pages. Jekyll renders the pages, shared build tools trim unused styles, and
-compatibility helpers generate redirects and preserved downloads. JavaScript is
-shipped directly, and the WVU Design System stylesheet is pinned in
-`assets/wvu-design-system/`. The completed domain move and current publishing
-ownership are recorded in [.github/CUTOVER.md](.github/CUTOVER.md).
+The source of <https://rail.wvu.edu>: the lab's own pages, and the parts that the DSPIRA lesson pages share.
+
+**Who it is for:** whoever maintains the website.
+
+| You want to | Read |
+| --- | --- |
+| Take over the lab's websites | [MAINTAINING.md](MAINTAINING.md) |
+| Add a person, a publication or a photo | [How the site is organized](#how-the-site-is-organized) |
+| Change a DSPIRA lesson, or the menus around the lessons | [dspira/README.md](dspira/README.md) |
+| Find out what the lab's other repositories are for | [REPOSITORIES.md](.github/REPOSITORIES.md) |
+
+The site is built with [Jekyll](https://jekyllrb.com/) and hosted on GitHub Pages.
+The build removes styles that no page uses, and makes the redirects and downloads that keep old addresses working.
+The WVU Design System stylesheet is pinned in `assets/wvu-design-system/`.
+[CUTOVER.md](.github/CUTOVER.md) records the move to this address and who publishes the site.
 
 ## Run locally
 
@@ -54,11 +63,15 @@ section, so the workflow asserts the counts as well as the exit code.
 | `assets/js/gif-player.js` | Click-to-play GIF for the 2017 cohort page. An animated GIF cannot be paused, so it stays behind a button (WCAG 2.2.2) and the file is not fetched until asked for. |
 | `assets/js/tools.js`, `assets/js/astro.js` | The `/tools/` pages. `astro.js` is the sidereal-time and coordinate math (Node can `require` it for testing); `tools.js` wires it to the three pages by element id. `/apps/` redirects here. |
 | `images/` | Photographs, diagrams, and branding, including recovered historical images. |
+| `dspira/` | What the DSPIRA lesson pages share, published at `/dspira/` with the lessons from three other repositories. It has its own [guide](dspira/README.md) and license. |
 | `assets/reports/` | Preserved student reports. For published research, use the canonical DOI, ADS, or WVU Research Repository record. |
-| `.github/workflows/build.yml` | Builds with locked Jekyll 4.4 dependencies, runs shared tool checks, trims CSS, generates compatibility routes, and validates the rendered output. The publication workflow reuses this build. |
-| `.github/workflows/links.yml`, `lesson-count.yml`, `.github/scripts/` | Weekly checks that every link on the built site works and that the lesson count and module list in `education.yml` match the lessons site. |
+| `.github/workflows/build.yml` | Builds with locked Jekyll 4.4 dependencies, runs shared tool checks, trims CSS, generates compatibility routes, and validates the rendered output. It also adds the DSPIRA lessons and the LightWork memos. The publication workflow reuses this build. |
+| `.github/workflows/dspira.yml` | Checks the DSPIRA lesson site: links, headings, equations, layout, contrast, documents, and example scripts. The three lesson branches use it too. |
+| `.github/workflows/links.yml`, `lesson-count.yml`, `.github/scripts/` | Weekly checks that every link on the lab's pages and in the lessons works and that the lesson count and module list in `education.yml` match the lessons site. |
 | `.github/workflows/old-websites.yml` | Opens the front pages of the six old wvurail.org sites every day. If one is offline, GitHub emails the person who last changed the schedule. |
 | `.github/CUTOVER.md` | Domain records, publishing ownership, and the plan for retiring wvurail.org in 2028 and 2029. |
+| `MAINTAINING.md` | What someone who takes over the websites needs to know. |
+| `.github/REPOSITORIES.md` | A chart of the lab's repositories, and where new work goes. |
 
 The WVU Design System stylesheet is stored in `assets/wvu-design-system/`; its
 README records the upstream version and update procedure. Publication trims unused

@@ -17,7 +17,7 @@ updates:
   directory: /
   schedule:
     interval: weekly
-    day: monday
+    day: tuesday
   open-pull-requests-limit: 5
   groups:
     compatible-updates:
@@ -30,7 +30,7 @@ updates:
   directory: /.github/site-tools
   schedule:
     interval: weekly
-    day: monday
+    day: wednesday
   open-pull-requests-limit: 5
   groups:
     compatible-updates:
@@ -43,7 +43,33 @@ updates:
   directory: /.github/site-tools
   schedule:
     interval: weekly
-    day: monday
+    day: thursday
+  open-pull-requests-limit: 5
+  groups:
+    compatible-updates:
+      patterns:
+      - '*'
+      update-types:
+      - minor
+      - patch
+- package-ecosystem: bundler
+  directory: /dspira
+  schedule:
+    interval: weekly
+    day: friday
+  open-pull-requests-limit: 5
+  groups:
+    compatible-updates:
+      patterns:
+      - '*'
+      update-types:
+      - minor
+      - patch
+- package-ecosystem: pip
+  directory: /dspira/tools
+  schedule:
+    interval: weekly
+    day: saturday
   open-pull-requests-limit: 5
   groups:
     compatible-updates:

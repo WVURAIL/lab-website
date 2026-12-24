@@ -1,0 +1,87 @@
+# Looking after the lab's websites
+
+Start here if you have taken over the lab's websites. You need write access to the lab's GitHub organization, [WVURAIL](https://github.com/WVURAIL).
+Ask Kevin Bandura, who leads the lab, to add you.
+
+## What is where
+
+| Address | Where to edit it |
+| --- | --- |
+| [rail.wvu.edu](https://rail.wvu.edu) | This repository. [README.md](README.md) says which file holds what |
+| [rail.wvu.edu/dspira](https://rail.wvu.edu/dspira/) | The `dspira` folder here, and the `new-site` branches of `dspira`, `cra` and `dspira-lessons`. See [dspira/README.md](dspira/README.md) |
+| [rail.wvu.edu/lightwork](https://rail.wvu.edu/lightwork/) | The [`new-site` branch of `lightwork`](https://github.com/WVURAIL/lightwork/tree/new-site) |
+| [wvurail.org](https://wvurail.org) and its five smaller sites | The `main` branches of `wvurail.github.io`, `dspira`, `cra`, `dspira-lessons`, `lightwork` and `gr-transient` |
+
+The wvurail.org sites are the originals. Teachers still use them, and papers link to them. Fix what breaks there and change nothing else.
+The one exception is a new LightWork memo, which goes on both branches of `lightwork`.
+
+Where a repository has both, `main` is the old website and `new-site` is the new one. Never merge one into the other.
+A pull request into `main` there changes wvurail.org within minutes, so for a lesson always choose `new-site` as the base.
+The `new-site` branches are part of this website. If one is deleted or renamed, nothing can be published until it is back.
+
+[REPOSITORIES.md](.github/REPOSITORIES.md) has a chart of all the lab's repositories and says where new work goes.
+
+## Put a change online
+
+- **A change here:** open a pull request, wait for its checks, and merge it. The site is online a few minutes later.
+- **A change on a `new-site` branch:** it goes online with the next daily run, at 09:17 UTC. To publish it sooner, open [Publish Pages](https://github.com/WVURAIL/rail.wvu.github.io/actions/workflows/pages.yml) and choose **Run workflow**.
+- **To undo a change:** open its pull request, choose **Revert**, and merge the new pull request.
+
+If the Publish Pages run fails, nothing is published and the last good site stays online.
+It does not repeat every check, so merge a lesson change only when its own check is green.
+
+### A change in two places
+
+Some changes need both a lesson branch and the `dspira` folder: a renamed download, a renamed topic, or a new version of a protected figure.
+Open both pull requests. Each check fails until the other one is merged.
+Merge the lesson branch first, run the failed check of the other one again, and merge it right away. The website cannot be updated in between.
+
+### See how a page used to look
+
+Open the page, choose **Source on GitHub** at the bottom, then **History**.
+For a lesson page before December 23, 2026, open the [history of the old repository](https://github.com/WVURAIL/dspira/commits/3bd6d342fbb2482df2087af53796071afe6f0561), pick a date, and choose **Browse files**.
+[ARCHIVE_RETIREMENT.md](dspira/docs/ARCHIVE_RETIREMENT.md) lists the histories of the other retired repositories.
+
+## When a check fails
+
+| Workflow | Runs | What a failure means |
+| --- | --- | --- |
+| Publish Pages | Daily, and after every change here | The site did not update. Open the run; the failed step names the file |
+| Build, DSPIRA site | On pull requests | The change would break a page. Fix it before merging |
+| Check, on a lesson branch | On pull requests and every change there | The change breaks a rule for lesson pages. It can still go online with the next daily run, so fix it or revert it |
+| Links | Sundays | A link stopped working. Replace it, or run the workflow again later if the other website is only down for a while |
+| Lesson count and modules | Mondays | Someone added or removed a lesson. Update `materials.lesson_count` in `_data/education.yml` |
+| Old websites | Daily | One of the wvurail.org sites is offline. The message shows the command that publishes it again |
+
+Dependabot opens pull requests when a package or a GitHub action has a new version. Small updates merge by themselves; larger ones wait for you.
+It cannot update the `new-site` branches of `lightwork`, `gr-radio_astro`, `os_radio_astro_hw` and `gr-transient`, nor the packages in `.github/site-tools` here. Check those once a year.
+To update a Ruby package of the lessons yourself, run `bundle update NAME` in the `dspira` folder, not in `_dspira`.
+
+## Take over from someone
+
+1. **Make the emails reach you.** GitHub sends the failures of a scheduled workflow to the person who last changed its schedule.
+   Change the minute in the `cron:` line of [pages.yml](.github/workflows/pages.yml), [links.yml](.github/workflows/links.yml), [lesson-count.yml](.github/workflows/lesson-count.yml) and [old-websites.yml](.github/workflows/old-websites.yml), and commit from your own account.
+   Then turn on email for failed workflows in your GitHub notification settings.
+2. **Check who owns the organization.** Its [People page](https://github.com/orgs/WVURAIL/people) lists the owners. Keep at least two who work at the university.
+3. **Find out who can get into each account** in the table below, and make sure that two people can. If you don't know who holds one, ask Kevin Bandura.
+
+| Account | What it is for |
+| --- | --- |
+| Squarespace | The registration of wvurail.org |
+| WVU ITS help desk | The address rail.wvu.edu |
+| rail@wvu.edu | The only email address on the websites |
+| YouTube, DSPIRA channel | The lesson videos |
+| Google Drive | The USB and Raspberry Pi images, and other files that lessons link to |
+| Adobe Fonts | The fonts on every page (web project `yys7vri`) |
+| PyPI, project `rfisher` | New versions of RFIsher |
+| Zenodo | Archives each GitHub release of the lab's repositories and gives it a DOI |
+
+## Dates and routine
+
+- **Once a month:** check that [Publish Pages](https://github.com/WVURAIL/rail.wvu.github.io/actions/workflows/pages.yml) ran today. GitHub stops scheduled workflows after 60 days without a commit in the repository. The workflow's page then has a button that turns it on again.
+- **Watch the size.** GitHub allows 1 GB for the whole website, and about 100 MB of it was free in December 2026.
+  Publish Pages prints the size in its step "Publish the lessons at /dspira/". Put videos on YouTube, not in a repository.
+- **Before May 22, 2027:** renew wvurail.org through May 22, 2029. The [public record](https://rdap.org/domain/wvurail.org) shows the current date next to "expiration".
+- **July 1, 2028, and May 22, 2029:** retire the wvurail.org sites. [CUTOVER.md](.github/CUTOVER.md) has the steps, and [PUBLISHED_LINKS.md](.github/PUBLISHED_LINKS.md) lists the papers that link to them.
+
+An organization owner can restore a deleted repository for 90 days, under **Deleted repositories** in the organization's settings.

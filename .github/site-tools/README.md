@@ -1,9 +1,7 @@
 # Shared site tools
 
-This repository owns these build and validation tools. They came unchanged
-from the approval preview. The lab deployment uses this checkout, and DSPIRA
-checks out a pinned lab revision. Neither deployment needs the preview
-repository.
+The Build workflow uses these tools on the whole website, and the DSPIRA site
+workflow uses the stylesheet trimmer on the lessons.
 
 Install dependencies and run the tests from the repository root:
 
@@ -14,7 +12,7 @@ npm ci --prefix .github/site-tools
 npm test --prefix .github/site-tools
 ```
 
-Trim a standalone site's stylesheet:
+Trim a built site's stylesheet:
 
 ```sh
 node .github/site-tools/scripts/trim_styles.mjs _site assets/wvu-design-system/site.min.css
@@ -27,6 +25,5 @@ python3 .github/site-tools/scripts/check_links.py --site _site --url https://rai
 ```
 
 The other checks cover subpath links, combined sitemaps, readability and page
-metadata. `check_pages.py` requires `noindex`, so it is for an approval build,
-not production. The tests use temporary fixtures and need no deployed preview
-or separate branch.
+metadata. `check_pages.py` requires `noindex`, so it is for a private preview,
+not production. The tests use temporary fixtures.
