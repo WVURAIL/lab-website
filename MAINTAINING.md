@@ -124,7 +124,7 @@ The fonts come from the Adobe Fonts project of the WVU Design System (`yys7vri`)
 ## What you must never delete
 
 - **In `dspira`, `cra`, `dspira-lessons`, `lightwork` and `os_radio_astro_hw`:** the branches `main` and `new-site`.
-- **In `gr-radio_astro`:** the branches `main`, `new-site`, `gr38` and `gr37-maint`. The last two are for older versions of GNU Radio. The branch `lightning_dev` is Kevin Bandura's; ask before you touch it.
+- **In `gr-radio_astro`:** the branches `main`, `new-site`, `gr38` and `gr37-maint`. The last two are for older versions of GNU Radio.
 - **In `transient-search`, `wvurail.github.io` and this repository:** the branch `main`.
 - **The repositories that papers link to**, such as `DigitalNoiseSource`, `rawice` and `Optimization-of-Radio-Array-Telescopes-to-Search-for-Fast-Radio-Bursts`. [This table](.github/OLD-WEBSITES.md#links-that-cannot-change) lists them.
 - **In every repository:** the tags. Releases, Zenodo records, papers or documents point to them.
