@@ -86,7 +86,7 @@ For a lesson page before December 24, 2026, open the [history of the old reposit
 | Old websites | Daily | One of the wvurail.org sites is offline. The message shows the command that publishes it again |
 
 Dependabot opens pull requests when a package or a GitHub action has a new version. Small updates merge by themselves; larger ones wait for you.
-It does not update `transient-search`, or the `new-site` branches of `lightwork`, `gr-radio_astro` and `os_radio_astro_hw`. Check those once a year.
+It does not update `transient-search`, `rf-bench-scripts`, or the `new-site` branches of `dspira`, `cra`, `dspira-lessons`, `lightwork` and `gr-radio_astro`. Check those once a year.
 It cannot update the npm package in `.github/site-tools` either, because GitHub refuses its changes there.
 A failed run called `npm_and_yarn in /.github/site-tools` means that a new version is out. Install it with `npm install --prefix .github/site-tools --save-dev --save-exact purgecss@latest` and open a pull request.
 To update a Ruby package of the lessons yourself, run `bundle update NAME` in the `dspira` folder, not in `_dspira`.
@@ -131,5 +131,7 @@ The fonts come from the Adobe Fonts project of the WVU Design System (`yys7vri`)
 - **In every repository:** the saved versions under `refs/archive/`. GitHub does not show them in its list of branches or tags. [Repositories that are gone](.github/REPOSITORIES.md#repositories-that-are-gone) shows how to see them.
 
 `main` is what teachers and papers link to. The new website is built from `new-site`: if that branch is deleted or renamed in one of these repositories, nothing can be published until it is back.
+
+Don't rewrite commits that are already on these branches (no force push). People update their copies with `git pull`, which then stops.
 
 An organization owner can restore a deleted repository for 90 days, under **Deleted repositories** in the organization's settings.
