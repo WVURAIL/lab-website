@@ -86,7 +86,7 @@ For a lesson page before December 24, 2026, open the [history of the old reposit
 | Old websites | Daily | One of the wvurail.org sites is offline. The message shows the command that publishes it again |
 
 Dependabot opens pull requests when a package or a GitHub action has a new version. In this repository, small updates merge by themselves and larger ones wait for you. In the other repositories, all of them wait for you.
-It does not update `transient-search`, `rf-bench-scripts`, or the `new-site` branches of `dspira`, `cra`, `dspira-lessons`, `lightwork` and `gr-radio_astro`. Check those once a year.
+It does not update `transient-search`, `rf-bench-scripts`, `legacy-outrigger-tools`, or the `new-site` branches of `dspira`, `cra`, `dspira-lessons`, `lightwork` and `gr-radio_astro`. Check those once a year.
 It cannot update the npm package in `.github/site-tools` either, because GitHub refuses its changes there.
 A failed run called `npm_and_yarn in /.github/site-tools` means that a new version is out. Install it with `npm install --prefix .github/site-tools --save-dev --save-exact purgecss@latest` and open a pull request.
 To update a Ruby package of the lessons yourself, run `bundle update NAME` in the `dspira` folder, not in `_dspira`.
