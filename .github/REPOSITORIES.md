@@ -46,6 +46,8 @@ Six of the lab's older repositories hold two versions of their project:
 
 `transient-search` has one version, on `main`.
 
+In any repository, a branch called `fixes` holds corrections that wait for review. It goes into `main` through a pull request, never into `new-site`.
+
 This chart shows the two versions, and where the new content came from:
 
 ![Chart of the lab's repositories. Six older repositories keep their old version on the branch main and their new version on the branch new-site. Arrows show where the new content came from. The new version of gr-radio_astro came from the old one, and its pulsar search from transient-search, which has one version, on the branch main. dspira-lessons was split into three: the course, now in dspira, the telescope lessons, which stay in dspira-lessons, and the classroom material, now in cra. The course also has material from dspira, and the classroom part from cra. The amplifier designs stay in os_radio_astro_hw, and Glen Langston's memos in lightwork. The lab's website moved from wvurail.github.io to rail.wvu.github.io.](repositories.png)

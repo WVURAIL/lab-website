@@ -64,7 +64,7 @@ For a lesson page before December 24, 2026, open the [history of the old reposit
 1. Find the same page on rail.wvu.edu. [old-addresses.csv](.github/old-addresses.csv) gives the new address. A row that ends in `*` covers everything below it. Where it says "likely", open both pages and compare them.
    If the mistake is there too, correct it: a lesson or a memo on `new-site`, a page of the lab in this repository.
 2. Change the old page only if it stops people from working: a link that does not open, a missing download, or a step that fails.
-   The first part of the address names the repository: wvurail.org/cra/ is `cra`. The pages directly under wvurail.org are in `wvurail.github.io`. Edit the file on `main`.
+   The first part of the address names the repository: wvurail.org/cra/ is `cra`. The pages directly under wvurail.org are in `wvurail.github.io`. If the repository has a branch called `fixes`, look there first: the correction may already be waiting for review. Otherwise edit the file on `main`.
    Do not rename or remove anything there, because others link to it. Before you push, this command must print nothing:
 
    ```sh
@@ -126,6 +126,7 @@ The fonts come from the Adobe Fonts project of the WVU Design System (`yys7vri`)
 - **In `dspira`, `cra`, `dspira-lessons`, `lightwork` and `os_radio_astro_hw`:** the branches `main` and `new-site`.
 - **In `gr-radio_astro`:** the branches `main`, `new-site`, `gr38` and `gr37-maint`. The last two are for older versions of GNU Radio.
 - **In `transient-search`, `wvurail.github.io` and this repository:** the branch `main`.
+- **In any repository:** a branch called `fixes`, until its pull request is merged into `main`. It holds corrections that wait for review.
 - **The repositories that papers link to**, such as `DigitalNoiseSource`, `rawice` and `Optimization-of-Radio-Array-Telescopes-to-Search-for-Fast-Radio-Bursts`. [This table](.github/OLD-WEBSITES.md#links-that-cannot-change) lists them.
 - **In every repository:** the tags. Releases, Zenodo records, papers or documents point to them.
 - **In every repository:** the saved versions under `refs/archive/`. GitHub does not show them in its list of branches or tags. [Repositories that are gone](.github/REPOSITORIES.md#repositories-that-are-gone) shows how to see them.
