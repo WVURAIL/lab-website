@@ -81,6 +81,32 @@ test("longitude and latitude limits are enforced without clamping", () => {
   }
 });
 
+test("a minus sign always means west or south", () => {
+  const lst = page("lst");
+  for (const [value, hemi] of [["-79.83", "E"], ["79.83", "W"], ["-79.83", "W"]]) {
+    lst.el("long").value = value; lst.el("hemi").value = hemi; lst.activate();
+    assert.equal(lst.el("for").textContent, "for longitude -79.8300°", `lst ${value} ${hemi}`);
+  }
+  const coord = page("coord");
+  coord.el("alt").value = "90";
+  for (const [value, hemi] of [["-30", "N"], ["30", "S"], ["-30", "S"]]) {
+    coord.el("lat").value = value; coord.el("lat-hemi").value = hemi; coord.activate();
+    assert.equal(coord.el("dec").textContent, "-30°00'00\"", `coord lat ${value} ${hemi}`);
+  }
+  // The sidereal time is read from the clock, so two readings may differ by a second.
+  const seconds = text => text.split(":").reduce((sum, part) => 60 * sum + Number(part), 0);
+  const apart = (a, b) => Math.min(Math.abs(a - b), 86400 - Math.abs(a - b));
+  const reading = (value, hemi) => {
+    coord.el("long").value = value; coord.el("lon-hemi").value = hemi; coord.activate();
+    return seconds(coord.el("lst").textContent);
+  };
+  const west = reading("79.83", "W");
+  for (const [value, hemi] of [["-79.83", "E"], ["-79.83", "W"]]) {
+    assert.ok(apart(reading(value, hemi), west) <= 1, `coord long ${value} ${hemi}`);
+  }
+  assert.ok(apart(reading("79.83", "E"), west) > 3600, "coord long 79.83 E");
+});
+
 test("horizontal coordinates enforce altitude and azimuth limits", () => {
   const p = page("coord");
   for (const [field, invalid, valid] of [

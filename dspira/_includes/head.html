@@ -145,8 +145,8 @@ is parsed. Only pages with an above-the-fold background photo preload it.
       window.MathJax = {
          messageStyle: "none",
          tex2jax: {
-            /* No ['$','$']: the lessons quote prices. */
-            inlineMath: [["\\(", "\\)"]],
+            /* ['$','$'] only on notebook pages: the lessons quote prices. */
+            inlineMath: [["\\(", "\\)"]{% if page.notebook %}, ["$", "$"]{% endif %}],
             displayMath: [["$$", "$$"], ["\\[", "\\]"]],
             processEscapes: true
          },
