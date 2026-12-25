@@ -87,10 +87,19 @@ For a lesson page before December 24, 2026, open the [history of the old reposit
 | Old websites | Daily | One of the wvurail.org sites is offline. The message shows the command that publishes it again. It needs the [GitHub CLI](https://cli.github.com): install it and run `gh auth login` once |
 
 Dependabot opens pull requests when a package or a GitHub action has a new version. In this repository, small updates merge by themselves and larger ones wait for you. In the other repositories, all of them wait for you.
-It does not update `transient-search`, `rf-bench-scripts`, `legacy-outrigger-tools`, or the `new-site` branches of `dspira`, `cra`, `dspira-lessons`, `lightwork` and `gr-radio_astro`. Check those once a year.
+It does not update `transient-search`, `rf-bench-scripts`, `outrigger-tools`, or the `new-site` branches of `dspira`, `cra`, `dspira-lessons`, `lightwork` and `gr-radio_astro`. Check those once a year.
 It cannot update the npm package in `.github/site-tools` either, because GitHub refuses its changes there.
 A failed run called `npm_and_yarn in /.github/site-tools` means that a new version is out. Install it with `npm install --prefix .github/site-tools --save-dev --save-exact purgecss@latest` and open a pull request.
 To update a Ruby package of the lessons yourself, run `bundle update NAME` in the `dspira` folder, not in `_dspira`.
+
+## When GitHub refuses a push
+
+GitHub searches the lab's public repositories for keys and tokens that it recognizes.
+It refuses a push that holds one of the common kinds. The message names the commit and the file.
+Take the key out of every commit that holds it and push again. Do not use the link in the message that lets the push through.
+When GitHub finds a key that is already online, it alerts the organization's owners. Replace that key where it was issued, because removing it from a repository does not make it secret again.
+
+A new repository starts without these checks. Under **Settings**, **Advanced Security**, turn on Dependabot alerts and Dependabot security updates, then Secret Protection with Push protection, Generic patterns and Validity checks.
 
 ## Take over from someone
 
