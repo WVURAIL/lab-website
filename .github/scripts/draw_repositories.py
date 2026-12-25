@@ -44,7 +44,8 @@ ROWS = [
     ]),
 ]
 SEPARATE = ('RFIsher, pilotproxy, kotekan, rawice, DigitalNoiseSource,\n'
-            'chime-antenna-tests, rf-bench-scripts, outrigger-tools,\nwvu-beamer-theme and the FRB array paper')
+            'chime-antenna-tests, rf-bench-scripts, outrigger-tools,\n'
+            'ads-b-flightpaths, wvu-beamer-theme and the FRB array paper')
 BLUE, GOLD, GREY, INK, MID, FRAME = '#002855', '#EAAA00', '#E9EBEE', '#1B1F24', '#5B6570', '#8A94A0'
 W, PAD, ROW, GAP, HEAD = 860, 30, 158, 14, 50
 OX, OW = PAD + 16, 270              # the old version

@@ -34,6 +34,7 @@ The other repositories:
 | [`DigitalNoiseSource`](https://github.com/WVURAIL/DigitalNoiseSource) | A digital noise source for calibrating telescope beams |
 | [`chime-antenna-tests`](https://github.com/WVURAIL/chime-antenna-tests) | Measurements of CHIME antennas, with the scripts |
 | [`rf-bench-scripts`](https://github.com/WVURAIL/rf-bench-scripts) | Scripts for the instruments on the lab's bench |
+| [`ads-b-flightpaths`](https://github.com/WVURAIL/ads-b-flightpaths) | A Python program that plots aircraft positions from saved ADS-B data |
 | [`wvu-beamer-theme`](https://github.com/WVURAIL/wvu-beamer-theme) | A slide theme in WVU's colors, for LaTeX |
 | [`Optimization-of-Radio-Array-Telescopes-to-Search-for-Fast-Radio-Bursts`](https://github.com/WVURAIL/Optimization-of-Radio-Array-Telescopes-to-Search-for-Fast-Radio-Bursts) | The code and text of a paper on choosing dishes for finding bursts |
 
