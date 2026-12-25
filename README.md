@@ -87,28 +87,28 @@ Edit `_data/people.yml`. Each person is one list item under the right group
 ```yaml
 grad:
   - name: Jane Q. Researcher
-    photo: /images/people/jresearcher.jpg   # square-ish crop works best
     roles:                                  # subtitle lines
       - Ph.D. Student
     bio: One or two sentences.
-    link:                                   # optional; internal or external URL
-      text: Personal site
-      url: https://example.com
-    email: jane@mail.wvu.edu                # shown on the card and, for the PI,
-    phone: "(304) 000-0000"                 #   on the contact page
-    office: AERB 000
-    publication:                            # used for alumni
+    email: jane@mail.wvu.edu
+students:
+  - name: Join the lab
+    open: true                              # renders the "this could be you" card
+    bio: One or two sentences.
+    email: rail@wvu.edu
+alumni:
+  - name: John Q. Graduate
+    publication:
       label: Ph.D. Dissertation
       year: 2026
       title: Title of the work
       url: https://researchrepository.wvu.edu/etd/...
-    now: Postdoctoral Fellow, Somewhere     # alumni: current position
-    open: true                              # renders the "this could be you" card
+    now: Postdoctoral Fellow, Somewhere     # current position
 ```
 
-Cards render from the data file; no HTML edit is needed. The PI is shown as a wide
-feature card; graduate and student researchers share one "Researchers" grid (each
-card's role line carries the distinction); alumni render as a thesis list, with
+Cards render from the data file; no HTML edit is needed. The pages show
+photo, phone, office and link only for the PI. Students appear with name, roles,
+bio and email; alumni render as a thesis list, with
 `now:` shown under the thesis when it is set. The `grad` and `alumni` lists also
 feed the advising section of `/bandura/`.
 
@@ -139,6 +139,7 @@ The minimum is:
   doi: "10.3847/..."
   arxiv: "2501.00000"
   type: journal        # journal | proceedings | note | preprint; picks the band
+  people: ["K. Bandura"]   # lab authors; without "K. Bandura" the paper is not on /bandura/ or the CV
   highlight: true      # optional; marks it "Selected work"
 ```
 
@@ -148,8 +149,9 @@ It is still counted in the site-wide totals, and it can appear on the home page
 if it has `highlight: true`. No warning is given.
 
 Extra optional keys: `people` (lab members on the paper, rendered as "Lab
-authors"), `preprint: true`, `highlight: true` (adds a "Selected work" label),
-and `review:` (an open question for an editor; delete it once checked).
+authors"; `/bandura/` and the CV list only papers that have "K. Bandura" here,
+written exactly so), `preprint: true`, `highlight: true` (adds a "Selected work"
+label), and `review:` (an open question for an editor; delete it once checked).
 
 For a journal cover, add `cover: "Nature cover"` plus a `cover_note` with the full
 citation. The cover text replaces the "Selected work" label on `/publications/`

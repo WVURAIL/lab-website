@@ -646,8 +646,8 @@ def main():
     print(f"  broken:          {n_broken}")
     print(f"  needs a human:   {n_check}")
     print(f"  wrote link-report.md")
-    for u, f, line, why in anchor_problems:
-        print(f"    {f}:{line}  {u}")
+    for u, f, line, why in anchor_problems + internal + assets:
+        print(f"    {f}:{line}  {u}  ({why})")
     if args.fail_on == "none":
         return 0
     if args.fail_on == "anchors":

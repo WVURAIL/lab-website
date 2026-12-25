@@ -100,9 +100,9 @@
       var err      = byId("lst-error");
 
       function currentLongitude() {
-         var v = Math.abs(decimalValue(lonIn));
-         var sign = hemi.value === "W" ? -1 : 1;
-         return sign * v;
+         var v = decimalValue(lonIn);
+         // A minus sign always means west.
+         return hemi.value === "W" ? -Math.abs(v) : v;
       }
       function update() {
          var lon = currentLongitude();
@@ -149,9 +149,9 @@
       var announce = byId("coord-announce");
 
       function signedVal(input, sel, posCode) {
-         var v = Math.abs(decimalValue(input));
-         var sign = sel.value === posCode ? 1 : -1;
-         return sign * v;
+         var v = decimalValue(input);
+         // A minus sign always means west or south.
+         return sel.value === posCode ? v : -Math.abs(v);
       }
       function update() {
          var lon = signedVal(lonIn, lonHemi, "E");

@@ -55,7 +55,8 @@ If a mistake in `lightwork` stops the website from updating, revert it there. Yo
 
 ### See how a page used to look
 
-Open the page, choose **Source on GitHub** at the bottom, then **History**.
+On a lesson page, choose **Source on GitHub** at the bottom, then **History**.
+The lab's own pages have no such link: find the page's file with the [table in README.md](README.md#how-the-site-is-organized), open it on GitHub, and choose **History**.
 For a lesson page before December 24, 2026, open the [history of the old repository](https://github.com/WVURAIL/dspira/commits/3bd6d342fbb2482df2087af53796071afe6f0561), pick a date, and choose **Browse files**.
 [Repositories that are gone](.github/REPOSITORIES.md#repositories-that-are-gone) says where other old files are.
 
@@ -83,7 +84,7 @@ For a lesson page before December 24, 2026, open the [history of the old reposit
 | Validate memos in `lightwork`, Check gr-radio_astro, Check links in `transient-search` | On every change there | The change has a mistake. Correct it or revert it |
 | Links | Sundays | A link stopped working. Replace it. If a whole website is down, the report lists its links and the run does not fail |
 | Lesson count and modules | Mondays | Someone added or removed a lesson. Update `materials.lesson_count` in `_data/education.yml` |
-| Old websites | Daily | One of the wvurail.org sites is offline. The message shows the command that publishes it again |
+| Old websites | Daily | One of the wvurail.org sites is offline. The message shows the command that publishes it again. It needs the [GitHub CLI](https://cli.github.com): install it and run `gh auth login` once |
 
 Dependabot opens pull requests when a package or a GitHub action has a new version. In this repository, small updates merge by themselves and larger ones wait for you. In the other repositories, all of them wait for you.
 It does not update `transient-search`, `rf-bench-scripts`, `legacy-outrigger-tools`, or the `new-site` branches of `dspira`, `cra`, `dspira-lessons`, `lightwork` and `gr-radio_astro`. Check those once a year.
@@ -104,7 +105,7 @@ To update a Ruby package of the lessons yourself, run `bundle update NAME` in th
 | --- | --- |
 | Squarespace | The registration of wvurail.org |
 | WVU ITS help desk | The address rail.wvu.edu |
-| rail@wvu.edu | The only email address on the websites |
+| rail@wvu.edu | The lab's email address on the websites. The old sites show an older Gmail address until the pull requests from `fixes` are merged |
 | YouTube, DSPIRA channel | The lesson videos |
 | Google Drive | The USB and Raspberry Pi images, and other files that lessons link to |
 | WVU Mediasite | 24 recorded lectures that the course links to |
