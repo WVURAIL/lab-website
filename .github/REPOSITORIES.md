@@ -30,6 +30,7 @@ The other repositories:
 | [`pilotproxy`](https://github.com/WVURAIL/pilotproxy) | A detector for digital TV interference in radio telescope data |
 | [`kotekan`](https://github.com/WVURAIL/kotekan) | The lab's copy of the software that CHIME and other telescopes process their data with |
 | [`rawice`](https://github.com/WVURAIL/rawice) | Python tools for raw data from ICE boards |
+| [`legacy-outrigger-tools`](https://github.com/WVURAIL/legacy-outrigger-tools) | Python tools for looking at saved measurements from the lab's outrigger telescope |
 | [`DigitalNoiseSource`](https://github.com/WVURAIL/DigitalNoiseSource) | A digital noise source for calibrating telescope beams |
 | [`chime-antenna-tests`](https://github.com/WVURAIL/chime-antenna-tests) | Measurements of CHIME antennas, with the scripts |
 | [`rf-bench-scripts`](https://github.com/WVURAIL/rf-bench-scripts) | Scripts for the instruments on the lab's bench |
