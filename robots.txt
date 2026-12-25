@@ -1,0 +1,2 @@
+Sitemap: https://rail.wvu.edu/sitemap.xml
+Sitemap: https://rail.wvu.edu/dspira/sitemap.xml

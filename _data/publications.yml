@@ -34,7 +34,8 @@
 #   doi                   Bare DOI. Linked automatically.
 #   arxiv                 Bare arXiv id. Linked automatically.
 #   url                   Any other link, used when there is no DOI or arXiv.
-#   people                Lab members on the paper; rendered as small tags.
+#   people                Lab members on the paper; rendered as small tags. Without
+#                         "K. Bandura" here, the paper is not on /bandura/ or the CV.
 #   type      (required)  Which band it appears in on /publications/:
 #                           journal      peer-reviewed journal article
 #                           proceedings  conference proceedings (SPIE, IEEE, URSI, ...)

@@ -91,7 +91,7 @@ Describe each plot for people who cannot see it, in the metadata of its output, 
 [This lesson](https://rail.wvu.edu/dspira/notebooks/velocity-curve/) has a button **Run in browser**. It opens the notebook in JupyterLite, which needs no installation.
 The first run gets Python packages from cdn.jsdelivr.net, pypi.org and files.pythonhosted.org. A school network may have to allow these addresses.
 
-To build it, use a new Python 3.12 environment on 64-bit Linux:
+To build it, use 64-bit Linux. Run the first two commands in the environment `~/dspira-tools` from the top of this page, and the last two in a new Python 3.12 environment:
 
 ```sh
 bundle exec jekyll build --config _config.yml,tools/velocity-lab.yml

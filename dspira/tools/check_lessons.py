@@ -51,6 +51,8 @@ def problems(lessons, topics, today):
             yield f'{name}: order must be a whole number. It places the lesson within {topic[0]}.'
         else:
             numbers[topic[0], int(setting('order'))].append(name)
+        if not setting('title').strip('\'"'):
+            yield f'{name}: the title is missing. Add a line title: "Your title" at the top.'
         if setting('permalink'):
             yield f'{name}: remove the permalink line. The file name without the date is the address of the lesson.'
         elif good:
@@ -82,6 +84,7 @@ def self_test():
             ('2020-01-01-b.md', lesson(''), 'whole number'),
             ('2020-01-01-b.md', lesson(1), 'both number 1 in Observing'),
             ('2020-01-01-a.md', lesson(2), 'the same address'),
+            ('2020-01-01-b.md', lesson(2).replace('title: "A"\n', ''), 'the title is missing'),
             ('2020-01-01-b.md', lesson(2, more='permalink: /b\n'), 'remove the permalink'),
             ('2020-01-01-b.md', lesson(2, more='redirect_from: /b\nredirect_from: /c\n'), 'there twice'),
             ('2020-01-01-b.md', 'Text only\n', 'settings between')):

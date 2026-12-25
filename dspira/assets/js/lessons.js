@@ -176,4 +176,17 @@
       resizeTimer = setTimeout(scrollables, 200);
    });
 
+   /* --- Printing ----------------------------------------------------------
+      The equipment and preparation box of a lesson and the box about running
+      a notebook stay closed until a reader opens them, and a closed box prints
+      as its title alone. Open them for printing, and close them again afterwards. */
+   var printed = [];
+   window.addEventListener("beforeprint", function () {
+      printed = [].slice.call(document.querySelectorAll("details.lesson-plan:not([open])"));
+      printed.forEach(function (item) { item.open = true; });
+   });
+   window.addEventListener("afterprint", function () {
+      printed.forEach(function (item) { item.open = false; });
+   });
+
 })();
